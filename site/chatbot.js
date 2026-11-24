@@ -162,12 +162,23 @@
     const messages = chat.querySelector('#chatbotMessages');
     const close = chat.querySelector('.chatbot-close');
 
+    // Uma única tela ativa: ao selecionar uma opção, o conteúdo anterior
+    // é substituído para não misturar perguntas e respostas de categorias distintas.
+    messages.setAttribute('aria-live', 'polite');
+    messages.setAttribute('aria-relevant', 'additions text');
+    let currentCategory = null;
+
+    function resetScreen() {
+      messages.replaceChildren();
+      messages.scrollTop = 0;
+    }
+
     function addMessage(text, type) {
       const bubble = document.createElement('div');
       bubble.className = `chatbot-message ${type}`;
       bubble.textContent = text;
       messages.appendChild(bubble);
-      messages.scrollTop = messages.scrollHeight;
+      return bubble;
     }
 
     function addOptions(options) {
@@ -182,29 +193,65 @@
         wrap.appendChild(btn);
       });
       messages.appendChild(wrap);
-      messages.scrollTop = messages.scrollHeight;
     }
 
     function showHome() {
-      addMessage('Olá! 👋 Sou o Assistente BioTech. Como posso ajudar?', 'bot');
+      currentCategory = null;
+      resetScreen();
+      addMessage('Olá! 👋 Escolha um assunto para começar:', 'bot');
       addOptions(menu.map(([icon, label, action]) => [`${icon} ${label}`, action]));
     }
 
     function showCategory(key) {
       const category = categories[key];
       if (!category) return;
+      currentCategory = key;
+      resetScreen();
       addMessage(category.title, 'user');
       addMessage(category.intro, 'bot');
-      addOptions(category.options);
+      addOptions(category.options.filter(([label, action]) => action !== 'home'));
+      addNavigation([['← Voltar ao menu inicial', 'home']]);
+    }
+
+    function addNavigation(links) {
+      const area = document.createElement('div');
+      area.className = 'chatbot-navigation';
+      links.forEach(([label, action]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'chatbot-option chatbot-back';
+        button.dataset.action = action;
+        button.textContent = label;
+        area.appendChild(button);
+      });
+      messages.appendChild(area);
     }
 
     function showApostila() {
-      addMessage('📖 Quero acessar a Apostila', 'user');
-      addMessage('Estas são as matérias que já possuem conteúdo próprio no projeto:', 'bot');
-      addOptions([
-        ...apostilaMaterias.map(item => [item.icon + ' ' + item.title, 'subject:' + item.file]),
-        ['↩️ Voltar ao menu', 'home']
-      ]);
+      currentCategory = 'apostila';
+      resetScreen();
+      addMessage('📖 Apostila', 'user');
+      addMessage('Escolha uma das matérias disponíveis:', 'bot');
+      addOptions(apostilaMaterias.map(item => [item.icon + ' ' + item.title, 'subject:' + item.file]));
+      addNavigation([['← Voltar ao menu inicial', 'home']]);
+    }
+
+    function showAnswer(action, label) {
+      const parent = currentCategory;
+      resetScreen();
+      addMessage(label, 'user');
+      addMessage(answers[action], 'bot');
+      const links = [];
+      if (action.startsWith('dimension-')) {
+        links.push(['🌐 Abrir Dimensão 360', 'open-dimension']);
+      } else if (action === 'study-materials') {
+        links.push(['📖 Ver matérias da Apostila', 'apostila']);
+      }
+      if (parent && categories[parent]) {
+        links.push(['← Outras perguntas sobre ' + categories[parent].title.replace(/^[^\wÀ-ÿ]+\s*/, ''), 'category:' + parent]);
+      }
+      links.push(['⌂ Menu inicial', 'home']);
+      addNavigation(links);
     }
 
     function openPage(file) {
@@ -213,23 +260,15 @@
 
     function handleAction(action, label) {
       if (action === 'home') return showHome();
+      if (action.startsWith('category:')) return showCategory(action.slice(9));
       if (action === 'apostila') return showApostila();
       if (categories[action]) return showCategory(action);
-      if (answers[action]) {
-        addMessage(label, 'user');
-        addMessage(answers[action], 'bot');
-        addOptions([
-          ['📖 Ver matérias da Apostila', 'apostila'],
-          ['↩️ Voltar ao menu', 'home']
-        ]);
-        return;
+      if (Object.prototype.hasOwnProperty.call(answers, action)) {
+        return showAnswer(action, label);
       }
       if (action === 'open-blog') return openPage('blog.html');
-      if (action === 'open-home') return openPage(isRoot ? 'index.html' : '../index.html');
-      if (action === 'dimension-what' || action === 'dimension-access' || action === 'dimension-content') {
-        addMessage(label, 'user');
-        addMessage(answers[action], 'bot');
-        addOptions([['🌐 Abrir Dimensão 360', 'open-dimension'], ['↩️ Voltar ao menu', 'home']]);
+      if (action === 'open-home') {
+        window.location.href = isRoot ? 'index.html' : '../index.html';
         return;
       }
       if (action === 'open-dimension') return openPage('dimensao.html');
@@ -238,8 +277,8 @@
 
     messages.addEventListener('click', (event) => {
       const btn = event.target.closest('.chatbot-option');
-      if (!btn) return;
-      handleAction(btn.dataset.action, btn.textContent);
+      if (!btn || !messages.contains(btn)) return;
+      handleAction(btn.dataset.action, btn.textContent.trim());
     });
 
     function toggle(force) {

@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="site/chatbot.css">
-<link rel="stylesheet" href="mobile-home.css?v=20261124-1"/>
+<link rel="stylesheet" href="mobile-home.css?v=20261124-2"/>
+  <link rel="stylesheet" href="marketing-responsive.css?v=20261124-2">
+  <script src="site/js/theme.js"></script>
 </head>
 <body>
   <header class="header" id="topo">
@@ -24,14 +25,18 @@
       </span>
       <span class="brand-text"><strong>BioTech</strong><small>University</small></span>
     </a>
-    <nav class="nav" aria-label="Navegação principal">
+    <nav class="nav" id="marketingNav" aria-label="Navegação principal">
       <a href="#cursos">Cursos</a>
       <a href="#ofertas">Ofertas</a>
       <a href="#campus">Plataforma</a>
       <a href="#contato">Contato</a>
+      <a class="nav-mobile-cta" href="site/login.html">Primeiro acesso / Entrar</a>
     </nav>
-    <a class="header-cta" href="site/login.html">Primeiro acesso</a>
-    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <div class="marketing-header-actions">
+      <button class="marketing-theme-toggle" type="button" aria-label="Mudar tema" title="Alternar tema">☀</button>
+      <a class="header-cta" href="site/login.html">Primeiro acesso</a>
+    </div>
+    <button class="menu-btn" aria-label="Abrir menu" aria-controls="marketingNav" aria-expanded="false">☰</button>
   </header>
 
   <main>
@@ -42,6 +47,7 @@
         <h1>A ciência que transforma a vida começa aqui</h1>
         <p>Graduações em biotecnologia, genética e bioinformática com laboratórios de ponta, professores pesquisadores e estágio garantido em parceiros do setor de saúde e agro.</p>
         <div class="hero-actions">
+          <a class="btn btn-first-access" href="site/login.html">Primeiro acesso / Entrar</a>
           <a class="btn btn-light" href="#contato">Falar com um representante</a>
           <a class="btn btn-outline" href="#cursos">Ver cursos</a>
         </div>
@@ -107,6 +113,6 @@
   <footer class="footer"><div class="footer-brand">BioTech University</div><p>© 2026 BioTech University — Inovação em genética e biotecnologia.</p></footer>
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
-  <script src="site/chatbot.js"></script>
+  <script src="marketing-theme.js?v=20261124-2"></script>
 </body>
 </html>

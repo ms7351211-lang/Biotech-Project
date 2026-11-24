@@ -1,0 +1,42 @@
+/* Página de apresentação: botões acessíveis em Android e tema integrado */
+.marketing-header-actions { display:flex; align-items:center; gap:10px; margin-left: 6px; }
+.marketing-theme-toggle { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; background:var(--mist); border:1px solid var(--line); border-radius:50%; font-size:20px; color:var(--forest); cursor:pointer; }
+.marketing-theme-toggle:focus-visible { outline:3px solid var(--moss); outline-offset:2px; }
+.nav-mobile-cta { display:none; }
+.btn-first-access { background:var(--leaf); color:#103525; border:2px solid var(--leaf); }
+.btn-first-access:hover { background:#e0fbaa; }
+/* A home usa paleta própria, mas sincroniza o mesmo tema das páginas internas. */
+html[data-theme="dark"] body { --paper:#0b1b13; --mist:#193727; --mist-2:#284735; --ink:#f2f9f1; --ink-soft:#c1d3c3; --line:#315442; --forest:#a4d9b0; --forest-2:#86c49a; --moss:#90c6a0; color:var(--ink); }
+html[data-theme="dark"] .header { background:rgba(11,27,19,.94); }
+html[data-theme="dark"] .header-cta, html[data-theme="dark"] .small-btn, html[data-theme="dark"] .submit-btn { background:#286444; color:#fff; }
+html[data-theme="dark"] .card,html[data-theme="dark"] .lead-form,html[data-theme="dark"] .testimonial { background:#153222; border-color:#345943; color:#eaf7ec; }
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .hero h2,html[data-theme="dark"] .hero p { color:#fff; }
+html[data-theme="dark"] .hero .btn-first-access { background:#c6f26b; color:#143221; }
+html[data-theme="dark"] :is(input,select,textarea) { background:#10291c; color:#f2f9f1; border-color:#416650; }
+html[data-theme="dark"] .marketing-theme-toggle { color:#e7f7e6; }
+html[data-theme="dark"] .course-card h3,html[data-theme="dark"] .offer-card h3 { color:#d9f2df; }
+@media (max-width: 900px) {
+  .header { gap:10px; }
+  .marketing-header-actions { margin-left:auto; }
+  .header-cta { padding:10px 14px; font-size:13px; white-space:nowrap; }
+}
+@media (max-width:720px) {
+  .header { gap:8px; padding-inline:12px; }
+  .brand { min-width:0; flex-shrink:1; gap:5px; }
+  .brand-mark { width:32px; flex-shrink:0; }
+  .brand-text strong { font-size:clamp(12px,3.8vw,17px); }
+  .brand-text small { font-size:10px; letter-spacing:.05em; }
+  .marketing-header-actions { margin-left:auto; }
+  .marketing-theme-toggle { width:36px; height:36px; flex-basis:36px; font-size:18px; }
+  .header .header-cta { display:none; }
+  .header .menu-btn { display:block; margin-left:0; flex-shrink:0; padding:5px; }
+  .nav-mobile-cta { display:block; background:#1f6243; color:#fff!important; text-align:center; font-weight:700!important; margin-top:6px; }
+  .hero-actions .btn-first-access { display:flex; align-items:center; justify-content:center; }
+  html[data-theme="dark"] .header.menu-open .nav { background:#10291b; }
+  .header.menu-open .nav { max-height:calc(100dvh - 64px); overflow-y:auto; }
+}
+@media (max-width:360px) {
+  .brand-text small { display:none; }
+  .brand-mark { width:29px; }
+  .marketing-theme-toggle { width:34px; height:34px; flex-basis:34px; }
+}

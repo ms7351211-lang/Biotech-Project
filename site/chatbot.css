@@ -161,3 +161,25 @@
   .chatbot-launcher { right: 16px; bottom: 16px; width: 58px; height: 58px; }
   .chatbot { right: 12px; bottom: 84px; width: calc(100vw - 24px); height: min(620px, calc(100vh - 105px)); min-height: 420px; }
 }
+
+/* Navegação contextual: uma tela por assunto */
+.chatbot-navigation {
+  border-top: 1px solid #dce9e0;
+  padding-top: 12px;
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+.chatbot-navigation .chatbot-back {
+  background: #e7f3e9;
+  border-color: #c6dfce;
+  color: #1b4332;
+}
+.chatbot-navigation .chatbot-back:hover { background: #d6eadb; }
+.chatbot-messages { overscroll-behavior: contain; }
+.chatbot-option { overflow-wrap: anywhere; min-height: 42px; }
+@media (max-width: 520px) {
+  .chatbot { max-height: calc(100dvh - 106px); min-height: 0; }
+  .chatbot-messages { padding: 14px; }
+  .chatbot-option { font-size: 13px; padding: 12px; }
+}
