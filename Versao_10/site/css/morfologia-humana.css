@@ -1,0 +1,32 @@
+/* ==========================================================================
+   ESTILOS ADICIONAIS PARA O SIMULADO DE MORFOLOGIA HUMANA
+   ========================================================================== */
+
+/* Placar de Desempenho do Módulo Clínico/Anatômico */
+.score-board[style*="border-left-color: #b71c1c"] {
+    background: #fdf2f2 !important;
+    border-left: 6px solid #b71c1c !important;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    display: none;
+    animation: fadeInMorfologia 0.5s ease-in-out;
+}
+
+/* Customização Dinâmica do Botão de Validação Anatômica */
+.btn-quiz[style*="background-color: #b71c1c"] {
+    background-color: #b71c1c !important;
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(183, 28, 28, 0.3) !important;
+}
+
+.btn-quiz[style*="background-color: #b71c1c"]:hover {
+    background-color: #d32f2f !important;
+    transform: translateY(-2px);
+}
+
+/* Animação Dedicada de Influxo do Placar */
+@keyframes fadeInMorfologia {
+    from { opacity: 0; transform: scale(0.98) translateY(-5px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}

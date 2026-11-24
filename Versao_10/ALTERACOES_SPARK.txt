@@ -1,0 +1,6 @@
+BioTech: compatibilidade com Firebase Spark (sem Cloud Functions).
+- Professor consulta progresso de alunos em classes/{turma}/studentProgress/{uid}.
+- Alunos sincronizam progresso no login e ao salvar.
+- Firestore rules restringem leitura ao professor da turma e escrita ao aluno.
+- Deploy: firebase deploy --only firestore:rules,firestore:indexes,hosting
+- Consulte INTEGRACAO_FIREBASE.md para ativar o professor no Console.

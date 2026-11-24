@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+<script src="js/theme.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Morfologia Humana - BioTech Solutions</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="css/raciocinio-cientifico.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="css/header-apostila.css" rel="stylesheet"/>
+<link href="css/theme.css" rel="stylesheet"/>
+<script type="text/biotech" src="js/auth-guard.js"></script>
+<link href="chatbot.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet"/>
+<link href="css/unificado-responsivo.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="css/tipografia-padronizada.css" rel="stylesheet"/>
+<link href="css/questionarios-largura.css" rel="stylesheet"/>
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script type="module" src="js/app-bootstrap.js?v=20261112-3"></script><link rel="stylesheet" href="css/cloud-status-fix.css?v=20261112-2"><link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/></head>
+<body class="page-artigo">
+<nav id="navbar">
+<a class="nav-logo" href="sobre.html">
+<div class="nav-logo-icon">🌿</div>
+<div class="nav-logo-text">BioTech <span>University</span></div>
+</a>
+<button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button"><span></span><span></span><span></span></button><ul class="nav-links" id="menu-principal">
+<li><a href="sobre.html">Sobre</a></li>
+<li><a href="apostila.html">Apostila</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="dimensao.html">Dimensão 360</a></li>
+</ul>
+<!-- PERFIL DO USUÁRIO -->
+<div class="user-profile" id="userProfile">
+<div class="user-trigger" id="userTrigger">
+<div class="user-avatar" id="userAvatar">U</div>
+<span class="user-trigger-name" id="userTriggerName">Usuário</span>
+<span class="user-trigger-arrow">▼</span>
+</div>
+<div class="user-card" id="userCard">
+<div class="user-card-header">
+<div class="user-card-avatar" id="userCardAvatar">U</div>
+<div class="user-card-name" id="userCardName">Nome Usuário</div>
+<div class="user-card-email" id="userCardEmail">usuario@email.com</div>
+</div>
+<div class="user-card-body">
+<div class="user-card-row">
+<span class="user-card-label">Curso</span>
+<span class="user-card-value" id="userCardCourse">Biotecnologia</span>
+</div>
+<div class="user-card-row">
+<span class="user-card-label">ID Estudante</span>
+<span class="user-card-value" id="userCardId">—</span>
+</div>
+<div class="user-card-row">
+<span class="user-card-label">Membro Desde</span>
+<span class="user-card-value" id="userCardSince">2026</span>
+</div>
+</div>
+<div class="user-card-footer">
+<button class="logout-btn" id="logoutBtn">Sair da Conta</button>
+</div>
+</div>
+</div>
+</nav>
+<main class="article-page">
+<div class="container">
+<div class="article-card">
+<div class="article-header">
+<span class="article-tag" style="background: #b71c1c;">Anatomia &amp; Histologia</span>
+<h1>Simulado de Morfologia Humana e Integração Tecidual</h1>
+<p class="article-subtitle">
+                        Avaliação morfológica de alta complexidade abordando anatomia sistêmica, microarquitetura tecidual e correlações fisiopatológicas biotecnológicas.
+                    </p>
+</div>
+<div class="score-board" id="scoreBoard" style="border-left-color: #b71c1c; background: #fffeaf;">
+<h2><i class="fas fa-heartbeat"></i> Relatório de Análise Morfológica</h2>
+<p id="scoreText" style="font-size: 1.15rem; margin: 5px 0; color: #b71c1c;"></p>
+<p id="feedbackText" style="font-weight: 600; color: #37474f;"></p>
+</div>
+<form class="quiz-form" id="scientificQuiz">
+<div class="quiz-question" data-correct="C">
+<h3>1. Especializações de Membrana no Epitélio Intestinal</h3>
+<p class="question-text">
+                            Na microarquitetura do sistema digestório humano, o epitélio do intestino delgado apresenta modificações morfológicas em diferentes escalas para otimizar a absorção de nutrientes. Ao nível ultraestrutural da membrana plasmática apical dos enterócitos, qual estrutura celular aumenta a área de superfície útil e qual filamento do citoesqueleto ancora seu núcleo estrutural?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q1" type="radio" value="A"/><span class="checkmark"></span>A) Cílios móveis, sustentados por um arranjo interno de microtúbulos em axonema (9+2).</label>
+<label class="option-container"><input name="q1" type="radio" value="B"/><span class="checkmark"></span>B) Estereocílios rígidos, formados por filamentos intermediários de queratina polimerizada.</label>
+<label class="option-container"><input name="q1" type="radio" value="C"/><span class="checkmark"></span>C) Microvilosidades (borda em escova), contendo feixes longitudinais de filamentos de actina mantidos por vilina e fimbrina.</label>
+<label class="option-container"><input name="q1" type="radio" value="D"/><span class="checkmark"></span>D) Flagelos basais, ancorados por corpúsculos densos de miosina tipo II de alta contratilidade.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>2. Acidentes Ósseos e Transmissão de Forças no Fêmur</h3>
+<p class="question-text">
+                            O fêmur é o maior osso longo do esqueleto apendicular humano. Sua extremidade proximal apresenta acidentes anatômicos marcantes indispensáveis para a inserção da musculatura estabilizadora do quadril. Quais são as proeminências ósseas situadas lateral e medialmente à base do colo do fêmur que atuam como braço de alavanca para os músculos glúteos e iliopsoas, respectivamente?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q2" type="radio" value="A"/><span class="checkmark"></span>A) Epicôndilo medial e epicôndilo lateral.</label>
+<label class="option-container"><input name="q2" type="radio" value="B"/><span class="checkmark"></span>B) Trocânter maior e trocânter menor.</label>
+<label class="option-container"><input name="q2" type="radio" value="C"/><span class="checkmark"></span>C) Tuberosidade isquiática e linha áspera femoral.</label>
+<label class="option-container"><input name="q2" type="radio" value="D"/><span class="checkmark"></span>D) Côndilo esferoidal e fossa acetabular profunda.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="A">
+<h3>3. Histofisiologia do Tecido Ósseo e Remodelação</h3>
+<p class="question-text">
+                            A matriz extracelular óssea passa por processos contínuos de síntese e reabsorção. Em um cenário clínico de osteoporose severa, observa-se um descompasso cinético na atividade celular local. Qual célula multinucleada, derivada de linhagens hematopoéticas de monócitos/macrófagos, é responsável pela digestão ácida e enzimática da matriz calcificada por meio de uma borda em escova liberadora de prótons?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q3" type="radio" value="A"/><span class="checkmark"></span>A) Osteoclasto.</label>
+<label class="option-container"><input name="q3" type="radio" value="B"/><span class="checkmark"></span>B) Osteoblasto.</label>
+<label class="option-container"><input name="q3" type="radio" value="C"/><span class="checkmark"></span>C) Osteócito.</label>
+<label class="option-container"><input name="q3" type="radio" value="D"/><span class="checkmark"></span>D) Condrócito hipertrófico.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="C">
+<h3>4. Vascularização Cardíaca e Morfologia do Miocárdio</h3>
+<p class="question-text">
+                            O suprimento arterial do tecido muscular estriado cardíaco ocorre por meio das artérias coronárias. Sabendo do trajeto anatômico desses vasos, qual artéria corre ao longo do sulco interventricular anterior em direção ao ápice do coração e é considerada estatisticamente a campeã de oclusões por aterosclerose causadoras de Infarto Agudo do Miocárdio?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q4" type="radio" value="A"/><span class="checkmark"></span>A) Artéria coronária direita marginal.</label>
+<label class="option-container"><input name="q4" type="radio" value="B"/><span class="checkmark"></span>B) Artéria circunflexa esquerda proximal.</label>
+<label class="option-container"><input name="q4" type="radio" value="C"/><span class="checkmark"></span>C) Artéria interventricular anterior (ramo descendente anterior esquerdo - DA).</label>
+<label class="option-container"><input name="q4" type="radio" value="D"/><span class="checkmark"></span>D) Veia cava superior fenestrada.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>5. Sistema de Condução Cardíaco e Discos Intercalares</h3>
+<p class="question-text">
+                            Morfologicamente, os cardiomiócitos não funcionam de maneira isolada; eles se organizam como um sincício funcional. Quais junções celulares especializadas estão concentradas nos componentes transversais e longitudinais dos <b>discos intercalares</b>, permitindo o acoplamento mecânico e a rápida propagação iônica elétrica (sinapse elétrica) entre as células miocárdicas, respectivamente?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q5" type="radio" value="A"/><span class="checkmark"></span>A) Zônulas de oclusão impermeáveis e integrinas de adesão focal basais.</label>
+<label class="option-container"><input name="q5" type="radio" value="B"/><span class="checkmark"></span>B) Desmossomos (macula adherens) para ancoragem mecânica e junções comunicantes (gaps/conexinas) para acoplamento elétrico.</label>
+<label class="option-container"><input name="q5" type="radio" value="C"/><span class="checkmark"></span>C) Hemidesmossomos proteicos e microfilamentos de miosina sarcoplasmática estrutural.</label>
+<label class="option-container"><input name="q5" type="radio" value="D"/><span class="checkmark"></span>D) Junções de ancoragem por fibronectina e plasmodesmos de transporte osmótico.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>6. Segmentação Pulmonar e Árvore Brônquica</h3>
+<p class="question-text">
+                            O pulmão humano exibe assimetria anatômica macroscópica decorrente da posição do coração no mediastino médio. Quantos lobos e quantos segmentos broncopulmonares funcionais e cirurgicamente isoláveis possuem o pulmão direito e o pulmão esquerdo, respectivamente?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q6" type="radio" value="A"/><span class="checkmark"></span>A) Direito: 2 lobos e 8 segmentos; Esquerdo: 3 lobos e 10 segmentos.</label>
+<label class="option-container"><input name="q6" type="radio" value="B"/><span class="checkmark"></span>B) Direito: 3 lobos (superior, médio e inferior) e 10 segmentos; Esquerdo: 2 lobos (superior e inferior) e 8 a 10 segmentos.</label>
+<label class="option-container"><input name="q6" type="radio" value="C"/><span class="checkmark"></span>C) Ambos possuem 2 lobos simétricos divididos em 5 zonas alveolares periféricas.</label>
+<label class="option-container"><input name="q6" type="radio" value="D"/><span class="checkmark"></span>D) Direito: 4 lobos hepáticos; Esquerdo: 1 lobo esplênico rudimentar.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="A">
+<h3>7. Barreira Hematoaérea e Células Alveolares</h3>
+<p class="question-text">
+                            A hematose (troca gasosa) ocorre através de uma membrana ultrafina conhecida como barreira hematoaérea. Quais são os componentes morfológicos exatos que os gases $O_2$ e $CO_2$ precisam atravessar por difusão passiva, partindo do espaço aéreo alveolar em direção à luz do capilar sanguíneo?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q7" type="radio" value="A"/><span class="checkmark"></span>A) Citoplasma do pneumócito tipo I, lâminas basais fundidas do pneumócito e do endotélio, e o citoplasma da célula endotelial do capilar.</label>
+<label class="option-container"><input name="q7" type="radio" value="B"/><span class="checkmark"></span>B) Camada espessa de surfactante lipídico secretado por macrófagos alveolares e membrana do pneumócito tipo II.</label>
+<label class="option-container"><input name="q7" type="radio" value="C"/><span class="checkmark"></span>C) Cílios traqueais condutores e matriz densa de cartilagem hialina perialveolar.</label>
+<label class="option-container"><input name="q7" type="radio" value="D"/><span class="checkmark"></span>D) Glóbulos vermelhos nucleados periféricos e túnica adventícia da artéria pulmonar lobar.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="A">
+<h3>8. Arquitetura Renal: Córtex versus Medula</h3>
+<p class="question-text">
+                            Ao analisar o corte coronal macroscópico de um rim humano, há uma clara distinção entre as zonas cortical (externa) e medular (interna). Quais componentes do néfron estão localizados estritamente na zona do <b>córtex renal</b>?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q8" type="radio" value="A"/><span class="checkmark"></span>A) Corpúsculos renais (glomérulo + cápsula de Bowman), túbulos contorcidos proximais e túbulos contorcidos distais.</label>
+<label class="option-container"><input name="q8" type="radio" value="B"/><span class="checkmark"></span>B) Alças de Henle finas e grossas e os ductos coletores papilares principais.</label>
+<label class="option-container"><input name="q8" type="radio" value="C"/><span class="checkmark"></span>C) Pirâmides renais de Malpighi e cálices maiores condutores de urina macroscópica.</label>
+<label class="option-container"><input name="q8" type="radio" value="D"/><span class="checkmark"></span>D) Glândulas suprarrenais corticais e tecidos adiposos do seio perirrenal distal.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>9. Aparelho Justaglomerular e Controle Volumétrico</h3>
+<p class="question-text">
+                            O aparelho justaglomerular é uma estrutura especializada no controle pressórico e na taxa de filtração renal. Qual o nome da modificação morfológica epitelial encontrada na parede do túbulo contorcido distal que atua como **quimiorreceptor** sensível às variações na concentração de íons Sódio ($Na^+$) e Cloro ($Cl^-$) no fluido tubular?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q9" type="radio" value="A"/><span class="checkmark"></span>A) Células mesangiais extraglomerulares fagocíticas.</label>
+<label class="option-container"><input name="q9" type="radio" value="B"/><span class="checkmark"></span>B) Mácula densa.</label>
+<label class="option-container"><input name="q9" type="radio" value="C"/><span class="checkmark"></span>C) Podócitos com pedicelos de filtração molecular.</label>
+<label class="option-container"><input name="q9" type="radio" value="D"/><span class="checkmark"></span>D) Células mioepiteliais da arteríola aferente condutora.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>10. Neuroanatomia: Tronco Encefálico e Centros Vitais</h3>
+<p class="question-text">
+                            O tronco encefálico humano conecta o cérebro à medula espinal e se divide em três regiões anatômicas craniocaudais distintas. Em qual dessas regiões situa-se o "centro respiratório e cardiomotor vital", cuja lesão por traumatismo cranioencefálico alto (ou herniação das amígdalas cerebelares) causa óbito imediato por parada cardiorrespiratória?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q10" type="radio" value="A"/><span class="checkmark"></span>A) Mesencéfalo, na altura dos colículos superiores e substância negra.</label>
+<label class="option-container"><input name="q10" type="radio" value="B"/><span class="checkmark"></span>B) Bulbo (Medula Oblonga), região inferior do tronco encefálico que faz transição com a medula.</label>
+<label class="option-container"><input name="q10" type="radio" value="C"/><span class="checkmark"></span>C) Ponte (Metencéfalo), nos feixes de fibras transversais que conectam o cerebelo.</label>
+<label class="option-container"><input name="q10" type="radio" value="D"/><span class="checkmark"></span>D) Corpo caloso inter-hemisférico superior anterior.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="A">
+<h3>11. Meninges e Circulação do Líquor (LCR)</h3>
+<p class="question-text">
+                            O Sistema Nervoso Central está envolto por três membranas conjuntivas protetoras (meninges). Em qual espaço anatômico circula o Líquido Cefalorraquidiano (líquor) e qual estrutura epitelial especializada, situada nos ventrículos cerebrais, é responsável pela sua síntese contínua?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q11" type="radio" value="A"/><span class="checkmark"></span>A) Espaço subaracnóideo (entre a aracnóide e a pia-máter) e a síntese ocorre nos plexos coróides.</label>
+<label class="option-container"><input name="q11" type="radio" value="B"/><span class="checkmark"></span>B) Espaço extradural ou epidural ósseo e a produção ocorre nas vilosidades aracnóideas de Pacchioni.</label>
+<label class="option-container"><input name="q11" type="radio" value="C"/><span class="checkmark"></span>C) Espaço subdural virtual e a secreção ocorre por meio de astrócitos da barreira hematoencefálica.</label>
+<label class="option-container"><input name="q11" type="radio" value="D"/><span class="checkmark"></span>D) Canal central do epêndimo com filtração exclusiva em neurônios piraminais corticais.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="D">
+<h3>12. Histologia das Artérias: Elásticas versus Musculares</h3>
+<p class="question-text">
+                            As artérias sofrem adaptações histológicas na sua túnica média dependendo da distância em relação ao coração e da pressão hemodinâmica suportada. Como se classifica a <b>Artéria Aorta</b> com base na composição tecidual predominante de sua túnica média e qual sua função biofísica nos ciclos cardíacos?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q12" type="radio" value="A"/><span class="checkmark"></span>A) Artéria muscular de calibre médio, rica em células musculares lisas para controle de resistência periférica.</label>
+<label class="option-container"><input name="q12" type="radio" value="B"/><span class="checkmark"></span>B) Capilar contínuo modificado para realizar filtração glomerular de alta velocidade mecânica.</label>
+<label class="option-container"><input name="q12" type="radio" value="C"/><span class="checkmark"></span>C) Arteriola de transição composta por fibras colágenas densas não-modeladas e desprovida de endotélio.</label>
+<label class="option-container"><input name="q12" type="radio" value="D"/><span class="checkmark"></span>D) Artéria elástica (ou de condução), rica em lamelas elásticas concêntricas na túnica média que se expandem na sístole e se retraem na diástole (efeito Windkessel) para manter o fluxo contínuo.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="A">
+<h3>13. Organização Histológica Hepática: O Lóbulo Clássico</h3>
+<p class="question-text">
+                            A unidade estrutural clássica do fígado é o lóbulo hepático, que exibe geometria poligonal/hexagonal. Nos vértices desse hexágono situa-se uma região conjuntiva de passagem vascular e biliar conhecida como **espaço porta** (ou tríade portal). Quais são os três elementos principais que compõem anatomicamente esse espaço?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q13" type="radio" value="A"/><span class="checkmark"></span>A) Um ramo da artéria hepática própria, um ramo da veia porta da estrutura hepática e um duto biliar interlobular.</label>
+<label class="option-container"><input name="q13" type="radio" value="B"/><span class="checkmark"></span>B) Uma veia centrolobular central, um capilar sinusoide fenestrado e um canalículo biliar intralobular.</label>
+<label class="option-container"><input name="q13" type="radio" value="C"/><span class="checkmark"></span>C) Um duto colédoco principal, uma artéria mesentérica superior e uma alça linfática aferente.</label>
+<label class="option-container"><input name="q13" type="radio" value="D"/><span class="checkmark"></span>D) Células de Kupffer fagocíticas, células estreladas de Itto e hepatócitos binucleados.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="C">
+<h3>14. Estrutura do Sarcômero e Contração Muscular</h3>
+<p class="question-text">
+                            A unidade anatômica e funcional da miofibrila do músculo estriado esquelético é o sarcômero, delimitado por duas linhas Z. Durante o ciclo molecular de contração muscular esquelética desencadeada pelo influxo de Cálcio ($Ca^{2+}$), qual zona ou banda do sarcômero sofre **encurtamento físico visível** ao microscópio sob deslizamento dos miofilamentos?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q14" type="radio" value="A"/><span class="checkmark"></span>A) A banda A inteira, pois as caudas das moléculas de miosina grossas se encolhem por desnaturação térmica celular.</label>
+<label class="option-container"><input name="q14" type="radio" value="B"/><span class="checkmark"></span>B) Apenas a linha M central, que desaparece com a fusão das pontes cruzadas polimerizadas.</label>
+<label class="option-container"><input name="q14" type="radio" value="C"/><span class="checkmark"></span>C) A banda I (composta apenas por filamentos finos de actina) e a zona H (composta apenas por filamentos grossos de miosina).</label>
+<label class="option-container"><input name="q14" type="radio" value="D"/><span class="checkmark"></span>D) O sarcômero mantém suas dimensões de bandas inalteradas devido à rigidez mecânica da proteína titina.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>15. Ultraestrutura Epidérmica e Melanogênese</h3>
+<p class="question-text">
+                            A epiderme humana é um epitélio estratificado pavimentoso queratinizado. Na sua camada basal (germinativa) encontram-se os melanócitos, células dendríticas produtoras de melanina protetora contra radiação UV. Como ocorre a transferência física dos grânulos de pigmento (melanossomos) dos melanócitos para os queratinócitos vizinhos para blindar o DNA celular?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q15" type="radio" value="A"/><span class="checkmark"></span>A) Por difusão passiva facilitada pelos desmossomos de junção da barreira dérmica profunda.</label>
+<label class="option-container"><input name="q15" type="radio" value="B"/><span class="checkmark"></span>B) Por secreção citócrina, onde os prolongamentos dendríticos do melanócito são fagocitados ou englobados pelos queratinócitos adjacentes da camada espinhosa.</label>
+<label class="option-container"><input name="q15" type="radio" value="C"/><span class="checkmark"></span>C) Através de canais iônicos de cálcio voltagem-dependentes situados na camada córnea descamativa externa.</label>
+<label class="option-container"><input name="q15" type="radio" value="D"/><span class="checkmark"></span>D) Via circulação linfática capilar dérmica papilar superficial.</label>
+</div>
+</div>
+<div class="quiz-actions-panel">
+<button class="btn-quiz btn-validate" onclick="validateQuiz()" style="background-color: #b71c1c;" type="button">
+<i class="fas fa-stethoscope"></i> Validar Laudo Morfológico
+                        </button>
+<button class="btn-quiz btn-reset" onclick="resetQuiz()" type="button">
+<i class="fas fa-undo"></i> Resetar Questões
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<div class="footer-logo">
+<div class="footer-logo-icon"><i class="ti ti-leaf"></i></div>
+<span class="footer-logo-text">Bio <span>University</span></span>
+</div>
+<p class="footer-tagline">Biotecnologia com propósito. Desenvolvendo soluções biológicas que regeneram o planeta e transformam a agricultura.</p>
+</div>
+<div class="footer-col">
+<h5>Navegação</h5>
+<a href="sobre.html">Sobre</a>
+<a href="apostila.html">Apostila</a>
+<a href="blog.html">Blog</a>
+<a href="contato.html">Contato</a>
+</div>
+<div class="footer-col">
+<h5>Soluções</h5>
+<a href="#">Bioinsumos</a>
+<a href="#">Biopesticidas</a>
+<a href="#">Restauração</a>
+<a href="#">Pesquisa &amp; Dev</a>
+</div>
+<div class="footer-col">
+<h5>Contato</h5>
+<a href="tel:1198826-8746">1198826-8746</a>
+<span>Diadema, SP — Brasil</span>
+<a href="#" rel="noopener" target="_blank">Instagram</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 BioVerde Biotecnologia. Todos os direitos reservados.</span>
+<span>Feito com <i class="ti ti-leaf"></i> no Brasil</span>
+</div>
+</footer><script type="text/biotech" src="js/aulas-progresso.js"></script><script type="text/biotech" src="js/progressao.js"></script>
+<script type="text/biotech">protegerPaginaModulo('morfologia');</script>
+<script type="text/biotech" src="js/raciocinio-cientifico.js"></script>
+<script type="text/biotech" src="chatbot.js"></script>
+<script type="text/biotech" src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script type="text/biotech" src="js/conteudo-aula.js"></script>
+<script type="text/biotech" src="js/questionarios-dinamicos.js?v=20261025-2"></script>
+<script type="text/biotech" src="js/menu-responsivo.js"></script></body>
+</html>

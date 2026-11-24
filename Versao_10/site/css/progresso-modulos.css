@@ -1,0 +1,215 @@
+/* ==========================================================================
+   BioTech Solutions - Estilos de Progresso e Bloqueio Sequencial de Módulos
+   ========================================================================== */
+
+/* --- NOVA ESTRUTURA DO CARD DE QUESTIONÁRIO (NÚMERO + STATUS) --- */
+.questionario-card {
+    display: flex !important;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+
+.qc-numero {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--light, #d8f3dc);
+    color: var(--primary, #1b4332);
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.qc-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.qc-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.qc-topo span:first-child {
+    margin-bottom: 0 !important;
+}
+
+.qc-status {
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* --- ESTADO: DISPONÍVEL (padrão, aguardando o aluno fazer) --- */
+.questionario-card.disponivel .qc-status {
+    color: var(--secondary, #2d6a4f);
+}
+
+/* --- ESTADO: CONCLUÍDO --- */
+.questionario-card.concluido .qc-numero {
+    background: var(--accent, #52b788);
+    color: #fff;
+}
+.questionario-card.concluido .qc-status {
+    color: #2e7d32;
+}
+.questionario-card.concluido {
+    border-left: 4px solid var(--accent, #52b788);
+}
+
+/* --- ESTADO: BLOQUEADO --- */
+.questionario-card.locked {
+    cursor: not-allowed;
+    opacity: 0.6;
+    filter: grayscale(0.4);
+    border-left: 4px solid #b0bec5;
+}
+
+.questionario-card.locked:hover {
+    transform: none !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05) !important;
+    border-left: 4px solid #b0bec5 !important;
+}
+
+.questionario-card.locked .qc-numero {
+    background: #eceff1;
+    color: #90a4ae;
+}
+
+.questionario-card.locked .qc-status {
+    color: #78909c;
+}
+
+.questionario-card.locked .progress-bar {
+    background: #b0bec5;
+}
+
+/* --- TOAST DE AVISO DE BLOQUEIO (aparece ao clicar num módulo travado) --- */
+.biotech-toast-bloqueio {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translate(-50%, 20px);
+    background: #263238;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    font-size: 14px;
+}
+
+.biotech-toast-bloqueio.visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.biotech-toast-bloqueio i {
+    color: #ffb300;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.biotech-toast-sucesso {
+    background: #1b4332;
+}
+
+.biotech-toast-sucesso a:hover {
+    opacity: 0.85;
+}
+
+/* --- BOTÃO DE CERTIFICADO DESABILITADO --- */
+.btn-cert-desabilitado {
+    opacity: 0.55;
+    cursor: not-allowed !important;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   TELA DE BLOQUEIO (exibida quando o aluno tenta acessar um questionário
+   travado diretamente pela URL)
+   ========================================================================== */
+.modulo-bloqueado-tela {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    padding: 40px 20px;
+}
+
+.modulo-bloqueado-caixa {
+    background: #fff;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    padding: 50px 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+}
+
+.modulo-bloqueado-icone {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #eceff1;
+    color: #78909c;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+}
+
+.modulo-bloqueado-caixa h1 {
+    font-size: 1.5rem;
+    color: #263238;
+    margin-bottom: 15px;
+}
+
+.modulo-bloqueado-caixa p {
+    color: #607d8b;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.btn-voltar-apostila {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--primary, #1b4332);
+    color: #fff !important;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.btn-voltar-apostila:hover {
+    background: var(--secondary, #2d6a4f);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+    .modulo-bloqueado-caixa {
+        padding: 35px 20px;
+    }
+}
