@@ -1,8 +1,0 @@
-BioTech - correções desta versão
-
-1. Blog: menu de perfil agora abre, fecha, mostra dados do Firebase e usa logout real.
-2. Avisos de sincronização: estilo isolado e fixo no canto inferior direito; o aviso de salvamento normal não fica no topo. Erros continuam visíveis.
-3. Preservados os controles de acesso, as regras Firestore e a progressão dos questionários.
-
-Publicar: na pasta que contém firebase.json, execute firebase.cmd deploy --only hosting
-Depois no navegador pressione Ctrl+Shift+R.
