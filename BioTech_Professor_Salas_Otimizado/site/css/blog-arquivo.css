@@ -1,0 +1,10 @@
+/* A seção histórica preserva os componentes do Blog original sem ocupar a tela toda. */
+.blog-archive {max-width: 1240px; margin: 0 auto 56px; padding: 22px 24px 40px;}
+.blog-archive-heading {max-width: 760px; margin-bottom: 22px;}
+.blog-archive-heading h2 {font-family: 'Playfair Display', Georgia, serif; color: #123b28; font-size: clamp(1.65rem, 2.8vw, 2.35rem); margin: 8px 0 12px;}
+.blog-archive-heading p {font-family:'DM Sans', sans-serif; line-height: 1.7; color: #57675f;}
+.blog-archive .tabs {max-width:100%;}
+.blog-archive .layout {max-width:100%; margin-left:auto; margin-right:auto;}
+.blog-archive .section-label {font-family:'Playfair Display', Georgia, serif;}
+.blog-archive .nc-title, .blog-archive .sb-text {overflow-wrap:anywhere;}
+@media (max-width: 760px) {.blog-archive {padding: 20px 14px 32px;} .blog-archive .layout {padding: 10px 0;} .blog-archive .tabs {padding: 10px 0;} }

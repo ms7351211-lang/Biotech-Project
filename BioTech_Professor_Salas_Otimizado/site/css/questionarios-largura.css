@@ -1,0 +1,14 @@
+/* Ajuste de largura dos cards na aba de questionários (sem esticar as demais páginas) */
+@media (min-width: 901px) {
+  body.page-artigo:has(.quiz-form) .container { max-width: 1510px; padding-inline: 24px; }
+  body.page-artigo:has(.quiz-form) .article-card { max-width: 1460px; padding-inline: clamp(30px, 3vw, 52px); }
+  body.page-artigo:has(.quiz-form) .quiz-form { width: 100%; max-width: none; }
+  body.page-artigo:has(.quiz-form) .quiz-question { width: 100%; padding-inline: clamp(24px, 2.6vw, 38px); }
+  body.page-artigo:has(.quiz-form) .quiz-options, body.page-artigo:has(.quiz-form) .question-text { width: 100%; max-width: none; }
+}
+@media (max-width: 900px) {
+  body.page-artigo:has(.quiz-form) .container { padding-inline: 14px; }
+  body.page-artigo:has(.quiz-form) .article-card { width: 100%; padding-inline: clamp(14px, 3vw, 26px); }
+  body.page-artigo:has(.quiz-form) .quiz-question { width:100%; min-width:0; }
+  body.page-artigo:has(.quiz-form) .option-container { overflow-wrap: anywhere; }
+}

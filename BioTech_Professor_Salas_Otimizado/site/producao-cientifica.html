@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+<script src="js/theme.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Produção Científica - BioTech Solutions</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="css/raciocinio-cientifico.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="css/header-apostila.css" rel="stylesheet"/>
+<link href="css/theme.css" rel="stylesheet"/>
+<script type="text/biotech" src="js/auth-guard.js"></script>
+<link href="chatbot.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet"/>
+<link href="css/unificado-responsivo.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="css/tipografia-padronizada.css" rel="stylesheet"/>
+<link href="css/questionarios-largura.css" rel="stylesheet"/>
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script type="module" src="js/app-bootstrap.js?v=20261112-3"></script><link rel="stylesheet" href="css/cloud-status-fix.css?v=20261112-2"><link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/></head>
+<body class="page-artigo">
+<nav id="navbar">
+<a class="nav-logo" href="sobre.html">
+<div class="nav-logo-icon">🌿</div>
+<div class="nav-logo-text">BioTech <span>University</span></div>
+</a>
+<button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button"><span></span><span></span><span></span></button><ul class="nav-links" id="menu-principal">
+<li><a href="sobre.html">Sobre</a></li>
+<li><a href="apostila.html">Apostila</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="dimensao.html">Dimensão 360</a></li>
+</ul>
+<!-- PERFIL DO USUÁRIO -->
+<div class="user-profile" id="userProfile">
+<div class="user-trigger" id="userTrigger">
+<div class="user-avatar" id="userAvatar">U</div>
+<span class="user-trigger-name" id="userTriggerName">Usuário</span>
+<span class="user-trigger-arrow">▼</span>
+</div>
+<div class="user-card" id="userCard">
+<div class="user-card-header">
+<div class="user-card-avatar" id="userCardAvatar">U</div>
+<div class="user-card-name" id="userCardName">Nome Usuário</div>
+<div class="user-card-email" id="userCardEmail">usuario@email.com</div>
+</div>
+<div class="user-card-body">
+<div class="user-card-row">
+<span class="user-card-label">Curso</span>
+<span class="user-card-value" id="userCardCourse">Biotecnologia</span>
+</div>
+<div class="user-card-row">
+<span class="user-card-label">ID Estudante</span>
+<span class="user-card-value" id="userCardId">—</span>
+</div>
+<div class="user-card-row">
+<span class="user-card-label">Membro Desde</span>
+<span class="user-card-value" id="userCardSince">2026</span>
+</div>
+</div>
+<div class="user-card-footer">
+<button class="logout-btn" id="logoutBtn">Sair da Conta</button>
+</div>
+</div>
+</div>
+</nav>
+<main class="article-page">
+<div class="container">
+<div class="article-card">
+<div class="article-header">
+<span class="article-tag" style="background: #2e7d32;">Escrita &amp; Publicação</span>
+<h1>Simulado de Produção Científica e Editoração Internacional</h1>
+<p class="article-subtitle">
+                        Avaliação avançada abrangendo a estruturação de manuscritos de alto impacto, integridade ética, métricas bibliométricas e os trâmites de revisão por pares.
+                    </p>
+</div>
+<div class="score-board" id="scoreBoard" style="border-left-color: #2e7d32;">
+<h2><i class="fas fa-chart-bar"></i> Resultado do Painel Editorial</h2>
+<p id="scoreText" style="font-size: 1.15rem; margin: 5px 0;"></p>
+<p id="feedbackText" style="font-weight: 600; color: #37474f;"></p>
+</div>
+<form class="quiz-form" id="scientificQuiz">
+<div class="quiz-question" data-correct="C">
+<h3>1. Estruturação Extensiva do Abstract (Resumo Estruturado)</h3>
+<p class="question-text">
+                            Ao submeter um artigo original para uma revista internacional de biotecnologia com alto fator de impacto (ex: <i>Nature Biotechnology</i>), o editor chefe destaca que o <b>Abstract</b> falha em engajar o leitor. O texto atual descreve detalhadamente os reagentes químicos e marcas dos equipamentos, mas omite a lacuna de conhecimento (<i>knowledge gap</i>) e a relevância transacional do produto. Qual estrutura metodológica clássica deve ser adotada para corrigir este erro de redação científica?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q1" type="radio" value="A"/><span class="checkmark"></span>A) Expandir a seção de reagentes no resumo e incluir os preços dos insumos industriais para demonstrar viabilidade comercial.</label>
+<label class="option-container"><input name="q1" type="radio" value="B"/><span class="checkmark"></span>B) Remover o resumo e substituí-lo por uma carta de apresentação informal direcionada pessoalmente aos revisores.</label>
+<label class="option-container"><input name="q1" type="radio" value="C"/><span class="checkmark"></span>C) Seguir a sequência lógica internacional: Contextualização ampla, apresentação do Gap Teórico, a Abordagem/Solução proposta, os Resultados Quantitativos principais (sem dados brutos secundários) e a Conclusão de impacto com a mensagem principal (Take-home message).</label>
+<label class="option-container"><input name="q1" type="radio" value="D"/><span class="checkmark"></span>D) Reescrever o Abstract focando exclusivamente no histórico biográfico dos autores seniores do laboratório.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>2. Ética na Escrita e Plágio Acadêmico (Paráfrase Inadequada)</h3>
+<p class="question-text">
+                            Um doutorando copiou três parágrafos consecutivos da introdução de um artigo de 2021, alterou apenas cinco palavras por sinônimos equivalentes e inseriu a citação do autor original no final do bloco de texto. Os softwares automáticos de detecção de similaridade (como o <i>iThenticate</i>) sinalizaram o trecho. Do ponto de vista da integridade na produção científica, como essa conduta é classificada?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q2" type="radio" value="A"/><span class="checkmark"></span>A) Escrita científica aceitável, pois a inclusão da citação bibliográfica ao final elimina qualquer possibilidade de plágio.</label>
+<label class="option-container"><input name="q2" type="radio" value="B"/><span class="checkmark"></span>B) Plágio de estrutura ou paráfrase inadequada, pois a cópia literal da linha de raciocínio, sintaxe e arranjo de texto sem o uso de aspas (caso fosse citação direta) configura a apropriação indevida da redação alheia.</label>
+<label class="option-container"><input name="q2" type="radio" value="C"/><span class="checkmark"></span>C) Contribuição científica incremental legítima protegida pelas leis de domínio público internacional.</label>
+<label class="option-container"><input name="q2" type="radio" value="D"/><span class="checkmark"></span>D) Erro técnico simples corrigido automaticamente pela equipe de diagramação da própria editora nas fases finais.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="A">
+<h3>3. Escolha de Periódicos e Revistas Predatórias</h3>
+<p class="question-text">
+                            Um pesquisador recebe um e-mail de uma revista internacional com um nome pomposo, prometendo a revisão por pares completa e a publicação de seu manuscrito sobre vacinas de mRNA em apenas 48 horas, mediante o pagamento de uma taxa de processamento de artigos (APC) de $ 500 dólares. A revista não possui indexação na base <i>Scopus</i> ou <i>Web of Science</i>. O que este cenário indica em relação aos critérios de produção científica de qualidade?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q3" type="radio" value="A"/><span class="checkmark"></span>A) Trata-se de uma editora ou revista predatória, que prioriza o lucro financeiro em detrimento do rigor científico, publicando artigos sem uma revisão por pares real, o que desvaloriza o currículo do autor.</label>
+<label class="option-container"><input name="q3" type="radio" value="B"/><span class="checkmark"></span>B) Representa o ápice da ciência moderna de acesso aberto (Open Access), acelerando a democratização global do conhecimento biológico.</label>
+<label class="option-container"><input name="q3" type="radio" value="C"/><span class="checkmark"></span>C) É um periódico legítimo que opera sob a égide da velocidade metodológica imposta pelo avanço da bioinformática quantitativa.</label>
+<label class="option-container"><input name="q3" type="radio" value="D"/><span class="checkmark"></span>D) É um canal governamental exclusivo para cientistas juniores validarem patentes biotecnológicas provisórias.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="D">
+<h3>4. Autoria Científica e Critérios do ICMJE</h3>
+<p class="question-text">
+                            O chefe de um departamento universitário exigiu que seu nome fosse incluído como coautor em todos os manuscritos do laboratório, alegando que ele foi o responsável por assinar a liberação do espaço físico da sala e das bancadas onde os experimentos ocorreram. Ele não leu as versões preliminares e não participou da bancada. De acordo com o Comitê Internacional de Editores de Revistas Médicas (ICMJE), essa conduta está correta?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q4" type="radio" value="A"/><span class="checkmark"></span>A) Sim, a sessão de infraestrutura confere direito automático de propriedade intelectual sobre qualquer dado biotecnológico gerado.</label>
+<label class="option-container"><input name="q4" type="radio" value="B"/><span class="checkmark"></span>B) Correta, desde que o chefe de departamento seja citado adicionalmente nas redes sociais oficiais da instituição de ensino.</label>
+<label class="option-container"><input name="q4" type="radio" value="C"/><span class="checkmark"></span>C) Aceitável apenas se o artigo for publicado em congressos regionais sem impacto internacional.</label>
+<label class="option-container"><input name="q4" type="radio" value="D"/><span class="checkmark"></span>D) Incorreta, configurando "Autoria de Prestígio" ou "Autoria Convidada" (falsa). Para ser coautor, exige-se contribuição substancial na concepção/desenho ou aquisição de dados, participação ativa na redação/revisão crítica e aprovação final da versão a ser publicada.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>5. Entendendo Métricas Bibliométricas (Fator de Impacto vs. Índice H)</h3>
+<p class="question-text">
+                            Uma agência de fomento precisa avaliar dois pesquisadores da área de engenharia de tecidos. O Pesquisador X publicou apenas 2 artigos na vida, mas ambos em revistas com Fator de Impacto (FI) = 45, acumulando 900 citações totais. O Pesquisador Y publicou 35 artigos em revistas menores com FI = 3, possuindo um Índice H igual a 20. Como a métrica avalia o histórico desses profissionais?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q5" type="radio" value="A"/><span class="checkmark"></span>A) O Pesquisador X tem menor relevância porque possui um Índice H igual a zero devido ao baixo número de manuscritos totais em seu portfólio.</label>
+<label class="option-container"><input name="q5" type="radio" value="B"/><span class="checkmark"></span>B) O Fator de Impacto mede o prestígio médio da revista onde o artigo saiu, enquanto o Índice H = 20 do Pesquisador Y significa que ele tem pelo menos 20 artigos publicados que receberam, cada um, no mínimo 20 citações, refletindo consistência de produção ao longo do tempo.</label>
+<label class="option-container"><input name="q5" type="radio" value="C"/><span class="checkmark"></span>C) O Índice H calcula a velocidade com que um artigo é aceito pelo corpo editorial das revistas europeias de genética.</label>
+<label class="option-container"><input name="q5" type="radio" value="D"/><span class="checkmark"></span>D) Ambas as métricas foram descontinuadas pelo comitê internacional de integridade biomédica em favor do número de curtidas digitais em blogs.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="A">
+<h3>6. Conflitos de Interesse Ocultos</h3>
+<p class="question-text">
+                            Durante a redação da seção de <i>Acknowledgements</i> (Agradecimentos) e Declaração de Conflito de Interesses, os autores decidem omitir que um dos pesquisadores juniores recebe uma bolsa de consultoria financeira mensal de uma empresa alemã que fabrica exatamente a mesma máquina incubadora validada como "a melhor do mercado" no estudo. Qual o reflexo ético dessa ação sobre a publicação?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q6" type="radio" value="A"/><span class="checkmark"></span>A) Compromete severamente a transparência do trabalho científico, podendo levar à retratação (retraction) futura do artigo por violação de regras de imparcialidade exigidas pelos indexadores.</label>
+<label class="option-container"><input name="q6" type="radio" value="B"/><span class="checkmark"></span>B) É um procedimento padrão aceito para evitar que revisores concorrentes copiem a fonte de financiamento do projeto.</label>
+<label class="option-container"><input name="q6" type="radio" value="C"/><span class="checkmark"></span>C) Não possui impacto, contanto que os dados de expressão celular coletados nas placas tenham sido fotografados adequadamente.</label>
+<label class="option-container"><input name="q6" type="radio" value="D"/><span class="checkmark"></span>D) A omissão confere maior robustez estatística ao ocultar dados comerciais irrelevantes para a biologia celular teórica.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="C">
+<h3>7. Redação de Métodos para Permitir a Reprodutibilidade</h3>
+<p class="question-text">
+                            Na submissão de um protocolo de purificação de anticorpos monoclonais, os revisores enviam uma nota exigindo a reescrita completa da seção de <b>Materials and Methods</b>. O texto original informava: <i>"As proteínas foram separadas por centrifugação convencional e purificadas usando um kit comercial conforme técnicas de nossa preferência rotineira de laboratório."</i> Qual a falha técnica desta construção textual?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q7" type="radio" value="A"/><span class="checkmark"></span>A) Uso incorreto da palavra "centrifugação", que deveria ser grafada obrigatoriamente em latim clássico.</label>
+<label class="option-container"><input name="q7" type="radio" value="B"/><span class="checkmark"></span>B) Nenhuma falha, pois cabe aos laboratórios concorrentes adivinhar as variações metodológicas locais por meio de indução dedutiva.</label>
+<label class="option-container"><input name="q7" type="radio" value="C"/><span class="checkmark"></span>C) Apresenta total falta de transparência e detalhes operacionais (falta velocidade de centrifugação, tempo, temperatura, modelo e lote do kit comercial, tampões usados), impossibilitando a reprodução e replicação exata do experimento por outros cientistas.</label>
+<label class="option-container"><input name="q7" type="radio" value="D"/><span class="checkmark"></span>D) Métodos eficientes devem ser propositalmente ocultados em manuscritos internacionais para garantir a proteção de segredos de patentes.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>8. O Processo de Peer Review (Revisão por Pares Duplo-Cego)</h3>
+<p class="question-text">
+                            O sistema de revisão por pares <b>Double-Blind</b> é um dos pilares mais respeitados da editoração científica tradicional. Qual o funcionamento prático e a principal barreira metodológica que esse modelo visa derrubar durante o processo de avaliação dos trabalhos biotecnológicos?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q8" type="radio" value="A"/><span class="checkmark"></span>A) Os revisores analisam o artigo duas vezes no escuro para testar se conseguem ler as letras miúdas das tabelas estatísticas.</label>
+<label class="option-container"><input name="q8" type="radio" value="B"/><span class="checkmark"></span>B) As identidades dos autores e dos revisores são mantidas em sigilo absoluto mútuo, reduzindo vieses de prestígio (favorecer pesquisadores famosos), discriminação geográfica (rejeitar artigos de países em desenvolvimento) ou rivalidades institucionais diretas.</label>
+<label class="option-container"><input name="q8" type="radio" value="C"/><span class="checkmark"></span>C) O editor chefe revisa os dados utilizando algoritmos binários de inteligência artificial generativa criptografada.</label>
+<label class="option-container"><input name="q8" type="radio" value="D"/><span class="checkmark"></span>D) Sistema que obriga o compartilhamento compulsório dos royalties de futuras patentes entre os avaliadores do texto.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="A">
+<h3>9. Análise e Manipulação de Imagens (Western Blot e Géis)</h3>
+<p class="question-text">
+                            Ao preparar as figuras coloridas de um manuscrito, um pós-doutorando utiliza uma ferramenta digital para apagar bandas secundárias (ruídos de fundo) de uma foto de gel de eletroforese (Western Blot) e duplica uma banda controle positivo de outro experimento antigo para "deixar a figura esteticamente perfeita e limpa". Como os comitês de ética em publicação (COPE) interpretam essa ação?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q9" type="radio" value="A"/><span class="checkmark"></span>A) Fraude e falsificação de dados por manipulação inadequada de imagens científicas, configurando grave desvio de conduta passível de punição legal e banimento acadêmico dos envolvidos.</label>
+<label class="option-container"><input name="q9" type="radio" value="B"/><span class="checkmark"></span>B) Otimização gráfica recomendada para melhorar a experiência visual e de diagramação dos leitores da revista.</label>
+<label class="option-container"><input name="q9" type="radio" value="C"/><span class="checkmark"></span>C) Prática permitida desde que as alterações tenham sido efetuadas em softwares homologados internacionalmente.</label>
+<label class="option-container"><input name="q9" type="radio" value="D"/><span class="checkmark"></span>D) Erro editorial simples que não altera o escopo molecular ou a conclusão teórica macroscópica descrita pelo autor.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="C">
+<h3>10. O Fenômeno da Publicação em Fatia (Salami Slicing)</h3>
+<p class="question-text">
+                            Um grupo de pesquisadores concluiu um grande estudo clínico sobre os efeitos de um novo fitoterápico na obesidade, coletando dados de sangue, peso, comportamento e microbioma. Em vez de publicar um artigo amplo e robusto, decidiram fragmentar os dados em 5 artigos curtíssimos e superficiais para inflar artificialmente o número de publicações em suas plataformas de currículo. Essa prática é conhecida como:
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q10" type="radio" value="A"/><span class="checkmark"></span>A) Triangulação informacional escalonada de base molecular bioinformática de dados complexos.</label>
+<label class="option-container"><input name="q10" type="radio" value="B"/><span class="checkmark"></span>B) Metodologia de dispersão estatística gaussiana aplicada ao controle de qualidade de biofármacos de alta performance.</label>
+<label class="option-container"><input name="q10" type="radio" value="C"/><span class="checkmark"></span>C) <i>Salami Slicing</i> (fatiamento de salame), uma fragmentação artificial condenável de uma pesquisa que deveria formar um todo coerente, gerando poluição literária acadêmica e desperdício de esforço dos revisores.</label>
+<label class="option-container"><input name="q10" type="radio" value="D"/><span class="checkmark"></span>D) Divisão estratégica linear amparada pelos comitês de regulação e ética em publicações biomédicas da OMS.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>11. Gerenciamento de Dados Científicos (Princípios FAIR)</h3>
+<p class="question-text">
+                            As principais agências internacionais e revistas de ponta exigem que os dados brutos de sequenciamento genético gerados em pesquisas financiadas com dinheiro público sejam depositados em repositórios abertos seguindo os <b>Princípios FAIR</b>. O que significa essa sigla no contexto da gestão moderna de produção científica?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q11" type="radio" value="A"/><span class="checkmark"></span>A) Os dados devem ser Rápidos, Inteligentes, Artificiais e Criptografados (Fast, Artificial, Intelligent, Restricted).</label>
+<label class="option-container"><input name="q11" type="radio" value="B"/><span class="checkmark"></span>B) Os dados experimentais brutos devem ser Encontráveis, Acessíveis, Interoperáveis e Reutilizáveis (Findable, Accessible, Interoperable, Reusable) para permitir auditoria e avanço científico global.</label>
+<label class="option-container"><input name="q11" type="radio" value="C"/><span class="checkmark"></span>C) Regulamento que obriga os autores a vender seus dados para grandes corporações privadas de biotecnologia farmacêutica.</label>
+<label class="option-container"><input name="q11" type="radio" value="D"/><span class="checkmark"></span>D) Sigla que define a cobrança equitativa de taxas alfandegárias para envio de insumos biológicos de laboratório entre fronteiras.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>12. Redação da Discussão vs. Resultados</h3>
+<p class="question-text">
+                            Um estudante de pós-graduação estruturou a seção de <b>Discussion</b> de seu artigo repetindo exatamente os mesmos gráficos e valores numéricos já apresentados na seção anterior de <b>Results</b>, sem comparar seus dados com artigos anteriores da literatura e sem discutir as limitações do seu método. Como o comitê de editores avalia esse erro estrutural?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q12" type="radio" value="A"/><span class="checkmark"></span>A) Estrutura ideal, pois a redundância textual fixa as médias matemáticas na mente do revisor científico.</label>
+<label class="option-container"><input name="q12" type="radio" value="B"/><span class="checkmark"></span>B) Erro metodológico de escrita grave. Os Resultados descrevem os dados frios obtidos; a Discussão deve interpretar os achados, correlacioná-los com o estado da arte da literatura mundial, teorizar mecanismos biológicos e explicitar as fragilidades e limites do estudo.</label>
+<label class="option-container"><input name="q12" type="radio" value="C"/><span class="checkmark"></span>C) O texto está adequado, uma vez que as revistas indexadas no PubMed proíbem discussões que citem autores concorrentes directos.</label>
+<label class="option-container"><input name="q12" type="radio" value="D"/><span class="checkmark"></span>D) A duplicação de dados nas seções serve para validar o Erro Padrão da Média de forma descritiva e literária.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="A">
+<h3>13. Patenteamento Prévio versus Publicação Científica</h3>
+<p class="question-text">
+                            Uma equipe de pesquisadores universitários desenvolveu um novo biopolímero biodegradável ultra resistente. Empolgados com o resultado, publicaram o protocolo detalhado em formato de resumo expandido nos anais de um congresso internacional online antes de dar entrada no pedido de patente no INPI. Qual a consequência legal dessa publicação precoce na produção tecnológica?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q13" type="radio" value="A"/><span class="checkmark"></span>A) Destruição do requisito de "Novidade" essencial para a concessão da patente, visto que a tecnologia entrou em estado da técnica (domínio público) pela própria publicação dos inventores, restando apenas prazos estritos de graça se aplicáveis localmente.</label>
+<label class="option-container"><input name="q13" type="radio" value="B"/><span class="checkmark"></span>B) Aceleração automática do registro da patente no INPI devido ao reconhecimento de autoria internacional pelo congresso.</label>
+<label class="option-container"><input name="q13" type="radio" value="C"/><span class="checkmark"></span>C) Nenhuma, pois anais de congressos virtuais não são lidos por examinadores legais de patentes ou direitos industriais.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="B">
+<h3>14. Entendendo as Retratações (Retractions) de Artigos</h3>
+<p class="question-text">
+                            O que significa quando um artigo científico indexado em bases internacionais renomadas sofre um processo oficial de <b>Retratação (Retraction)</b> publicado pelo corpo editorial da revista?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q14" type="radio" value="A"/><span class="checkmark"></span>A) Significa que o artigo foi premiado como o trabalho mais lido e compartilhado do ano no portal da editora.</label>
+<label class="option-container"><input name="q14" type="radio" value="B"/><span class="checkmark"></span>B) Significa que o manuscrito foi invalidado e retirado do registro oficial da ciência devido à descoberta posterior de fraudes, erros metodológicos gravíssimos não intencionais ou plágio que anulam suas conclusões.</label>
+<label class="option-container"><input name="q14" type="radio" value="C"/><span class="checkmark"></span>C) Um procedimento normal de atualização onde os autores corrigem pequenos erros gramaticais ou trocam fotos das equipes de laboratório.</label>
+<label class="option-container"><input name="q14" type="radio" value="D"/><span class="checkmark"></span>D) A transferência definitiva dos direitos de propriedade intelectual do manuscrito dos autores para a biblioteca da ONU.</label>
+</div>
+</div>
+<div class="quiz-question" data-correct="D">
+<h3>15. Uso de Inteligência Artificial na Redação Científica</h3>
+<p class="question-text">
+                            Grandes editoras internacionais (como Elsevier e Springer Nature) estabeleceram diretrizes claras sobre o uso de ferramentas de Inteligência Artificial Generativa (LLMs) na elaboração de manuscritos. Qual conduta resume a governança ética atual sobre este tema na produção científica?
+                        </p>
+<div class="quiz-options">
+<label class="option-container"><input name="q15" type="radio" value="A"/><span class="checkmark"></span>A) A IA pode ser listada formalmente como coautora principal do artigo se tiver gerado mais de 50% dos dados textuais.</label>
+<label class="option-container"><input name="q15" type="radio" value="B"/><span class="checkmark"></span>B) O uso de IA é totalmente proibido mesmo para correções gramaticais simples de tradução de idiomas ou ortografia básica.</label>
+<label class="option-container"><input name="q15" type="radio" value="C"/><span class="checkmark"></span>C) Ferramentas de IA podem criar dados estatísticos sintéticos perfeitamente válidos para substituir ensaios de bancada falhos.</label>
+<label class="option-container"><input name="q15" type="radio" value="D"/><span class="checkmark"></span>D) A IA pode ser usada apenas para melhorar a legibilidade e estilo do texto (idioma). Os autores devem declarar o uso no manuscrito, mantendo total e exclusiva responsabilidade humana pela veracidade, integridade e originalidade dos conceitos descritos.</label>
+</div>
+</div>
+<div class="quiz-actions-panel">
+<button class="btn-quiz btn-validate" onclick="validateQuiz()" style="background-color: #2e7d32;" type="button">
+<i class="fas fa-check-circle"></i> Validar Produção Científica
+                        </button>
+<button class="btn-quiz btn-reset" onclick="resetQuiz()" type="button">
+<i class="fas fa-undo"></i> Resetar Questões
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<div class="footer-logo">
+<div class="footer-logo-icon"><i class="ti ti-leaf"></i></div>
+<span class="footer-logo-text">Bio <span>University</span></span>
+</div>
+<p class="footer-tagline">Biotecnologia com propósito. Desenvolvendo soluções biológicas que regeneram o planeta e transformam a agricultura.</p>
+</div>
+<div class="footer-col">
+<h5>Navegação</h5>
+<a href="sobre.html">Sobre</a>
+<a href="apostila.html">Apostila</a>
+<a href="blog.html">Blog</a>
+<a href="contato.html">Contato</a>
+</div>
+<div class="footer-col">
+<h5>Soluções</h5>
+<a href="#">Bioinsumos</a>
+<a href="#">Biopesticidas</a>
+<a href="#">Restauração</a>
+<a href="#">Pesquisa &amp; Dev</a>
+</div>
+<div class="footer-col">
+<h5>Contato</h5>
+<a href="tel:1198826-8746">1198826-8746</a>
+<span>Diadema, SP — Brasil</span>
+<a href="#" rel="noopener" target="_blank">Instagram</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 BioVerde Biotecnologia. Todos os direitos reservados.</span>
+<span>Feito com <i class="ti ti-leaf"></i> no Brasil</span>
+</div>
+</footer><script type="text/biotech" src="js/aulas-progresso.js"></script><script type="text/biotech" src="js/progressao.js"></script>
+<script type="text/biotech">protegerPaginaModulo('producao');</script>
+<script type="text/biotech" src="js/raciocinio-cientifico.js"></script>
+<script type="text/biotech" src="chatbot.js"></script>
+<script type="text/biotech" src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script type="text/biotech" src="js/conteudo-aula.js"></script>
+<script type="text/biotech" src="js/questionarios-dinamicos.js?v=20261025-2"></script>
+<script type="text/biotech" src="js/menu-responsivo.js"></script></body>
+</html>
