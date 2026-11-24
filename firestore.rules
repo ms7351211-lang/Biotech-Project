@@ -33,6 +33,21 @@ service cloud.firestore {
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 200;
+      // O aluno pode editar apenas seus dados pessoais, sem mudar cargo ou sala.
+      allow update: if student() && request.auth.uid == uid
+        && resource.data.role == 'student'
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name','email','firstLoginAt'])
+        && request.resource.data.role == 'student'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 200
+        && request.resource.data.email == request.auth.token.email
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['firstLoginAt'])
+          || (!('firstLoginAt' in resource.data)
+              && request.resource.data.firstLoginAt == request.time)
+        );
       // Professor responsável pode matricular alunos existentes em sua sala,
       // mas não editar nome/email/role nem transferir turma de outro docente.
       allow update: if teacher()

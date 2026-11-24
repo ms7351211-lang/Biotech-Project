@@ -1,6 +1,6 @@
 import {firebaseConfig} from './firebase-config.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,reauthenticateWithCredential,EmailAuthProvider,verifyBeforeUpdateEmail,updatePassword} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp,getDocs,collection,query,where,addDoc,updateDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 let auth, db;
 export const keys=['biotech_aulas_concluidas','biotech_questionarios_por_aula_v1','biotech_progresso_modulos_v1','biotech_progresso_questionarios','biotech_aula_ativa'];
@@ -37,9 +37,49 @@ export async function profile(user){
     await setDoc(ref,{name:fallback.name,email:user.email,role:'student',createdAt:serverTimestamp()});
     snap=await getDoc(ref);
   }
-  const data=snap.data()||{};
+  let data=snap.data()||{};
+  // A data de entrada é registrada uma única vez, no primeiro login após esta atualização.
+  if(!data.firstLoginAt){
+    try {
+      await updateDoc(ref,{firstLoginAt:serverTimestamp()});
+      snap=await getDoc(ref);
+      data=snap.data()||data;
+    } catch(err) { console.warn('[BioTech] Data do primeiro login indisponível:',err); }
+  }
+  // Um e-mail confirmado pelo Firebase Auth é a fonte de verdade.
+  if(data.email!==user.email){
+    try {await updateDoc(ref,{email:user.email});data={...data,email:user.email};}
+    catch(err){console.warn('[BioTech] Sincronização do e-mail pendente:',err);}
+  }
   if(data.role!=='student')throw Error('Perfil não autorizado para acesso de aluno.');
   return {...fallback,...data,uid:user.uid,email:user.email,role:'student'};
+}
+export function signedUser(){return auth?.currentUser||null;}
+export async function changeName(newName){
+  const user=signedUser();if(!user)throw Error('Entre na sua conta novamente.');
+  const name=String(newName||'').trim();
+  if(name.length<2||name.length>200)throw Error('Informe um nome de 2 a 200 caracteres.');
+  // Salvar primeiro no Firestore, depois sincronizar com o Auth.
+  await updateDoc(doc(db,'users',user.uid),{name});
+  await updateProfile(user,{displayName:name});
+  return name;
+}
+export async function changeEmail(newEmail,currentPassword){
+  const user=signedUser();if(!user||!user.email)throw Error('Entre novamente.');
+  const email=String(newEmail||'').trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('E-mail inválido.');
+  if(email===user.email.toLowerCase())throw Error('Digite um e-mail diferente do atual.');
+  if(email.endsWith('@biotech.prof.com'))throw Error('E-mails docentes são reservados.');
+  await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,currentPassword));
+  // O Auth não altera o endereço até o usuário confirmar o link enviado.
+  await verifyBeforeUpdateEmail(user,email);
+  return email;
+}
+export async function changePassword(currentPassword,newPassword){
+  const user=signedUser();if(!user||!user.email)throw Error('Entre novamente.');
+  if(String(newPassword||'').length<6)throw Error('A nova senha precisa ter pelo menos 6 caracteres.');
+  await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,currentPassword));
+  await updatePassword(user,newPassword);
 }
 // Operações docentes: protegidas novamente pelas regras do Firestore.
 export async function listClasses(uid){

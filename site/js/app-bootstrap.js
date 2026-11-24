@@ -23,7 +23,8 @@ try{
   if(p.role!=='teacher' && page==='professor.html'){location.replace('sobre.html');throw Error('REDIRECT');}
   try { if(p.role!=='teacher')await DB.hydrate(user.uid); } catch (err) { console.warn('[BioTech] Progresso local preservado; sincronização remota indisponível:',err); }
   localStorage.removeItem('users');
-  if(p.role!=='teacher')localStorage.setItem('userLoggedIn',JSON.stringify({...p,id:p.uid,course:'Biotecnologia',since:'Firebase'}));
+  const memberSince=p.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado';
+  if(p.role!=='teacher')localStorage.setItem('userLoggedIn',JSON.stringify({...p,id:'001',course:'Biotecnologia',since:memberSince}));
   localStorage.setItem('biotech_nome_usuario',p.name);
   window.dispatchEvent(new CustomEvent('biotech-profile-ready',{detail:{name:p.name,email:p.email,uid:p.uid,role:p.role}}));
   document.addEventListener('click',e=>{if(e.target.closest('#logoutBtn,[data-logout]')){e.preventDefault();e.stopImmediatePropagation();(async()=>{await window.BioFlush?.();await DB.logout();})().catch(err=>banner(err.message,true));}},true);
@@ -74,8 +75,18 @@ try{
  const profile=window.BioProfile;
  if(profile){
   const name=profile.name||profile.email?.split('@')[0]||'Usuário';
-  const fields={userTriggerName:name,userCardName:name,userCardEmail:profile.email||'',userAvatar:name.charAt(0).toUpperCase(),userCardAvatar:name.charAt(0).toUpperCase(),userCardCourse:'Biotecnologia',userCardId:profile.uid||'—',userCardSince:'Firebase'};
+  const fields={userTriggerName:name,userCardName:name,userCardEmail:profile.email||'',userAvatar:name.charAt(0).toUpperCase(),userCardAvatar:name.charAt(0).toUpperCase(),userCardCourse:'Biotecnologia',userCardId:'001',userCardSince:profile.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado'};
   for(const [id,value] of Object.entries(fields)){const node=document.getElementById(id);if(node)node.textContent=value;}
+  // Link de configuração compartilhado pelos cards das páginas de aluno.
+  if(profile.role==='student'){
+    const footer=document.querySelector('#userCard .user-card-footer');
+    if(footer&&!footer.querySelector('.account-settings-link')){
+      const link=document.createElement('a');link.className='account-settings-link';
+      link.href='configuracoes.html';link.textContent='⚙ Configurações da conta';
+      link.style.cssText='display:block;text-align:center;padding:11px 12px;margin:5px 0 10px;border:1px solid #70ae84;border-radius:12px;color:inherit;text-decoration:none;font-weight:700;font:600 13px DM Sans,sans-serif';
+      footer.prepend(link);
+    }
+  }
  }
  document.documentElement.classList.remove('auth-loading');
 }catch(e){document.documentElement.classList.remove('auth-loading');if(e.message!=='REDIRECT'){console.error('[BioTech] Inicialização:',e);banner('Alguns recursos online estão temporariamente indisponíveis.',true);}}

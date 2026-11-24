@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configurações da conta | BioTech University</title>
+<script src="js/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/configuracoes.css?v=20261124-1">
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add('auth-loading')</script>
+<script type="module" src="js/app-bootstrap.js?v=20261124-account1"></script>
+</head>
+<body>
+<header class="settings-header"><a href="sobre.html" class="brand">🌿 BioTech <span>University</span></a><a href="sobre.html" class="back">← Voltar ao site</a></header>
+<main class="settings-main">
+ <div class="page-heading"><span class="eyebrow">MINHA CONTA</span><h1>Configurações do perfil</h1><p>Gerencie seus dados de acesso com segurança. Suas aulas, salas e conquistas continuam vinculadas à sua conta.</p></div>
+ <section class="identity"><div class="avatar" id="settingsAvatar">A</div><div><strong id="settingsDisplayName">Aluno</strong><span id="settingsDisplayEmail">Carregando...</span><small>ID de exibição: <b>001</b> · Membro desde <b id="settingsSince">—</b></small></div></section>
+ <section class="settings-grid" aria-label="Configurações pessoais">
+  <form class="settings-card" id="nameForm"><div class="card-icon">✎</div><h2>Nome</h2><p>Escolha o nome exibido no seu perfil.</p><label for="settingName">Nome completo</label><input id="settingName" autocomplete="name" maxlength="200" minlength="2" required><button type="submit">Salvar nome</button><div class="feedback" id="nameFeedback" role="status" aria-live="polite"></div></form>
+  <form class="settings-card" id="emailForm"><div class="card-icon">✉</div><h2>E-mail</h2><p>Enviaremos um link para confirmar seu novo endereço.</p><label for="settingEmail">Novo e-mail</label><input type="email" id="settingEmail" autocomplete="email" required><label for="emailCurrentPass">Senha atual</label><input type="password" id="emailCurrentPass" autocomplete="current-password" required><button type="submit">Solicitar alteração</button><div class="feedback" id="emailFeedback" role="status" aria-live="polite"></div></form>
+  <form class="settings-card" id="passwordForm"><div class="card-icon">🔒</div><h2>Senha</h2><p>Para sua segurança, confirme sua senha atual.</p><label for="passCurrent">Senha atual</label><input type="password" id="passCurrent" autocomplete="current-password" required><label for="passNew">Nova senha</label><input type="password" id="passNew" autocomplete="new-password" minlength="6" required><label for="passConfirm">Confirmar nova senha</label><input type="password" id="passConfirm" autocomplete="new-password" minlength="6" required><button type="submit">Alterar senha</button><div class="feedback" id="passwordFeedback" role="status" aria-live="polite"></div></form>
+ </section>
+</main>
+<script type="text/biotech" src="js/configuracoes.js?v=20261124-1"></script>
+</body></html>
