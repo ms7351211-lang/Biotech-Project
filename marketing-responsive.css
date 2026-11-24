@@ -85,3 +85,33 @@ html[data-theme="dark"] body .btn-first-access { background: #c6f26b; color: #12
   html[data-theme="dark"] body .hero { padding-top: 56px; }
   html[data-theme="dark"] body .course-card { min-width: 0; }
 }
+
+
+/* BioTech — correção pontual de contraste do HERO no tema escuro.
+   Não alterar o contraste do modo claro nem os estilos internos. */
+html[data-theme="dark"] body .hero .hero-actions .btn-light,
+html[data-theme="dark"] body .hero .hero-actions .btn-first-access {
+  background: #c6f26b;
+  color: #123522;
+  border-color: #c6f26b;
+  text-shadow: none;
+  font-weight: 800;
+}
+html[data-theme="dark"] body .hero .hero-actions .btn-light:hover,
+html[data-theme="dark"] body .hero .hero-actions .btn-first-access:hover {
+  background: #dcfa9a;
+  color: #0b2d1b;
+}
+/* Não usar var(--forest) aqui: ela vira verde-claro no tema escuro. */
+html[data-theme="dark"] body .hero .hero-note {
+  background: #153b2b;
+  color: #f2fff4;
+  border: 1px solid rgba(190, 236, 198, .35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+}
+html[data-theme="dark"] body .hero .hero-note strong {
+  color: #c6f26b;
+}
+html[data-theme="dark"] body .hero .hero-note span {
+  color: #d5e8d7;
+}
