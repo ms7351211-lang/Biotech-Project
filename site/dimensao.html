@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<script src="js/theme.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dimensão 360 — BioTech University</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&amp;family=Playfair+Display:ital,wght@0,700;0,900;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/>
+<script type="text/biotech" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="css/dimensao.css" rel="stylesheet"/>
+<link href="css/theme.css" rel="stylesheet"/>
+<script type="text/biotech" src="js/auth-guard.js"></script>
+<link href="chatbot.css" rel="stylesheet"/>
+<link href="css/unificado-responsivo.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="css/tipografia-padronizada.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script type="module" src="js/app-bootstrap.js?v=20261112-3"></script><link rel="stylesheet" href="css/cloud-status-fix.css?v=20261112-2"><link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-1"/>
+</head>
+<body class="page-dimensao">
+<!-- NAVBAR -->
+<nav id="navbar">
+<a class="nav-logo" href="sobre.html">
+<div class="nav-logo-icon">🌿</div>
+<div class="nav-logo-text">BioTech <span>University</span></div>
+</a>
+<button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button"><span></span><span></span><span></span></button><ul class="nav-links" id="menu-principal">
+<li><a href="sobre.html">Sobre</a></li>
+<li><a href="apostila.html">Apostila</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a class="active" href="dimensao.html">Dimensão 360</a></li>
+</ul>
+<!-- PERFIL DO USUÁRIO -->
+<div class="user-profile" id="userProfile">
+<div class="user-trigger" id="userTrigger">
+<div class="user-avatar" id="userAvatar">U</div>
+<span class="user-trigger-name" id="userTriggerName">Usuário</span>
+<span class="user-trigger-arrow">▼</span>
+</div>
+<div class="user-card" id="userCard">
+<div class="user-card-header">
+<div class="user-card-avatar" id="userCardAvatar">U</div>
+<div class="user-card-name" id="userCardName">Nome Usuário</div>
+<div class="user-card-email" id="userCardEmail">usuario@email.com</div>
+</div>
+<div class="user-card-body">
+<div class="user-card-row">
+<span class="user-card-label">Curso</span>
+<span class="user-card-value" id="userCardCourse">Biotecnologia</span>
+</div>
+<div class="user-card-row">
+<span class="user-card-label">ID Estudante</span>
+<span class="user-card-value" id="userCardId">—</span>
+</div>
+<div class="user-card-row">
+<span class="user-card-label">Membro Desde</span>
+<span class="user-card-value" id="userCardSince">2026</span>
+</div>
+</div>
+<div class="user-card-footer">
+<button class="logout-btn" id="logoutBtn">Sair da Conta</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-inner">
+<div class="hero-badge"><i class="ti ti-cube-3d-sphere"></i> Grade curricular · 12 módulos</div>
+<h1>Laboratório interativo de ciência em 360°</h1>
+<p>Explore estruturas biológicas em 3D, gire os modelos, aproxime detalhes e desbloqueie novos experimentos conforme avança nas aulas.</p>
+</div>
+</section>
+<section class="dimension-overview" aria-label="Resumo da exploração 3D">
+  <div class="dimension-overview-title"><span class="overview-dot"></span> SEU LABORATÓRIO DIGITAL <span class="overview-caption">Modelos gerados em 3D • arraste para girar</span></div>
+  <div class="dimension-stats"><div class="dimension-stat"><strong id="dimensaoDisponiveis">3</strong><span>Modelos disponíveis</span></div><div class="dimension-stat"><strong id="dimensaoPendentes">9</strong><span>Para descobrir</span></div><div class="dimension-stat"><strong id="dimensaoTotal">12</strong><span>Experiências da trilha</span></div></div>
+  <div class="dimension-meter" role="progressbar" aria-label="Modelos liberados" aria-valuemin="0" aria-valuemax="12" aria-valuenow="3"><span id="dimensaoBarra"></span></div>
+  <p>Comece pelas demonstrações gratuitas de <strong>átomo, célula e DNA</strong>. Os demais modelos são liberados ao concluir as aulas de seus módulos.</p>
+</section>
+<div class="section-intro">
+<div class="eyebrow">Módulos do curso</div>
+<h2>Explore agora. Aprenda para desbloquear mais.</h2>
+<p>Selecione disponíveis ou bloqueados, use os controles de aproximação e redefina a posição quando quiser. Cada experiência está associada ao conteúdo da apostila.</p>
+</div>
+<div class="dimension-filter" role="group" aria-label="Filtrar experiências">
+<button type="button" class="filter-active" data-dimension-filter="all" aria-pressed="true">Todos os modelos <span>12</span></button>
+<button type="button" data-dimension-filter="unlocked" aria-pressed="false">Disponíveis</button>
+<button type="button" data-dimension-filter="locked" aria-pressed="false">A desbloquear</button>
+</div>
+<p class="dimensao-resumo" id="dimensaoResumo" role="status"></p>
+<div class="modules" id="modules"></div>
+<div class="section-intro complementary-intro">
+<div class="eyebrow">Conteúdo complementar</div>
+<h2>DNA e RNA — imagem 3D complementar</h2>
+<p>Fora da grade dos 12 módulos, este modelo tridimensional compara lado a lado a dupla-hélice de DNA e a fita simples de RNA. Arraste para girar.</p>
+</div>
+<div class="complementary-wrap">
+<article class="module-card complementary-card">
+<div class="viewer viewer-complementary">
+<canvas id="complementaryCanvas"></canvas>
+<span class="hint">↺ arraste para girar</span>
+</div>
+<div class="module-body">
+<h3>DNA e RNA em 3D</h3>
+<p>Modelo complementar renderizado em WebGL: hélice dupla de DNA à esquerda, fita simples de RNA à direita.</p>
+</div>
+</article>
+</div>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<div class="footer-logo">
+<div class="footer-logo-icon"><i class="ti ti-leaf"></i></div>
+<span class="footer-logo-text">Bio <span>University</span></span>
+</div>
+<p class="footer-tagline">Biotecnologia com propósito. Desenvolvendo soluções biológicas que regeneram o planeta e transformam a agricultura.</p>
+</div>
+<div class="footer-col">
+<h5>Navegação</h5>
+<a href="sobre.html">Sobre</a>
+<a href="apostila.html">Apostila</a>
+<a href="blog.html">Blog</a>
+<a href="contato.html">Contato</a>
+</div>
+<div class="footer-col">
+<h5>Soluções</h5>
+<a href="#">Bioinsumos</a>
+<a href="#">Biopesticidas</a>
+<a href="#">Restauração</a>
+<a href="#">Pesquisa &amp; Dev</a>
+</div>
+<div class="footer-col">
+<h5>Contato</h5>
+<a href="tel:1198826-8746">1198826-8746</a>
+<span>Diadema, SP — Brasil</span>
+<a href="#" rel="noopener" target="_blank">Instagram</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 BioVerde Biotecnologia. Todos os direitos reservados.</span>
+<span>Feito com <i class="ti ti-leaf"></i> no Brasil</span>
+</div>
+</footer><script type="text/biotech" src="js/aulas-progresso.js"></script>
+<script type="text/biotech" src="js/dimensao.js"></script>
+<script type="text/biotech" src="chatbot.js"></script>
+<script type="text/biotech" src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script defer src="js/menu-responsivo.js"></script></body>
+</html>

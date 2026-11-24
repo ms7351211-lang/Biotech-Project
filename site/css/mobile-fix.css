@@ -1,0 +1,61 @@
+/* BioTech University | Ajustes mobile v1 — 2026-11-24 */
+/* CSS complementar: preserva o layout desktop e as funcionalidades existentes. */
+@media (max-width: 800px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { width: 100%; max-width: 100%; overflow-x: clip; }
+  :where(main, section, article, .container, .main-content, .content-grid, .module-card, .article-card, .panel, .viewer) { min-width: 0; }
+  :where(img, video, iframe, svg) { max-width: 100%; }
+  :where(pre, .table-wrapper, .table-responsive) { max-width: 100%; overflow-x: auto; }
+  :where(h1,h2,h3,p, .module-body) { overflow-wrap: break-word; }
+  #navbar { display: flex; align-items: center; gap: 8px; padding-inline: 12px; max-width: 100vw; }
+  #navbar .nav-logo { flex: 1 1 auto; min-width: 0; max-width: calc(100% - 100px); }
+  #navbar .nav-logo-text { font-size: clamp(0.89rem, 3.8vw, 1.12rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #navbar .nav-mobile-toggle { display: flex; flex: 0 0 40px; order: 3; position: relative; z-index: 3; }
+  #navbar .user-profile { margin-left: auto; flex: 0 0 auto; order: 2; }
+  #navbar .nav-links { z-index: 2; max-height: calc(100dvh - 68px); overflow-y: auto; }
+  #navbar.menu-open .nav-links { display: flex !important; }
+  #navbar .user-card { right: 0; width: min(290px, calc(100vw - 24px)); max-width: calc(100vw - 24px); }
+  .site-footer, footer { max-width: 100%; }
+  body.page-dimensao .hero { height: auto; min-height: 0; padding: 104px 20px 72px; }
+  body.page-dimensao .hero-inner { width: 100%; max-width: 100%; }
+  body.page-dimensao .hero h1 { font-size: clamp(1.9rem, 8vw, 2.85rem); line-height: 1.13; letter-spacing: -.025em; }
+  body.page-dimensao .hero p { font-size: 15px; line-height: 1.6; }
+  body.page-dimensao .dimension-overview { width: calc(100% - 28px); max-width: calc(100% - 28px); padding: 20px; margin: -24px auto 0; border-radius: 18px; }
+  body.page-dimensao .dimension-overview-title { flex-direction: column; align-items: flex-start; }
+  body.page-dimensao .overview-caption { margin-left: 0; }
+  body.page-dimensao .dimension-stats { gap: 10px; margin: 18px 0; }
+  body.page-dimensao .dimension-stat { padding-right: 7px; }
+  body.page-dimensao .dimension-stat strong { font-size: clamp(23px, 6vw, 30px); }
+  body.page-dimensao .dimension-stat span { font-size: 11px; line-height: 1.35; }
+  body.page-dimensao .section-intro { padding: 36px 18px 5px; max-width: 100%; }
+  body.page-dimensao .section-intro h2 { font-size: clamp(24px, 6vw, 34px); }
+  body.page-dimensao .dimension-filter { padding-inline: 14px; gap: 8px; }
+  body.page-dimensao .dimension-filter button { min-height: 42px; }
+  body.page-dimensao .dimensao-resumo { padding: 12px 17px; flex-wrap: wrap; }
+  body.page-dimensao .modules { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 14px 14px 50px; gap: 14px; }
+  body.page-dimensao .module-body { padding: 17px; }
+  body.page-dimensao .viewer { width: 100%; }
+  body.page-apostila .main-content { width: 100%; min-width: 0; }
+  body.page-apostila .container { width: 100%; max-width: 100%; padding-inline: 16px; }
+  body.page-apostila .content-grid { grid-template-columns: minmax(0,1fr); }
+  body.page-apostila :is(.article-card,.questionario-card) { max-width: 100%; }
+  body.page-artigo :is(.article-card,.container,.content-grid) { max-width: 100%; }
+  body.page-artigo :is(table,pre) { display: block; overflow-x: auto; max-width: 100%; }
+  body.page-blog :is(.blog-grid,.posts-grid,.cards-grid) { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 580px) {
+  body.page-dimensao .modules { grid-template-columns: minmax(0,1fr); }
+  body.page-dimensao .hero { padding: 96px 16px 60px; }
+  body.page-dimensao .dimension-overview { margin-top: -14px; padding: 19px 17px; }
+  body.page-dimensao .dimension-filter { margin-top: 16px; }
+  body.page-dimensao .viewer { aspect-ratio: 4 / 3; }
+  body.page-dimensao .module-body { padding: 17px 18px 20px; }
+  body.page-apostila .container { padding-inline: 12px; }
+  body.page-apostila :is(.article-card,.questionario-card) { padding: 16px 14px; }
+}
+@media (max-width: 360px) {
+  #navbar .nav-logo-text { font-size: .88rem; }
+  #navbar .nav-logo { max-width: calc(100% - 94px); }
+  body.page-dimensao .dimension-stat strong { font-size: 23px; }
+  body.page-dimensao .dimension-stat span { font-size: 10px; }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script src="js/theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioTech University</title>
+<link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="chatbot.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="css/tipografia-padronizada.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/>
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script type="module" src="js/app-bootstrap.js"></script><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-1"/>
+</head>
+<body>
+<div class="page">
+
+  <div class="brand">
+    <img src="img/logo.png" alt="BioTech University logo">
+    <div class="brand-text">
+      <div class="line1">BIOTECH</div>
+      <div class="line2">UNIVERSITY</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="top-row">
+      <div>
+        <h1>BioTech</h1>
+        <div class="subtitle">Inovação em genética e biotecnologia</div>
+      </div>
+      <button class="theme-switch" id="themeToggle" aria-label="Alternar tema">
+        <span class="knob">🌙</span>
+      </button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLogin">Entrar</button>
+      <button class="tab" id="tabSignup">Cadastrar</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div class="panel active" id="loginPanel">
+      <h2>Bem-vindo de volta</h2><p>Acesse suas aulas, questionários e progresso com sua conta de aluno.</p>
+
+      <label for="loginEmail">E-mail Institucional</label>
+      <input type="email" id="loginEmail" name="email" placeholder="seu.email@biotech.com" required>
+
+      <label for="loginPass">Senha</label>
+      <input type="password" id="loginPass" name="password" placeholder="********" required>
+
+      <div class="success-msg" id="loginSuccess" role="status">Conta criada com sucesso! Agora entre com seu e-mail e senha.</div>
+      <div class="error-msg" id="loginError" style="color: #c0392b; font-size: 0.85rem; margin-top: 8px; display: none;"></div>
+
+      <button class="btn-main" id="loginBtn">Acessar Sistema</button>
+
+      <div class="switch-text">
+        Não tem uma conta? <span class="switch-link" id="goSignup">Cadastre-se</span>
+      </div>
+    </div>
+
+    <!-- SIGNUP PANEL -->
+    <div class="panel" id="signupPanel">
+      <h2>Criar conta de aluno</h2><p>Seu progresso será salvo no Firebase e estará disponível ao entrar novamente.</p>
+
+      <label for="signupName">Nome completo</label>
+      <input type="text" id="signupName" placeholder="Seu nome completo">
+
+      <label for="signupEmail">E-mail Institucional</label>
+      <input type="email" id="signupEmail" placeholder="seu.email@biotech.com">
+
+      <div class="row-two">
+        <div>
+          <label for="signupPass">Senha</label>
+          <input type="password" id="signupPass" placeholder="********">
+        </div>
+        <div>
+          <label for="signupPass2">Confirmar senha</label>
+          <input type="password" id="signupPass2" placeholder="********">
+        </div>
+      </div>
+
+      <!-- Mensagem de Erro de Cadastro -->
+      <div class="error-msg" id="signupError" style="color: #c0392b; font-size: 0.85rem; margin-top: 8px; display: none;"></div>
+
+      <button class="btn-main" id="signupBtn">Criar Conta</button>
+
+      <div class="success-msg" id="signupSuccess">Conta criada com sucesso! Você já pode entrar.</div>
+
+      <div class="switch-text">
+        Já tem uma conta? <span class="switch-link" id="goLogin">Entrar</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script type="text/biotech" src="js/script.js"></script>
+  <script type="text/biotech" src="chatbot.js"></script>
+  <script type="text/biotech" src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+</body>
+</html>

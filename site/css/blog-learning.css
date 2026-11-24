@@ -1,0 +1,17 @@
+/* Conteúdo geral do blog: separado dos avisos privados de turmas. */
+.blog-learning{max-width:1160px;width:calc(100% - 48px);margin:52px auto 20px;color:#163b2d}
+.blog-learning-kicker{font:700 12px 'DM Sans',sans-serif;letter-spacing:1.8px;color:#318262}
+.blog-learning-heading h2{font:700 clamp(28px,3.5vw,40px)/1.2 'Playfair Display',Georgia,serif;margin:12px 0;color:#143f2c}
+.blog-learning-heading p{font:400 15px/1.7 'DM Sans',sans-serif;color:#60766a;max-width:730px}
+.blog-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.blog-learning-card{background:#fff;border:1px solid #d7e7dd;border-radius:18px;padding:26px;box-shadow:0 7px 25px #123b2b0c;display:flex;flex-direction:column;gap:12px}
+.blog-learning-icon{display:grid;place-items:center;width:47px;height:47px;border-radius:12px;background:#e1f3e9;color:#227954;font-size:23px}
+.blog-learning-tag{font:700 11px 'DM Sans',sans-serif;letter-spacing:1px;color:#367d5c}
+.blog-learning-card h3{font:700 23px/1.25 'Playfair Display',Georgia,serif;color:#163b2d;margin:0}
+.blog-learning-card p{font:400 14px/1.8 'DM Sans',sans-serif;color:#596f61;margin:0;flex:1}
+.blog-learning-card a{display:inline-flex;gap:8px;align-items:center;color:#175a3d;text-decoration:none;font:700 14px 'DM Sans',sans-serif;margin-top:5px}
+.blog-learning-card a:hover{text-decoration:underline}
+.blog-notice-section{border-top:1px solid #e3ece5;margin-top:55px;background:#f3f7f4;padding:1px 0 30px}
+.blog-notice-section main.classroom{margin-top:35px}
+@media(max-width:900px){.blog-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.blog-learning{width:calc(100% - 28px);margin:34px auto 14px}.blog-learning-grid{grid-template-columns:1fr}.blog-learning-card{padding:20px}.blog-notice-section{margin-top:35px}}

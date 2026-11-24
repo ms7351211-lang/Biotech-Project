@@ -1,0 +1,16 @@
+/* BioTech homepage: layout seguro para smartphones */
+@media (max-width: 720px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { width: 100%; max-width: 100%; overflow-x: clip; }
+  .header { padding-inline: 16px; }
+  .hero { width: 100%; padding-inline: 18px; }
+  .hero-copy { max-width: 100%; min-width: 0; }
+  .hero h1 { font-size: clamp(2.15rem, 9vw, 3.4rem); max-width: 100%; overflow-wrap: break-word; }
+  .hero p { font-size: 16px; }
+  .hero-actions { width: 100%; }
+  .hero-actions .btn { max-width: 100%; }
+  .stats { flex-wrap: wrap; justify-content: flex-start; gap: 18px 26px; }
+  .stats div { flex: 1 1 110px; }
+  .course-grid,.offer-grid { grid-template-columns: minmax(0,1fr); }
+  :where(img,video,iframe) { max-width: 100%; }
+}
