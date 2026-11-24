@@ -241,3 +241,82 @@ html[data-theme="dark"] body.page-blog .blog-archive-heading {
   html[data-theme="dark"] body.page-blog .blog-learning-card { padding: 20px; }
   html[data-theme="dark"] body.page-blog .blog-archive-heading h2 { line-height: 1.2; }
 }
+
+
+/* BIOTECH — Footer compacto e acesso às configurações no Android (v3) */
+.account-settings-link {
+  display: block;
+  margin: 4px 0 10px;
+  padding: 11px 12px;
+  border: 1px solid #73ad85;
+  border-radius: 10px;
+  color: #133c27;
+  font: 700 13px 'DM Sans', sans-serif;
+  text-decoration: none;
+  text-align: center;
+}
+html[data-theme="dark"] .account-settings-link {color:#e8f6e5;border-color:#6fae84;}
+.account-settings-link:focus-visible,.mobile-settings-entry a:focus-visible {outline: 2px solid #98dc7c;outline-offset:3px;}
+.mobile-settings-entry {display: none;}
+@media (max-width: 800px) {
+  .mobile-settings-entry {display: list-item !important;}
+  .site-footer {padding: 0 !important;}
+  .site-footer .footer-inner,
+  body.page-blog .site-footer .footer-inner,
+  body.page-apostila .site-footer .footer-inner {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 16px 18px !important;
+    width: 100% !important;
+    padding: 23px 18px 13px !important;
+    max-width: 100% !important;
+  }
+  .site-footer .footer-brand {grid-column: 1 / -1;}
+  .site-footer .footer-logo {margin-bottom: 7px !important;}
+  .site-footer .footer-logo-icon {width: 32px !important;height:32px !important;}
+  .site-footer .footer-logo-text {font-size: 1.1rem !important;}
+  .site-footer .footer-tagline {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    max-width: 100% !important;
+    margin: 4px 0 0 !important;
+  }
+  .site-footer .footer-col,
+  body.page-blog .site-footer .footer-col,
+  body.page-apostila .site-footer .footer-col {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 5px !important;
+    min-width: 0;
+    width: auto !important;
+  }
+  .site-footer .footer-col h5 {margin: 0 0 5px !important;font-size: 11px !important;letter-spacing:.08em;}
+  .site-footer .footer-col a,.site-footer .footer-col span {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    min-height: 0 !important;
+    padding: 2px 0 !important;
+    overflow-wrap: anywhere;
+  }
+  .site-footer .footer-col:last-child {grid-column: 1 / -1;}
+  .site-footer .footer-col:last-child a,.site-footer .footer-col:last-child span {display:inline-block !important;}
+  .site-footer .footer-bottom,
+  body.page-blog .site-footer .footer-bottom,
+  body.page-apostila .site-footer .footer-bottom {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    gap: 4px !important;
+    padding: 11px 18px 17px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+}
+@media (max-width: 365px) {
+  .site-footer .footer-inner,
+  body.page-blog .site-footer .footer-inner,
+  body.page-apostila .site-footer .footer-inner {grid-template-columns: 1fr !important;gap: 11px !important;}
+  .site-footer .footer-brand,.site-footer .footer-col:last-child {grid-column: auto;}
+  .site-footer .footer-col {gap: 3px !important;}
+}

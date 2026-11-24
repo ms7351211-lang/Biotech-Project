@@ -5,12 +5,18 @@
 <title>Configurações da conta | BioTech University</title>
 <script src="js/theme.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/configuracoes.css?v=20261124-1">
+<link rel="stylesheet" href="css/configuracoes.css?v=20261124-mobile3">
 <style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add('auth-loading')</script>
 <script type="module" src="js/app-bootstrap.js?v=20261124-account1"></script>
 </head>
 <body>
-<header class="settings-header"><a href="sobre.html" class="brand">🌿 BioTech <span>University</span></a><a href="sobre.html" class="back">← Voltar ao site</a></header>
+<header class="settings-header">
+  <a href="sobre.html" class="brand" aria-label="BioTech University - início"><span class="brand-mark" aria-hidden="true">🌿</span><span class="brand-words">BioTech <span>University</span></span></a>
+  <nav class="settings-actions" aria-label="Navegação da conta">
+    <button type="button" class="settings-theme" aria-label="Alternar tema" title="Alternar tema">☾</button>
+    <a href="sobre.html" class="back">← <span>Voltar ao site</span></a>
+  </nav>
+</header>
 <main class="settings-main">
  <div class="page-heading"><span class="eyebrow">MINHA CONTA</span><h1>Configurações do perfil</h1><p>Gerencie seus dados de acesso com segurança. Suas aulas, salas e conquistas continuam vinculadas à sua conta.</p></div>
  <section class="identity"><div class="avatar" id="settingsAvatar">A</div><div><strong id="settingsDisplayName">Aluno</strong><span id="settingsDisplayEmail">Carregando...</span><small>ID de exibição: <b>001</b> · Membro desde <b id="settingsSince">—</b></small></div></section>
@@ -21,4 +27,12 @@
  </section>
 </main>
 <script type="text/biotech" src="js/configuracoes.js?v=20261124-1"></script>
+<script>
+(function(){
+ const b=document.querySelector('.settings-theme');if(!b)return;
+ const sync=()=>{let dark=document.documentElement.getAttribute('data-theme')==='dark';b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');};
+ b.addEventListener('click',()=>{window.BioTheme?.toggle();sync();});
+ document.addEventListener('biotheme',sync);sync();
+})();
+</script>
 </body></html>
