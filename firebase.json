@@ -16,14 +16,20 @@
     ],
     "rewrites": [
       {
-  "source": "**/*.html",
-  "headers": [
-    {
-      "key": "Cache-Control",
-      "value": "no-store, max-age=0"
-    }
-  ]
-},
+        "source": "/",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
       {
         "source": "**/*.js",
         "headers": [

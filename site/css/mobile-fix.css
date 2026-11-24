@@ -190,3 +190,54 @@
   body.page-blog .site-footer .footer-inner,
   body.page-apostila .site-footer .footer-inner { padding-inline: 18px !important; }
 }
+
+
+/* BioTech 2026-11-24 — contraste escuro no blog e acervo.
+   Incluído ao final do CSS mobile para prevalecer sobre as cores fixas anteriores. */
+html[data-theme="dark"] body.page-blog {
+  background: #0a1510;
+  color: #e5f3e9;
+}
+html[data-theme="dark"] body.page-blog .blog-learning,
+html[data-theme="dark"] body.page-blog .blog-archive { color: #e5f3e9; }
+html[data-theme="dark"] body.page-blog :is(
+  .blog-learning-heading h2,
+  .blog-archive-heading h2,
+  .blog-learning-card h3
+) { color: #eff9ef; }
+html[data-theme="dark"] body.page-blog :is(
+  .blog-learning-heading p,
+  .blog-archive-heading p,
+  .blog-learning-card p
+) { color: #bdd5c4; }
+html[data-theme="dark"] body.page-blog :is(.blog-learning-kicker, .blog-learning-tag) {
+  color: #95dbb1;
+}
+html[data-theme="dark"] body.page-blog .blog-learning-card {
+  background: #142c20;
+  color: #e5f3e9;
+  border-color: #31533d;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+html[data-theme="dark"] body.page-blog .blog-learning-icon {
+  background: #204b34;
+  color: #a4ebc2;
+}
+html[data-theme="dark"] body.page-blog .blog-learning-card a {
+  color: #a2e9bb;
+  text-underline-offset: 4px;
+}
+html[data-theme="dark"] body.page-blog .blog-learning-card a:hover {
+  color: #d7ffe0;
+}
+html[data-theme="dark"] body.page-blog .blog-notice-section {
+  background: #0d1c14;
+  border-top-color: #2d4c38;
+}
+html[data-theme="dark"] body.page-blog .blog-archive-heading {
+  color: #e5f3e9;
+}
+@media (max-width: 620px) {
+  html[data-theme="dark"] body.page-blog .blog-learning-card { padding: 20px; }
+  html[data-theme="dark"] body.page-blog .blog-archive-heading h2 { line-height: 1.2; }
+}

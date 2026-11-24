@@ -40,3 +40,48 @@ html[data-theme="dark"] .course-card h3,html[data-theme="dark"] .offer-card h3 {
   .brand-mark { width:29px; }
   .marketing-theme-toggle { width:34px; height:34px; flex-basis:34px; }
 }
+
+
+/* BioTech 2026-11-24 — contraste escuro na página de apresentação */
+html[data-theme="dark"] body {
+  background: #0a1811;
+  color: #eaf5eb;
+}
+html[data-theme="dark"] body .section:not(.hero),
+html[data-theme="dark"] body .courses,
+html[data-theme="dark"] body .offers-wrap {
+  color: #eaf5eb;
+}
+html[data-theme="dark"] body :is(.section-heading h2, .section h2, .courses h2, .offers h2, .campus h2, .contact h2) {
+  color: #eff9ef;
+}
+html[data-theme="dark"] body :is(.section-heading p, .course-card p, .offer-card p, .campus-copy > p, .contact-copy > p, .offers-sub) {
+  color: #c2d8c7;
+}
+html[data-theme="dark"] body :is(.course-card, .offer-card, .testimonial, .lead-form) {
+  background: #142d20;
+  border-color: #345842;
+  color: #edf6ee;
+}
+html[data-theme="dark"] body :is(.course-card h3, .offer-card h3, .card h3) {
+  color: #f0f8f0;
+}
+html[data-theme="dark"] body :is(.brand, .brand-text strong, .menu-btn) {
+  color: #e8f7eb;
+}
+html[data-theme="dark"] body .nav a { color: #d0e7d4; }
+html[data-theme="dark"] body .nav a:hover { color: #fff; background: #244633; }
+html[data-theme="dark"] body .hero::after {
+  background: linear-gradient(90deg, rgba(4,24,16,.92), rgba(7,36,24,.78) 58%, rgba(10,43,29,.48));
+}
+html[data-theme="dark"] body .hero :is(h1, p, .stats strong) { color: #fff; }
+html[data-theme="dark"] body .hero .stats span { color: #d0e7d4; }
+html[data-theme="dark"] body .hero .eyebrow { color: #e4f8e7; }
+html[data-theme="dark"] body .btn-outline { border-color: #a1c5af; color: #fff; }
+html[data-theme="dark"] body .btn-first-access { background: #c6f26b; color: #12311c; }
+@media(max-width:720px) {
+  html[data-theme="dark"] body .header { background: #0b2117; }
+  html[data-theme="dark"] body .header.menu-open .nav { background: #102b1d; }
+  html[data-theme="dark"] body .hero { padding-top: 56px; }
+  html[data-theme="dark"] body .course-card { min-width: 0; }
+}
