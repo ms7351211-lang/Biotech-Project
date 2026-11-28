@@ -69,6 +69,21 @@
             exemplo: 'Antes de usar dados de voluntários, avalie consentimento informado, necessidade de coleta, privacidade, aprovação ética aplicável e formas de comunicar resultados.',
             tecnica: 'Use uma lista de verificação ética: finalidade do estudo, riscos e benefícios, proteção de dados, tratamento equitativo e responsabilidade sobre os resultados.'
           },
+          'DNA e RNA': {
+            conceito: 'O DNA armazena a informação hereditária em dupla-hélice antiparalela composta por desoxirribonucleotídeos (A, T, C, G), enquanto o RNA atua na transcrição, processamento e tradução dessa informação em proteínas funcionais por meio dos tipos mRNA, tRNA e rRNA.',
+            exemplo: 'Durante a expressão gênica em eucariotos, a RNA polimerase II sintetiza o pré-mRNA a partir da fita molde 3\'→5\', seguido pela adição do cap 5\', cauda poli-A e remoção de íntrons pelo spliceossomo antes da tradução nos ribossomos.',
+            tecnica: 'Compare pareamento de bases, polaridade das fitas, diferenças químicas entre ribose e desoxirribose e etapas de iniciação, elongação e terminação da transcrição e tradução.'
+          },
+          'CRISPR-Cas9': {
+            conceito: 'O sistema CRISPR-Cas9 é uma endonuclease programável guiada por um RNA-guia (sgRNA) complementar à sequência-alvo do DNA, exigindo o motivo adjacente ao protoespaçador (PAM, como 5\'-NGG-3\' na SpCas9) para realizar a clivagem de dupla fita.',
+            exemplo: 'Após a quebra de dupla fita induzida pela Cas9, a célula repara o DNA por junção de extremidades não homólogas (NHEJ, gerando indels para knockout gênico) ou por reparo dirigido por homologia (HDR, inserindo sequências específicas com molde doador).',
+            tecnica: 'Avalie a especificidade da região seed do sgRNA, a presença do sítio PAM e o rastreamento de possíveis edições fora do alvo (off-target) por sequenciamento.'
+          },
+          'Introdução à Bioinformática': {
+            conceito: 'A bioinformática integra biologia molecular, estatística e ciência da computação para armazenar, alinhar, anotar e modelar grandes volumes de dados genômicos, transcriptômicos e proteômicos.',
+            exemplo: 'Utilizando algoritmos de alinhamento local como BLAST ou matrizes de substituição BLOSUM62, pesquisadores identificam regiões conservadas e inferem homologia funcional entre sequências recém-sequenciadas e bancos como GenBank e UniProt.',
+            tecnica: 'Inspecione formatos padrão como FASTA e FASTQ, controle a qualidade das leituras (Phred score) e valide predições in silico com evidências experimentais.'
+          },
           'Produção Científica': {
             conceito: 'A produção científica transforma perguntas investigáveis em resultados apresentados com métodos, análises e referências transparentes, permitindo a avaliação crítica por outras pessoas.',
             exemplo: 'Ao relatar um ensaio com microrganismos, apresente o problema, a metodologia, os resultados observados e a discussão sobre o que esses resultados permitem ou não concluir.',

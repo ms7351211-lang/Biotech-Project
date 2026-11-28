@@ -158,18 +158,24 @@
 <section class="video-section">
 <h2><i class="fas fa-play-circle"></i> Aula do Momento</h2>
 <div class="video-wrapper">
-<div class="video-player" id="videoPlayer">
-<i class="fas fa-play"></i>
-<p id="videoPlayerTitle">Genética Básica: Do DNA ao CRISPR</p>
-<span class="duration" id="videoPlayerDuration">Duração: 45 min</span>
+<div class="video-player video-player-embed" id="videoPlayer" style="position:relative;overflow:hidden;border-radius:14px;min-height:260px;background:#0a1914;">
+<iframe id="videoIframe" src="https://www.youtube.com/embed/JbzM3wtWOUU" title="Videoaula BioTech University" style="width:100%;height:100%;min-height:260px;border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 </div>
 <div class="video-details">
 <h3 id="videoTitle">Genética Básica: Do DNA ao CRISPR</h3>
 <p id="videoDesc">Nesta aula você irá aprender os conceitos fundamentais de hereditariedade, estrutura do DNA e como a técnica CRISPR está revolucionando a engenharia genética.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;">
 <span class="video-modulo-tag" id="videoModuloTag">Módulo 1</span>
-<button class="btn-download" onclick="baixarApostila('raciocinio-cientifico')">
-             Baixar Material PDF
-            </button>
+<span class="video-modulo-tag" id="videoPlayerDuration" style="opacity:0.85;">Duração: 25 min</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;">
+<a class="btn-download" id="btnPdfComplementar" href="pdfs/dna-rna-transcricao.pdf" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+<i class="fas fa-file-pdf"></i> Baixar Material PDF
+</a>
+<button class="btn-download" type="button" onclick="baixarApostila('raciocinio-cientifico')" style="opacity:0.9;">
+<i class="fas fa-print"></i> Apostila Resumida
+</button>
+</div>
 <p class="dimensao-status" id="dimensaoStatus"></p>
 </div>
 </div>
