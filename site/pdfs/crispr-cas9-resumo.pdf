@@ -1,20 +1,138 @@
 %PDF-1.4
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
-4 0 obj << /Length 149 >> stream
-BT /F1 18 Tf 50 720 Td (BioTech - CRISPR-Cas9 e Biosseguranca) Tj 0 -28 Td /F1 12 Tf (Material complementar da plataforma BioTech @biotech.com) Tj ET
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj
+5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
+6 0 obj << /Length 1151 >> stream
+BT
+/F2 18 Tf
+50 780 Td
+(Edicao Genica com CRISPR-Cas9) Tj
+/F1 11 Tf
+0 -20 Td
+(Modulo 2 - Engenharia Genetica e Terapias  |  BioTech University  |  Pagina 1/2) Tj
+ET
+0.22 0.52 0.35 RG 1.5 w 50 748 m 545 748 l S
+BT
+/F2 13 Tf
+50 724 Td
+(1. Origem Biologica do Sistema CRISPR) Tj
+ET
+BT
+/F1 10.5 Tf
+50 706 Td
+(CRISPR \(Clustered Regularly Interspaced Short Palindromic Repeats\) funciona) Tj
+ET
+BT
+/F1 10.5 Tf
+50 692 Td
+(originalmente como um sistema imune adaptativo em bacterias e arqueias contra) Tj
+ET
+BT
+/F1 10.5 Tf
+50 678 Td
+(bacteriofagos invasores.) Tj
+ET
+BT
+/F2 13 Tf
+50 650 Td
+(2. Componentes Moleculares da Ferramenta) Tj
+ET
+BT
+/F1 10.5 Tf
+50 632 Td
+(A tecnologia adaptada para biotecnologia utiliza dois elementos principais: a) Tj
+ET
+BT
+/F1 10.5 Tf
+50 618 Td
+(endonuclease Cas9 \(tesoura molecular\) e um RNA guia sintetico \(sgRNA\) projetado) Tj
+ET
+BT
+/F1 10.5 Tf
+50 604 Td
+(para reconhecer uma sequencia-alvo de 20 nucleotideos adjacente a um motivo PAM) Tj
+ET
+BT
+/F1 10.5 Tf
+50 590 Td
+(\(5'-NGG-3'\).) Tj
+ET
+0.5 0.5 0.5 RG 0.5 w 50 48 m 545 48 l S
+BT /F1 9 Tf 50 35 Td (Material Didatico Oficial - BioTech University - Uso Academico) Tj ET
 endstream endobj
-5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >> endobj
+8 0 obj << /Length 1177 >> stream
+BT
+/F2 18 Tf
+50 780 Td
+(Edicao Genica com CRISPR-Cas9) Tj
+/F1 11 Tf
+0 -20 Td
+(Modulo 2 - Engenharia Genetica e Terapias  |  BioTech University  |  Pagina 2/2) Tj
+ET
+0.22 0.52 0.35 RG 1.5 w 50 748 m 545 748 l S
+BT
+/F2 13 Tf
+50 724 Td
+(3. Mecanismos de Reparo Celular) Tj
+ET
+BT
+/F1 10.5 Tf
+50 706 Td
+(Apos a clivagem de dupla fita provocada pela Cas9, a celula repara o DNA por duas) Tj
+ET
+BT
+/F1 10.5 Tf
+50 692 Td
+(vias: NHEJ \(uniao de extremidades nao homologas, que gera pequenas insercoes ou) Tj
+ET
+BT
+/F1 10.5 Tf
+50 678 Td
+(delecoes para nocaute genico\) ou HDR \(reparo dirigido por homologia, que permite) Tj
+ET
+BT
+/F1 10.5 Tf
+50 664 Td
+(inserir sequencias corrigidas\).) Tj
+ET
+BT
+/F2 13 Tf
+50 636 Td
+(4. Aplicacoes e Bioetica) Tj
+ET
+BT
+/F1 10.5 Tf
+50 618 Td
+(Inclui terapias contra anemia falciforme, melhoramento agricola resistente a) Tj
+ET
+BT
+/F1 10.5 Tf
+50 604 Td
+(pragas e diagnosticos rapidos \(SHERLOCK/DETECTR\), exigindo rigoroso controle etico) Tj
+ET
+BT
+/F1 10.5 Tf
+50 590 Td
+(contra edicoes germinativas nao autorizadas.) Tj
+ET
+0.5 0.5 0.5 RG 0.5 w 50 48 m 545 48 l S
+BT /F1 9 Tf 50 35 Td (Material Didatico Oficial - BioTech University - Uso Academico) Tj ET
+endstream endobj
 xref
-0 6
+0 9
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000115 00000 n 
-0000000241 00000 n 
-0000000400 00000 n 
-trailer << /Size 6 /Root 1 0 R >>
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000001659 00000 n 
+0000001795 00000 n 
+trailer << /Size 9 /Root 1 0 R >>
 startxref
-470
+3024
 %%EOF

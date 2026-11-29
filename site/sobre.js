@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('click', (e) => {
-      if (!userProfile.contains(e.target)) {
+      if (userProfile && !userProfile.contains(e.target)) {
         userProfile.classList.remove('open');
       }
     });
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const user = JSON.parse(sessionData);
+    let user; try { user = JSON.parse(sessionData); } catch { localStorage.removeItem('userLoggedIn'); window.location.href = 'login.html'; return; }
 
     // Mapeamento dos dados salvos no cadastro/login
     const name = user.name || 'Usuário';

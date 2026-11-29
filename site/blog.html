@@ -84,7 +84,69 @@
 <article class="blog-learning-card"><div class="blog-learning-icon"><i class="ti ti-flask-2"></i></div><span class="blog-learning-tag">PESQUISA CIENTÍFICA</span><h3>Da pergunta à descoberta</h3><p>Uma pesquisa começa com uma questão clara, seguida por hipóteses, coleta e análise de dados. A comunicação de métodos, limitações e resultados ajuda outras pessoas a compreender e reproduzir o trabalho.</p><a href="producao-cientifica.html">Aprender sobre pesquisa <i class="ti ti-arrow-right"></i></a></article>
 </div>
 </section>
-<section class="blog-archive" id="blog-arquivo"><div class="blog-archive-heading"><span class="blog-learning-kicker"><i class="ti ti-archive"></i> ACERVO DO BLOG ORIGINAL</span><h2>Avisos, eventos e materiais do arquivo</h2><p>Conteúdos recuperados da versão anterior do Blog. As datas e os prazos são históricos e não representam comunicados atuais. Os lembretes e marcações servem para organizar esta lista no navegador.</p></div><div class="tabs" id="tabsBar">
+<section class="blog-archive" id="blog-arquivo"><div class="blog-archive-heading"><span class="blog-learning-kicker"><i class="ti ti-school"></i> MURAL POR SALAS &amp; COMUNICADOS</span><h2>Avisos das salas, professores e grêmio</h2><p>Filtre por sala de aula, categoria ou prioridade. Apenas professores, alunos autorizados e representantes do Grêmio podem publicar novos comunicados.</p></div>
+
+<div class="blog-publisher-box" id="blogPublisherBox" style="display:none;">
+  <div class="publisher-header">
+    <div>
+      <span class="publisher-badge" id="publisherRoleBadge">Autorizado</span>
+      <h3>Nova publicação no mural</h3>
+    </div>
+    <button type="button" class="publisher-toggle-btn" id="togglePublisherBtn"><i class="ti ti-plus"></i> Escrever aviso</button>
+  </div>
+  <form id="blogPostForm" class="publisher-form" style="display:none;">
+    <div class="publisher-grid">
+      <div>
+        <label for="postTitle">Título do comunicado</label>
+        <input type="text" id="postTitle" maxlength="180" placeholder="Ex.: Entrega do relatório de Genética" required>
+      </div>
+      <div>
+        <label for="postRoom">Sala de destino</label>
+        <select id="postRoom">
+          <option value="geral">Todas as salas (Geral)</option>
+          <option value="sala-1">Sala 1 — Biotecnologia A</option>
+          <option value="sala-2">Sala 2 — Biotecnologia B</option>
+          <option value="sala-3">Sala 3 — Pesquisa &amp; Lab</option>
+        </select>
+      </div>
+      <div>
+        <label for="postPriority">Prioridade (cor do card)</label>
+        <select id="postPriority">
+          <option value="urgente">🔴 Urgente (Alta prioridade)</option>
+          <option value="alta">🟠 Importante (Média-alta)</option>
+          <option value="normal" selected>🟢 Informativo / Estudo</option>
+          <option value="evento">🔵 Evento / Grêmio</option>
+        </select>
+      </div>
+      <div>
+        <label for="postCategory">Categoria</label>
+        <select id="postCategory">
+          <option value="urgente">Urgente</option>
+          <option value="info">Estudo</option>
+          <option value="evento">Eventos</option>
+          <option value="lab">Laboratório</option>
+        </select>
+      </div>
+    </div>
+    <label for="postBody">Mensagem</label>
+    <textarea id="postBody" rows="3" maxlength="5000" placeholder="Escreva os detalhes do aviso, prazos ou instruções para a turma..." required></textarea>
+    <div class="publisher-actions">
+      <span id="publisherAuthorInfo" class="publisher-author-info"></span>
+      <button type="submit" class="btn-publish-post"><i class="ti ti-send"></i> Publicar no Blog</button>
+    </div>
+  </form>
+</div>
+
+<div class="room-filter-bar" id="roomFilterBar">
+  <span class="room-filter-label"><i class="ti ti-door"></i> Sala:</span>
+  <button type="button" class="room-pill active" data-room="todas">Todas as salas</button>
+  <button type="button" class="room-pill" data-room="geral">Geral</button>
+  <button type="button" class="room-pill" data-room="sala-1">Sala 1</button>
+  <button type="button" class="room-pill" data-room="sala-2">Sala 2</button>
+  <button type="button" class="room-pill" data-room="sala-3">Sala 3</button>
+</div>
+
+<div class="tabs" id="tabsBar">
 <button class="tab active" data-cat="todos">Todos</button>
 <button class="tab" data-cat="urgente">Urgente</button>
 <button class="tab" data-cat="info">Estudo</button>

@@ -1,20 +1,148 @@
 %PDF-1.4
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
-4 0 obj << /Length 144 >> stream
-BT /F1 18 Tf 50 720 Td (BioTech - DNA, RNA e Transcricao) Tj 0 -28 Td /F1 12 Tf (Material complementar da plataforma BioTech @biotech.com) Tj ET
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj
+5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
+6 0 obj << /Length 1387 >> stream
+BT
+/F2 18 Tf
+50 780 Td
+(DNA, RNA e Transcricao Genica) Tj
+/F1 11 Tf
+0 -20 Td
+(Modulo 1 - Biologia Molecular e Genetica  |  BioTech University  |  Pagina 1/2) Tj
+ET
+0.22 0.52 0.35 RG 1.5 w 50 748 m 545 748 l S
+BT
+/F2 13 Tf
+50 724 Td
+(1. Estrutura dos Acidos Nucleicos) Tj
+ET
+BT
+/F1 10.5 Tf
+50 706 Td
+(O DNA \(acido desoxirribonucleico\) e formado por duas cadeias antiparalelas de) Tj
+ET
+BT
+/F1 10.5 Tf
+50 692 Td
+(nucleotideos unidas por ligacoes de hidrogenio entre bases nitrogenadas) Tj
+ET
+BT
+/F1 10.5 Tf
+50 678 Td
+(complementares: Adenina \(A\) pareia com Timina \(T\) por duas ligacoes, enquanto) Tj
+ET
+BT
+/F1 10.5 Tf
+50 664 Td
+(Citosina \(C\) pareia com Guanina \(G\) por tres ligacoes.) Tj
+ET
+BT
+/F1 10.5 Tf
+50 644 Td
+(O RNA \(acido ribonucleico\) apresenta ribose como acucar, fita simples na maioria) Tj
+ET
+BT
+/F1 10.5 Tf
+50 630 Td
+(dos processos celulares e Uracila \(U\) no lugar da Timina.) Tj
+ET
+BT
+/F2 13 Tf
+50 602 Td
+(2. Replicacao Semiconservativa do DNA) Tj
+ET
+BT
+/F1 10.5 Tf
+50 584 Td
+(Antes da divisao celular, a helicase desenrola a dupla-helice e a DNA polimerase) Tj
+ET
+BT
+/F1 10.5 Tf
+50 570 Td
+(sintetiza novas fitas no sentido 5' para 3', preservando uma fita parental em cada) Tj
+ET
+BT
+/F1 10.5 Tf
+50 556 Td
+(molecula-filha.) Tj
+ET
+0.5 0.5 0.5 RG 0.5 w 50 48 m 545 48 l S
+BT /F1 9 Tf 50 35 Td (Material Didatico Oficial - BioTech University - Uso Academico) Tj ET
 endstream endobj
-5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >> endobj
+8 0 obj << /Length 1183 >> stream
+BT
+/F2 18 Tf
+50 780 Td
+(DNA, RNA e Transcricao Genica) Tj
+/F1 11 Tf
+0 -20 Td
+(Modulo 1 - Biologia Molecular e Genetica  |  BioTech University  |  Pagina 2/2) Tj
+ET
+0.22 0.52 0.35 RG 1.5 w 50 748 m 545 748 l S
+BT
+/F2 13 Tf
+50 724 Td
+(3. Transcricao: Do DNA ao RNA Mensageiro) Tj
+ET
+BT
+/F1 10.5 Tf
+50 706 Td
+(Durante a transcricao, a RNA polimerase reconhece a regiao promotora do gene, abre) Tj
+ET
+BT
+/F1 10.5 Tf
+50 692 Td
+(localmente a fita de DNA e sintetiza o pre-mRNA complementar a fita molde.) Tj
+ET
+BT
+/F1 10.5 Tf
+50 672 Td
+(Em eucariontes, o pre-mRNA passa por processamento \(splicing\), removendo introns e) Tj
+ET
+BT
+/F1 10.5 Tf
+50 658 Td
+(unindo exons antes de seguir ao citoplasma.) Tj
+ET
+BT
+/F2 13 Tf
+50 630 Td
+(4. Traducao e Codigo Genetico) Tj
+ET
+BT
+/F1 10.5 Tf
+50 612 Td
+(Nos ribossomos, cada trinca de bases \(codon\) do mRNA e lida pelo anticodon do tRNA) Tj
+ET
+BT
+/F1 10.5 Tf
+50 598 Td
+(correspondente, incorporando aminoacidos especificos ate encontrar um codon de) Tj
+ET
+BT
+/F1 10.5 Tf
+50 584 Td
+(parada \(UAA, UAG ou UGA\).) Tj
+ET
+0.5 0.5 0.5 RG 0.5 w 50 48 m 545 48 l S
+BT /F1 9 Tf 50 35 Td (Material Didatico Oficial - BioTech University - Uso Academico) Tj ET
+endstream endobj
 xref
-0 6
+0 9
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000115 00000 n 
-0000000241 00000 n 
-0000000400 00000 n 
-trailer << /Size 6 /Root 1 0 R >>
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000001895 00000 n 
+0000002031 00000 n 
+trailer << /Size 9 /Root 1 0 R >>
 startxref
-470
+3266
 %%EOF

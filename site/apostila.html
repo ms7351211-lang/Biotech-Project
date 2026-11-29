@@ -305,6 +305,31 @@
 </div>
 <div class="certificado-info">
 <h3>Certificado de Conclusão</h3>
+<!-- ===== DASHBOARD DE DESEMPENHO ===== -->
+<section class="study-dashboard-section" id="studyDashboardSection" style="margin: 2.5rem 0; padding: 1.75rem; border-radius: 18px; background: rgba(112, 174, 132, 0.08); border: 1px solid rgba(112, 174, 132, 0.28);">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:1.25rem;">
+    <div>
+      <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#70ae84;">Analytics Acadêmico</span>
+      <h2 style="margin:4px 0 0;font-size:1.45rem;">Dashboard de Progresso nos Estudos</h2>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div style="padding:10px 16px;border-radius:12px;background:rgba(0,0,0,0.18);min-width:120px;">
+        <small style="display:block;font-size:11px;opacity:.75;">Módulos Concluídos</small>
+        <strong id="dashModulosConcluidos" style="font-size:1.25rem;color:#70ae84;">0 / 4</strong>
+      </div>
+      <div style="padding:10px 16px;border-radius:12px;background:rgba(0,0,0,0.18);min-width:120px;">
+        <small style="display:block;font-size:11px;opacity:.75;">Média Questionários</small>
+        <strong id="dashMediaGeral" style="font-size:1.25rem;color:#70ae84;">0%</strong>
+      </div>
+      <div style="padding:10px 16px;border-radius:12px;background:rgba(0,0,0,0.18);min-width:120px;">
+        <small style="display:block;font-size:11px;opacity:.75;">Aulas Estudadas</small>
+        <strong id="dashAulasTotal" style="font-size:1.25rem;color:#70ae84;">0</strong>
+      </div>
+    </div>
+  </div>
+  <div id="studyChartBars" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;"></div>
+</section>
+<!-- ===== FIM DASHBOARD ===== -->
 <p>Complete todos os questionários para liberar seu certificado oficial da BioTech Solutions.</p>
 <div class="certificado-progresso">
 <span class="cert-label">Progresso geral:</span>

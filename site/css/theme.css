@@ -865,3 +865,30 @@ body.page-artigo:not(:has(.quiz-form)) .article-content {
     padding-right: 20px !important;
   }
 }
+
+/* =====================================================
+   ANIMAÇÕES GLOBAIS SUAVES (BIO-MOTION)
+   ===================================================== */
+@keyframes bioFadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bioPulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+main > section, .card, .notice-card, .blog-learning-card, .settings-card, .panel {
+  animation: bioFadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.blog-learning-card, .notice-card, .settings-card, .btn-main, .nav-links a {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+.blog-learning-card:hover, .settings-card:hover {
+  transform: translateY(-4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  main > section, .card, .notice-card, .blog-learning-card, .settings-card, .panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}

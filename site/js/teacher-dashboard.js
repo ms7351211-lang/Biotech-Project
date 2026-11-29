@@ -33,8 +33,15 @@
   function renderRoster(){
     const members=state.students.filter(s=>s.classId===state.selected);
     el('roster').innerHTML=!state.selected?'<div class="empty">Selecione uma sala à esquerda.</div>':!members.length?'<div class="empty">Esta sala ainda não tem alunos vinculados.</div>':members.map(s=>{
-      const v=summary(state.progress[s.uid]);return `<div class="student-row"><div><strong>${esc(s.name||'Sem nome')}</strong><small>${esc(s.email||'')}</small><div class="metrics"><span>Aulas: ${v?v.done+'/'+(v.total||'?'):'sem dados'}</span><span>Questionários: ${v&&v.average!==null?v.average+'% de média':'sem dados'}</span></div></div></div>`;
+      const v=summary(state.progress[s.uid]);
+      const roleVal=s.blogRole||'';
+      return `<div class="student-row"><div><strong>${esc(s.name||'Sem nome')}</strong><small>${esc(s.email||'')}</small><div class="metrics"><span>Aulas: ${v?v.done+'/'+(v.total||'?'):'sem dados'}</span><span>Questionários: ${v&&v.average!==null?v.average+'% de média':'sem dados'}</span></div><div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><label style="font-size:12px;opacity:.85;">Permissão no Blog:</label><select data-blog-role="${esc(s.uid)}" style="padding:4px 8px;border-radius:8px;font-size:12px;"><option value="" ${roleVal===''?'selected':''}>Somente leitura</option><option value="student_authorized" ${roleVal==='student_authorized'?'selected':''}>Aluno autorizado</option><option value="gremio" ${roleVal==='gremio'?'selected':''}>Membro do Grêmio</option></select></div></div></div>`;
     }).join('');
+    el('roster').querySelectorAll('select[data-blog-role]').forEach(sel=>sel.onchange=async()=>{
+      sel.disabled=true;
+      try{await DB.setStudentBlogPermission(sel.dataset.blogRole,sel.value);message('Permissão de publicação no Blog atualizada.');await refresh();}
+      catch(e){message('Erro ao atualizar permissão no Blog: '+e.message,true);sel.disabled=false;}
+    });
   }
   function renderStudents(){
     const q=el('studentSearch').value.toLocaleLowerCase('pt-BR');

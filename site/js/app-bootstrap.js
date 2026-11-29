@@ -19,14 +19,14 @@ try{
  if(page!=='login.html'){
   const user=await DB.session();if(!user){location.replace('login.html');throw Error('REDIRECT');}
   const p=await DB.profile(user);window.BioProfile=p;
-  if(p.role==='teacher' && page!=='professor.html'){location.replace('professor.html');throw Error('REDIRECT');}
+  if(p.role==='teacher' && page!=='professor.html' && page!=='blog.html'){location.replace('professor.html');throw Error('REDIRECT');}
   if(p.role!=='teacher' && page==='professor.html'){location.replace('sobre.html');throw Error('REDIRECT');}
   try { if(p.role!=='teacher')await DB.hydrate(user.uid); } catch (err) { console.warn('[BioTech] Progresso local preservado; sincronização remota indisponível:',err); }
   localStorage.removeItem('users');
   const memberSince=p.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado';
   if(p.role!=='teacher')localStorage.setItem('userLoggedIn',JSON.stringify({...p,id:'001',course:'Biotecnologia',since:memberSince}));
   localStorage.setItem('biotech_nome_usuario',p.name);
-  window.dispatchEvent(new CustomEvent('biotech-profile-ready',{detail:{name:p.name,email:p.email,uid:p.uid,role:p.role}}));
+  window.dispatchEvent(new CustomEvent('biotech-profile-ready',{detail:{name:p.name,email:p.email,uid:p.uid,role:p.role,classId:p.classId||'',blogRole:p.blogRole||''}}));
   document.addEventListener('click',e=>{if(e.target.closest('#logoutBtn,[data-logout]')){e.preventDefault();e.stopImmediatePropagation();(async()=>{await window.BioFlush?.();await DB.logout();})().catch(err=>banner(err.message,true));}},true);
   // Salvamento automático e silencioso, sem beforeunload ou interrupção de navegação.
   // O localStorage é o registro imediato; a nuvem recebe alterações em segundo plano.
