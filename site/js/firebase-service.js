@@ -1,7 +1,7 @@
 import {firebaseConfig} from './firebase-config.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,reauthenticateWithCredential,EmailAuthProvider,verifyBeforeUpdateEmail,updatePassword} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,serverTimestamp,getDocs,collection,query,where,addDoc,updateDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp,getDocs,collection,query,where,addDoc,updateDoc,deleteDoc,orderBy} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 let auth, db;
 export const keys=['biotech_aulas_concluidas','biotech_questionarios_por_aula_v1','biotech_progresso_modulos_v1','biotech_progresso_questionarios','biotech_aula_ativa'];
 export function init(){
@@ -11,13 +11,16 @@ export function init(){
 export const session=()=>new Promise((resolve,reject)=>{const off=onAuthStateChanged(auth,user=>{off();resolve(user);},reject);});
 export const login=(email,password)=>signInWithEmailAndPassword(auth,email,password);
 export async function signup(name,email,password){
-  if(email.trim().toLowerCase().endsWith('@biotech.prof.com'))throw Error('O cadastro docente está desativado. Use uma conta de aluno.');
+  const cleanEmail=email.trim().toLowerCase();
+  if(cleanEmail.endsWith('@biotech.docente.com'))throw Error('O cadastro docente é configurado pela administração. Use sua conta de aluno @biotech.educ.com.');
+  if(!cleanEmail.endsWith('@biotech.educ.com'))throw Error('Use um e-mail institucional @biotech.educ.com para criar sua conta de aluno.');
   const {user}=await createUserWithEmailAndPassword(auth,email,password);
   // Firebase autentica automaticamente ao criar a conta.
   // Grave o perfil com a sessão temporária e encerre essa sessão antes de voltar ao login.
   try {
     await setDoc(doc(db,'users',user.uid),{name,email:user.email,role:'student',createdAt:serverTimestamp()});
   } finally {
+    clearLocalProgress();localStorage.removeItem(OWNER_KEY);
     await signOut(auth);
   }
   return user;
@@ -29,7 +32,7 @@ export async function profile(user){
   if(permission.exists() && permission.data()?.active===true){
     return {uid:user.uid,name:permission.data().name||user.displayName||'Professor',email:user.email,role:'teacher'};
   }
-  if(user.email?.toLowerCase().endsWith('@biotech.prof.com'))throw Error('Acesso docente não autorizado. Peça a ativação da conta ao administrador.');
+  if(user.email?.toLowerCase().endsWith('@biotech.docente.com'))throw Error('Acesso docente não autorizado. Peça a ativação da conta ao administrador.');
   const fallback={uid:user.uid,name:user.displayName||user.email?.split('@')[0]||'Aluno',email:user.email,role:'student'};
   const ref=doc(db,'users',user.uid);
   let snap=await getDoc(ref);
@@ -59,7 +62,12 @@ export async function changeName(newName){
   const user=signedUser();if(!user)throw Error('Entre na sua conta novamente.');
   const name=String(newName||'').trim();
   if(name.length<2||name.length>200)throw Error('Informe um nome de 2 a 200 caracteres.');
-  // Salvar primeiro no Firestore, depois sincronizar com o Auth.
+  const tPerm=await getDoc(doc(db,'teacherAccess',user.uid));
+  if(tPerm.exists() && tPerm.data()?.active===true){
+    await updateDoc(doc(db,'teacherAccess',user.uid),{name});
+    await updateProfile(user,{displayName:name});
+    return name;
+  }
   await updateDoc(doc(db,'users',user.uid),{name});
   await updateProfile(user,{displayName:name});
   return name;
@@ -69,7 +77,8 @@ export async function changeEmail(newEmail,currentPassword){
   const email=String(newEmail||'').trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('E-mail inválido.');
   if(email===user.email.toLowerCase())throw Error('Digite um e-mail diferente do atual.');
-  if(email.endsWith('@biotech.prof.com'))throw Error('E-mails docentes são reservados.');
+  if(email.endsWith('@biotech.docente.com'))throw Error('E-mails @biotech.docente.com são reservados aos docentes.');
+  if(!email.endsWith('@biotech.educ.com'))throw Error('O novo e-mail deve terminar com @biotech.educ.com.');
   await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,currentPassword));
   // O Auth não altera o endereço até o usuário confirmar o link enviado.
   await verifyBeforeUpdateEmail(user,email);
@@ -92,7 +101,35 @@ export async function listStudents(){
 }
 export async function createClass(teacherId,name){
   const label=name.trim();if(!label||label.length>80)throw Error('Use um nome de sala entre 1 e 80 caracteres.');
-  await addDoc(collection(db,'classes'),{name:label,teacherId,createdAt:serverTimestamp()});
+  const ref=await addDoc(collection(db,'classes'),{name:label,teacherId,createdAt:serverTimestamp()});
+  return ref.id;
+}
+
+export async function ensureInitialTeacherRooms(teacherId, studentsList=[]){
+  const existing=await listClasses(teacherId);
+  if(existing.length>=2)return existing;
+  const presetNames=['Sala 1 — Biotecnologia A','Sala 2 — Biotecnologia B'];
+  const created=[];
+  for(const n of presetNames){
+    if(!existing.some(c=>c.name.toLowerCase()===n.toLowerCase())){
+      try{
+        const id=await createClass(teacherId,n);
+        created.push({id,name:n,teacherId});
+      }catch(e){console.warn('[BioTech] Não foi possível criar sala inicial:',n,e);}
+    }
+  }
+  const allRooms=[...existing,...created];
+  const sala1=allRooms.find(c=>c.name.includes('Sala 1'))||allRooms[0];
+  if(sala1 && Array.isArray(studentsList) && studentsList.length>0){
+    const unassigned=studentsList.filter(s=>!s.classId);
+    for(const st of unassigned.slice(0,2)){
+      try{
+        await assignStudent(st.uid,sala1.id);
+        st.classId=sala1.id;
+      }catch(e){console.warn('[BioTech] Vinculação inicial pendente para:',st.uid,e);}
+    }
+  }
+  return await listClasses(teacherId);
 }
 export async function assignStudent(studentUid,classId){
   const ref=doc(db,'users',studentUid);
@@ -103,18 +140,71 @@ export async function readStudentProgress(studentUid){
   return snap.exists()?snap.data():null;
 }
 export async function logout(){
-  await signOut(auth);keys.forEach(k=>localStorage.removeItem(k));
+  await signOut(auth);clearLocalProgress();localStorage.removeItem(OWNER_KEY);
   localStorage.removeItem('userLoggedIn');location.href='login.html';
 }
+const OWNER_KEY='biotech_progress_owner_uid';
+export function clearLocalProgress(){
+  keys.forEach(k=>localStorage.removeItem(k));
+  localStorage.removeItem('biotech_blog_acervo_estado');
+}
 export async function hydrate(uid){
+  const prevOwner=localStorage.getItem(OWNER_KEY);
+  // Se outra conta estava usando este navegador (ou não havia dono vinculado),
+  // limpa o cache local antes de carregar exclusivamente o progresso deste uid.
+  if(prevOwner!==uid){
+    clearLocalProgress();
+    localStorage.setItem(OWNER_KEY,uid);
+  }
   const snap=await getDoc(doc(db,'progress',uid));
-  const saved=snap.data()?.data||{};
-  // Sem registro remoto: preserve o progresso local existente.
-  // Com registro remoto: atualize apenas chaves que realmente foram sincronizadas.
-  keys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(saved,k))localStorage.setItem(k,JSON.stringify(saved[k]));});
+  const saved=snap.exists()?(snap.data()?.data||{}):{};
+  // Carrega estritamente o que pertence a este uid; chaves ausentes no Firestore ficam vazias.
+  keys.forEach(k=>{
+    if(Object.prototype.hasOwnProperty.call(saved,k)){
+      localStorage.setItem(k,JSON.stringify(saved[k]));
+    } else {
+      localStorage.removeItem(k);
+    }
+  });
 }
 export async function saveProgress(uid){
+  const owner=localStorage.getItem(OWNER_KEY);
+  if(owner && owner!==uid)return;
+  localStorage.setItem(OWNER_KEY,uid);
   const data={};for(const k of keys){try{const raw=localStorage.getItem(k);if(raw!==null)data[k]=JSON.parse(raw);}catch{}}
-  // Um único documento do aluno, sem consultar turmas nem funções pagas.
+  // Um único documento isolado por uid do aluno.
   await setDoc(doc(db,'progress',uid),{data,updatedAt:serverTimestamp()});
+}
+
+// Blog por salas e permissões de escrita (professores, alunos autorizados e grêmio)
+export async function listStudentClasses(){
+  const snap=await getDocs(collection(db,'classes'));
+  return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+export async function listBlogPosts(){
+  const snap=await getDocs(query(collection(db,'blogPosts'),orderBy('createdAt','desc')));
+  return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+export async function createBlogPost(post){
+  const user=signedUser();if(!user)throw Error('Faça login para publicar.');
+  await addDoc(collection(db,'blogPosts'),{
+    title:String(post.title||'').trim(),
+    body:String(post.body||'').trim(),
+    category:post.category||'info',
+    priority:post.priority||'normal',
+    roomId:post.roomId||'geral',
+    roomName:post.roomName||'Todas as salas',
+    authorGroup:post.authorGroup||'professor',
+    authorName:post.authorName||user.displayName||'Usuário',
+    authorUid:user.uid,
+    place:String(post.place||'Portal BioTech').trim(),
+    createdAt:serverTimestamp()
+  });
+}
+export async function deleteBlogPost(postId){
+  await deleteDoc(doc(db,'blogPosts',postId));
+}
+export async function setStudentBlogPermission(studentUid,blogRole){
+  // blogRole: '' | 'student_authorized' | 'gremio'
+  await updateDoc(doc(db,'users',studentUid),{blogRole:blogRole||''});
 }

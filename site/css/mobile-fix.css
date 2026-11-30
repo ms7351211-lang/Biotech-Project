@@ -245,17 +245,34 @@ html[data-theme="dark"] body.page-blog .blog-archive-heading {
 
 /* BIOTECH — Footer compacto e acesso às configurações no Android (v3) */
 .account-settings-link {
-  display: block;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
   margin: 4px 0 10px;
-  padding: 11px 12px;
-  border: 1px solid #73ad85;
-  border-radius: 10px;
-  color: #133c27;
-  font: 700 13px 'DM Sans', sans-serif;
-  text-decoration: none;
+  padding: 11px 14px;
+  background: linear-gradient(135deg, #1b5e3a 0%, #267a4d 100%) !important;
+  border: 1px solid #2e8b57 !important;
+  border-radius: 12px;
+  color: #ffffff !important;
+  font: 700 13px 'DM Sans', sans-serif !important;
+  text-decoration: none !important;
   text-align: center;
+  box-shadow: 0 4px 12px rgba(27, 94, 58, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
-html[data-theme="dark"] .account-settings-link {color:#e8f6e5;border-color:#6fae84;}
+.account-settings-link:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(27, 94, 58, 0.3);
+}
+html[data-theme="dark"] .account-settings-link {
+  background: linear-gradient(135deg, #215c3d 0%, #2d7a52 100%) !important;
+  color: #f3fbf4 !important;
+  border-color: #66b884 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
 .account-settings-link:focus-visible,.mobile-settings-entry a:focus-visible {outline: 2px solid #98dc7c;outline-offset:3px;}
 .mobile-settings-entry {display: none;}
 @media (max-width: 800px) {

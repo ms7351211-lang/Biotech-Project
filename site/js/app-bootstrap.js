@@ -18,16 +18,25 @@ try{
  DB.init();
  if(page!=='login.html'){
   const user=await DB.session();if(!user){location.replace('login.html');throw Error('REDIRECT');}
-  const p=await DB.profile(user);window.BioProfile=p;
-  if(p.role==='teacher' && page!=='professor.html'){location.replace('professor.html');throw Error('REDIRECT');}
-  if(p.role!=='teacher' && page==='professor.html'){location.replace('sobre.html');throw Error('REDIRECT');}
-  try { if(p.role!=='teacher')await DB.hydrate(user.uid); } catch (err) { console.warn('[BioTech] Progresso local preservado; sincronização remota indisponível:',err); }
+  const isLikelyTeacher=user.email?.toLowerCase().endsWith('@biotech.docente.com');
+  let hydratePromise=Promise.resolve();
+  if(!isLikelyTeacher){
+   if(localStorage.getItem('biotech_progress_owner_uid')!==user.uid){
+    DB.clearLocalProgress?.();
+    localStorage.setItem('biotech_progress_owner_uid',user.uid);
+   }
+   hydratePromise=DB.hydrate(user.uid).catch(err=>{console.warn('[BioTech] Progresso isolado para esta conta; sincronização remota indisponível:',err);});
+  }
+  const [p]=await Promise.all([DB.profile(user),hydratePromise]);
+  window.BioProfile=p;
+  if(p.role!=='teacher' && (page==='professor.html' || page==='alunos.html')){location.replace('sobre.html');throw Error('REDIRECT');}
+  if(p.role==='teacher'){DB.clearLocalProgress?.();}
   localStorage.removeItem('users');
   const memberSince=p.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado';
   if(p.role!=='teacher')localStorage.setItem('userLoggedIn',JSON.stringify({...p,id:'001',course:'Biotecnologia',since:memberSince}));
   localStorage.setItem('biotech_nome_usuario',p.name);
-  window.dispatchEvent(new CustomEvent('biotech-profile-ready',{detail:{name:p.name,email:p.email,uid:p.uid,role:p.role}}));
-  document.addEventListener('click',e=>{if(e.target.closest('#logoutBtn,[data-logout]')){e.preventDefault();e.stopImmediatePropagation();(async()=>{await window.BioFlush?.();await DB.logout();})().catch(err=>banner(err.message,true));}},true);
+  window.dispatchEvent(new CustomEvent('biotech-profile-ready',{detail:{name:p.name,email:p.email,uid:p.uid,role:p.role,classId:p.classId||'',blogRole:p.blogRole||''}}));
+  document.addEventListener('click',e=>{if(e.target.closest('#logoutBtn,[data-logout]')){e.preventDefault();e.stopImmediatePropagation();(async()=>{await window.BioFlush?.();DB.clearLocalProgress?.();localStorage.removeItem('biotech_progress_owner_uid');await DB.logout();})().catch(err=>banner(err.message,true));}},true);
   // Salvamento automático e silencioso, sem beforeunload ou interrupção de navegação.
   // O localStorage é o registro imediato; a nuvem recebe alterações em segundo plano.
   let timer, chain=Promise.resolve(), revision=0, syncedRevision=0;
@@ -75,17 +84,58 @@ try{
  const profile=window.BioProfile;
  if(profile){
   const name=profile.name||profile.email?.split('@')[0]||'Usuário';
-  const fields={userTriggerName:name,userCardName:name,userCardEmail:profile.email||'',userAvatar:name.charAt(0).toUpperCase(),userCardAvatar:name.charAt(0).toUpperCase(),userCardCourse:'Biotecnologia',userCardId:'001',userCardSince:profile.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado'};
+  const isTeacher=profile.role==='teacher';
+  const fields={
+    userTriggerName:name,
+    userCardName:name,
+    userCardEmail:profile.email||'',
+    userAvatar:name.charAt(0).toUpperCase(),
+    userCardAvatar:name.charAt(0).toUpperCase(),
+    userCardCourse:isTeacher?'Docente · Biotecnologia':'Biotecnologia',
+    userCardId:isTeacher?'DOCENTE':'001',
+    userCardSince:profile.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||(isTeacher?'Ativo':'Não registrado')
+  };
   for(const [id,value] of Object.entries(fields)){const node=document.getElementById(id);if(node)node.textContent=value;}
-  // Link de configuração compartilhado pelos cards das páginas de aluno.
-  if(profile.role==='student'){
-    const footer=document.querySelector('#userCard .user-card-footer');
-    if(footer&&!footer.querySelector('.account-settings-link')){
-      const link=document.createElement('a');link.className='account-settings-link';
-      link.href='configuracoes.html';link.textContent='⚙ Configurações da conta';
-      link.style.cssText='display:block;text-align:center;padding:11px 12px;margin:5px 0 10px;border:1px solid #70ae84;border-radius:12px;color:inherit;text-decoration:none;font-weight:700;font:600 13px DM Sans,sans-serif';
-      footer.prepend(link);
+
+  // Para professores: remove "Sobre" e "Apostila", adiciona "Alunos" e "Minhas Salas"
+  if(isTeacher){
+    const navList=document.getElementById('menu-principal');
+    if(navList){
+      navList.querySelectorAll('a[href="sobre.html"],a[href="apostila.html"],a[href="dimensao.html"]').forEach(a=>a.parentElement?.remove());
+      if(!navList.querySelector('a[href="alunos.html"]')){
+        const liAlunos=document.createElement('li');
+        const aAlunos=document.createElement('a');
+        aAlunos.href='alunos.html';
+        aAlunos.textContent='Alunos';
+        if(page==='alunos.html')aAlunos.classList.add('active');
+        const blogItem=navList.querySelector('a[href="blog.html"]')?.parentElement;
+        if(blogItem)navList.insertBefore(liAlunos,blogItem);
+        else navList.appendChild(liAlunos);
+        liAlunos.appendChild(aAlunos);
+      }
+      if(!navList.querySelector('a[href="professor.html"]')){
+        const liSalas=document.createElement('li');
+        const aSalas=document.createElement('a');
+        aSalas.href='professor.html';
+        aSalas.textContent='Minhas Salas';
+        if(page==='professor.html')aSalas.classList.add('active');
+        const mobileEntry=navList.querySelector('.mobile-settings-entry');
+        liSalas.appendChild(aSalas);
+        if(mobileEntry)navList.insertBefore(liSalas,mobileEntry);
+        else navList.appendChild(liSalas);
+      }
     }
+  }
+
+  // No card de perfil: botão de configurações de perfil
+  const footer=document.querySelector('#userCard .user-card-footer');
+  if(footer&&!footer.querySelector('.account-settings-link')){
+    const link=document.createElement('a');link.className='account-settings-link';
+    link.href='configuracoes.html';
+    link.innerHTML=isTeacher
+      ? '<span>Configurações de perfil</span>'
+      : '<span>Configurações da conta</span>';
+    footer.prepend(link);
   }
  }
  document.documentElement.classList.remove('auth-loading');

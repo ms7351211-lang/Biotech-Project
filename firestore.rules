@@ -10,7 +10,7 @@ service cloud.firestore {
     function student() {
       return signedIn() && !teacher()
         && request.auth.token.email is string
-        && !request.auth.token.email.matches('.*@biotech[.]prof[.]com');
+        && request.auth.token.email.matches('.*@biotech[.]educ[.]com');
     }
     function assignedTeacher(classId) {
       return teacher()
@@ -52,7 +52,7 @@ service cloud.firestore {
       // mas não editar nome/email/role nem transferir turma de outro docente.
       allow update: if teacher()
         && resource.data.role == 'student'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['classId'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasAny(['classId','blogRole']) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['classId','blogRole'])
         && assignedTeacher(request.resource.data.classId)
         && (!('classId' in resource.data) || resource.data.classId == ''
             || assignedTeacher(resource.data.classId));
@@ -78,6 +78,26 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['data','updatedAt'])
         && request.resource.data.data is map;
       allow delete: if false;
+    }
+
+    function canPublishBlog() {
+      return teacher()
+        || (student()
+          && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('blogRole','') in ['student_authorized','gremio']);
+    }
+    match /blogPosts/{postId} {
+      allow get, list: if signedIn();
+      allow create: if canPublishBlog()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 180
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 5
+        && request.resource.data.body.size() <= 5000;
+      allow delete: if teacher() || (signedIn() && resource.data.authorUid == request.auth.uid);
+      allow update: if false;
     }
   }
 }

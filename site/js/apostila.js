@@ -2310,24 +2310,40 @@ function atualizarAulaDoMomento(numeroModulo, indiceAula) {
     if (!modulo || !aula) return;
 
     const descricao = obterDescricaoAula(aula, modulo);
+    const RECURSOS_MODULO = {
+        1: { video: 'https://www.youtube.com/embed/JbzM3wtWOUU', duracao: '25 min', pdf: 'pdfs/dna-rna-transcricao.pdf' },
+        2: { video: 'https://www.youtube.com/embed/JbzM3wtWOUU', duracao: '28 min', pdf: 'pdfs/dna-rna-transcricao.pdf' },
+        3: { video: 'https://www.youtube.com/embed/JbzM3wtWOUU', duracao: '24 min', pdf: 'pdfs/dna-rna-transcricao.pdf' },
+        4: { video: 'https://www.youtube.com/embed/JbzM3wtWOUU', duracao: '30 min', pdf: 'pdfs/dna-rna-transcricao.pdf' },
+        5: { video: 'https://www.youtube.com/embed/5c8cM6y5E1Y', duracao: '26 min', pdf: 'pdfs/bioprocessos-fermentacao.pdf' },
+        6: { video: 'https://www.youtube.com/embed/5c8cM6y5E1Y', duracao: '22 min', pdf: 'pdfs/bioprocessos-fermentacao.pdf' },
+        7: { video: 'https://www.youtube.com/embed/4YKFw2KZA5o', duracao: '32 min', pdf: 'pdfs/crispr-cas9-resumo.pdf' },
+        8: { video: 'https://www.youtube.com/embed/1x7k23c0X4E', duracao: '27 min', pdf: 'pdfs/bioinformatica-sequencias.pdf' },
+        9: { video: 'https://www.youtube.com/embed/5c8cM6y5E1Y', duracao: '29 min', pdf: 'pdfs/bioprocessos-fermentacao.pdf' },
+        10: { video: 'https://www.youtube.com/embed/4YKFw2KZA5o', duracao: '25 min', pdf: 'pdfs/crispr-cas9-resumo.pdf' },
+        11: { video: 'https://www.youtube.com/embed/4YKFw2KZA5o', duracao: '26 min', pdf: 'pdfs/crispr-cas9-resumo.pdf' },
+        12: { video: 'https://www.youtube.com/embed/1x7k23c0X4E', duracao: '23 min', pdf: 'pdfs/bioinformatica-sequencias.pdf' }
+    };
+    const rec = RECURSOS_MODULO[Number(numeroModulo)] || RECURSOS_MODULO[1];
+
     const playerTitle = document.getElementById('videoPlayerTitle');
+    const videoIframe = document.getElementById('videoIframe');
     const playerDuration = document.getElementById('videoPlayerDuration');
     const title = document.getElementById('videoTitle');
     const desc = document.getElementById('videoDesc');
     const tag = document.getElementById('videoModuloTag');
+    const pdfLink = document.getElementById('btnPdfComplementar');
     const wrapper = document.querySelector('.video-wrapper');
 
     if (wrapper) wrapper.classList.add('video-fade');
     setTimeout(() => {
         if (playerTitle) playerTitle.textContent = aula.titulo;
-        if (playerDuration) playerDuration.textContent = aula.duracao || `Módulo ${numeroModulo}`;
+        if (videoIframe && videoIframe.src !== rec.video) videoIframe.src = rec.video;
+        if (playerDuration) playerDuration.textContent = `Duração: ${aula.duracao || rec.duracao}`;
         if (title) title.textContent = aula.titulo;
         if (desc) desc.textContent = descricao;
         if (tag) tag.textContent = `Módulo ${numeroModulo} • Aula ${indiceAula + 1}`;
-        const btn = document.querySelector('.video-details .btn-download');
-        if (btn) {
-            btn.onclick = () => baixarApostila && baixarApostila(`aula-${numeroModulo}-${indiceAula + 1}`);
-        }
+        if (pdfLink) pdfLink.href = rec.pdf;
         if (wrapper) wrapper.classList.remove('video-fade');
     }, wrapper ? 180 : 0);
 

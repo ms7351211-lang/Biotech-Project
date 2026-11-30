@@ -865,3 +865,50 @@ body.page-artigo:not(:has(.quiz-form)) .article-content {
     padding-right: 20px !important;
   }
 }
+
+/* =====================================================
+   ANIMAÇÕES GLOBAIS SUAVES (BIO-MOTION)
+   ===================================================== */
+@keyframes bioFadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bioPulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+main > section, .card, .notice-card, .blog-learning-card, .settings-card, .panel {
+  animation: bioFadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.blog-learning-card, .notice-card, .settings-card, .btn-main, .nav-links a {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+.blog-learning-card:hover, .settings-card:hover {
+  transform: translateY(-4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  main > section, .card, .notice-card, .blog-learning-card, .settings-card, .panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Garantia de contraste alto no botão de Configurações do perfil em todas as páginas */
+#userCard .account-settings-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #1b5e3a 0%, #267a4d 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #2e8b57 !important;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+html[data-theme="dark"] #userCard .account-settings-link {
+  background: linear-gradient(135deg, #215c3d 0%, #2d7a52 100%) !important;
+  color: #f3fbf4 !important;
+  border-color: #66b884 !important;
+}

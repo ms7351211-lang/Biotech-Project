@@ -1,10 +1,171 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Área do Professor | BioTech University</title><link rel="stylesheet" href="css/professor.css"><style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add('auth-loading')</script><script type="module" src="js/app-bootstrap.js"></script><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-1"/>
-</head><body>
-<header class="topbar"><div class="brand"><span class="mark">✦</span><div><strong>BIOTECH <span>UNIVERSITY</span></strong><small>Portal do professor</small></div></div><div class="header-actions"><span id="teacherName">Professor</span><button id="logoutBtn">Sair</button></div></header>
-<main><div class="intro"><div><span class="eyebrow">GESTÃO ACADÊMICA</span><h1>Minhas salas</h1><p>Organize suas turmas e acompanhe o progresso real dos alunos cadastrados no Firebase.</p></div><div class="tag">Acesso docente verificado</div></div>
-<section class="stats" aria-label="Resumo"><article><small>Minhas salas</small><strong id="classCount">—</strong></article><article><small>Alunos matriculados</small><strong id="enrolledCount">—</strong></article><article><small>Alunos com progresso salvo</small><strong id="progressCount">—</strong></article></section>
-<div class="columns"><section class="panel"><div class="panel-title"><h2>Salas de aula</h2></div><form id="newClassForm" class="create"><input id="className" placeholder="Ex.: Sala 1" maxlength="80" required aria-label="Nome da nova sala"><button type="submit">Criar sala</button></form><div id="classesList" class="classes-list"></div></section>
-<section class="panel"><div class="panel-title"><div><h2 id="classTitle">Selecione uma sala</h2><p id="classDescription">Escolha uma sala para ver e matricular alunos.</p></div></div><div id="roster" class="roster"></div></section></div>
-<section class="panel all-students"><div class="panel-title"><div><h2>Matricular alunos existentes</h2><p>Somente contas reais em <code>users</code> aparecem aqui. Nada é criado automaticamente.</p></div></div><label for="studentSearch">Buscar aluno pelo nome ou e-mail</label><input id="studentSearch" placeholder="Buscar no Firebase…" autocomplete="off"><div id="studentsList" class="students-list"></div></section>
-<div id="feedback" role="status" aria-live="polite"></div>
-</main><script type="text/biotech" src="js/teacher-dashboard.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script src="js/theme.js"></script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Minhas Salas — BioTech University</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/>
+  <link href="css/theme.css" rel="stylesheet"/>
+  <link href="css/unificado-responsivo.css" rel="stylesheet"/>
+  <link href="css/mobile-fix.css?v=20261124-compact3" rel="stylesheet"/>
+  <link href="css/professor.css?v=20261129-v6" rel="stylesheet"/>
+  <style>.auth-loading body{visibility:hidden}</style>
+  <script>document.documentElement.classList.add('auth-loading')</script>
+  <script type="module" src="js/app-bootstrap.js?v=20261129-v6"></script>
+<link rel="stylesheet" href="css/header-aluno-unificado.css?v=20261130-v10"/>
+</head>
+<body class="page-professor">
+
+<nav id="navbar">
+  <a class="nav-logo" href="professor.html">
+    <div class="nav-logo-text">BioTech <span>University</span></div>
+  </a>
+  <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="menu-principal">
+    <li><a href="alunos.html">Alunos</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a class="active" href="professor.html">Minhas Salas</a></li>
+  </ul>
+  <div class="user-profile" id="userProfile">
+    <div class="user-trigger" id="userTrigger">
+      <div class="user-avatar" id="userAvatar">P</div>
+      <span class="user-trigger-name" id="userTriggerName">Professor</span>
+      <span class="user-trigger-arrow">▼</span>
+    </div>
+    <div class="user-card" id="userCard">
+      <div class="user-card-header">
+        <div class="user-card-avatar" id="userCardAvatar">P</div>
+        <div class="user-card-name" id="userCardName">Professor</div>
+        <div class="user-card-email" id="userCardEmail">docente@biotech.docente.com</div>
+      </div>
+      <div class="user-card-body">
+        <div class="user-card-row">
+          <span class="user-card-label">Perfil</span>
+          <span class="user-card-value" id="userCardCourse">Docente · Biotecnologia</span>
+        </div>
+        <div class="user-card-row">
+          <span class="user-card-label">Acesso</span>
+          <span class="user-card-value" id="userCardId">DOCENTE</span>
+        </div>
+        <div class="user-card-row">
+          <span class="user-card-label">Status</span>
+          <span class="user-card-value" id="userCardSince">Ativo</span>
+        </div>
+      </div>
+      <div class="user-card-footer">
+        <button class="logout-btn" id="logoutBtn">Sair da Conta</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="prof-main">
+  <section class="prof-hero">
+    <div>
+      <span class="prof-eyebrow">GESTÃO ACADÊMICA · PORTAL DOCENTE</span>
+      <h1>Minhas Salas</h1>
+      <p>Troque entre suas salas para monitorar alunos já cadastrados, acompanhar o progresso de cada um e publicar artigos no Blog.</p>
+    </div>
+    <div class="prof-hero-actions">
+      <a href="blog.html" class="btn-blog-shortcut">Criar artigo no Blog</a>
+      <a href="alunos.html" class="btn-secondary-shortcut">Ver Alunos da Sala</a>
+    </div>
+  </section>
+
+  <section class="room-switcher-bar" aria-label="Alternar sala monitorada">
+    <div class="room-switcher-top">
+      <div class="room-switcher-label">
+        <span>Trocar sala monitorada:</span>
+      </div>
+      <select id="roomQuickSelect" class="room-quick-select" aria-label="Selecionar sala">
+        <option value="">Carregando salas...</option>
+      </select>
+    </div>
+    <div class="room-switcher-pills" id="roomSwitcherPills"></div>
+  </section>
+
+  <section class="stats" aria-label="Resumo da turma">
+    <article>
+      <div>
+        <small>Salas ativas</small>
+        <strong id="classCount">0</strong>
+      </div>
+    </article>
+    <article>
+      <div>
+        <small id="enrolledLabel">Alunos na sala selecionada</small>
+        <strong id="enrolledCount">0</strong>
+      </div>
+    </article>
+    <article>
+      <div>
+        <small id="progressLabel">Média da sala selecionada</small>
+        <strong id="progressCount">—</strong>
+      </div>
+    </article>
+  </section>
+
+  <div class="columns">
+    <section class="panel">
+      <div class="panel-title">
+        <div>
+          <h2>Suas Salas</h2>
+          <p>Duas salas iniciais são preparadas automaticamente; crie novas ou clique para alternar.</p>
+        </div>
+      </div>
+      <form id="newClassForm" class="create">
+        <input id="className" placeholder="Ex.: Sala 3 — Genética" maxlength="80" required aria-label="Nome da nova sala">
+        <button type="submit">Criar</button>
+      </form>
+      <div id="classesList" class="classes-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <div>
+          <h2 id="classTitle">Selecione uma sala</h2>
+          <p id="classDescription">Progresso individual dos alunos cadastrados nesta sala.</p>
+        </div>
+      </div>
+      <div id="roster" class="roster"></div>
+    </section>
+  </div>
+
+  <section class="panel all-students">
+    <div class="panel-title">
+      <div>
+        <h2>Matricular alunos existentes</h2>
+        <p>Vincule contas já existentes no banco de dados à sala selecionada no momento.</p>
+      </div>
+    </div>
+    <label for="studentSearch">Buscar aluno pelo nome ou e-mail</label>
+    <input id="studentSearch" placeholder="Buscar aluno cadastrado…" autocomplete="off">
+    <div id="studentsList" class="students-list"></div>
+  </section>
+
+  <div id="feedback" role="status" aria-live="polite"></div>
+</main>
+
+<script type="biotech" src="js/teacher-dashboard.js?v=20261129-v6"></script>
+<script defer src="js/menu-responsivo.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const trigger = document.getElementById('userTrigger');
+  const profileBox = document.getElementById('userProfile');
+  trigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    profileBox?.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (profileBox && !profileBox.contains(e.target)) profileBox.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>

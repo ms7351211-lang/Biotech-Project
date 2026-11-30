@@ -17,13 +17,13 @@
 <script type="text/biotech" src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <link href="css/unificado-responsivo.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
 <link href="css/tipografia-padronizada.css" rel="stylesheet"/>
-<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script type="module" src="js/app-bootstrap.js?v=20261124-account1"></script><link rel="stylesheet" href="css/cloud-status-fix.css?v=20261112-2"><link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-2"/>
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script type="module" src="js/app-bootstrap.js?v=20261124-account1"></script><link rel="stylesheet" href="css/cloud-status-fix.css?v=20261112-2"><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-2"/>
+<link rel="stylesheet" href="css/header-aluno-unificado.css?v=20261130-v10"/>
 </head>
 <body class="page-apostila">
 <!-- HEADER / NAVBAR -->
 <nav id="navbar">
 <a class="nav-logo" href="sobre.html">
-<div class="nav-logo-icon">🌿</div>
 <div class="nav-logo-text">BioTech <span>University</span></div>
 </a>
 <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button"><span></span><span></span><span></span></button><ul class="nav-links" id="menu-principal">
@@ -78,7 +78,7 @@
 <div class="ph-blob ph-blob-3"></div>
 </div>
 <div class="ph-content">
-<span class="ph-tag"><i class="fas fa-dna"></i> BioTech Solutions</span>
+<span class="ph-tag">BioTech Solutions</span>
 <h1>Centro de<span>Estudos</span></h1>
 <p>Material completo para sua jornada em Biotecnologia</p>
 </div>
@@ -95,7 +95,6 @@
 <span id="moduloSelecionado">
                     Módulo 1 — Fundamentos Científicos e Acadêmicos
                 </span>
-<i class="fas fa-chevron-down"></i>
 </button>
 <!-- LISTA DE MÓDULOS -->
 <div class="select-options" id="selectOptions">
@@ -156,20 +155,26 @@
 <!-- ===== FIM AULAS ===== -->
 <!-- VÍDEO AULA -->
 <section class="video-section">
-<h2><i class="fas fa-play-circle"></i> Aula do Momento</h2>
+<h2>Aula do Momento</h2>
 <div class="video-wrapper">
-<div class="video-player" id="videoPlayer">
-<i class="fas fa-play"></i>
-<p id="videoPlayerTitle">Genética Básica: Do DNA ao CRISPR</p>
-<span class="duration" id="videoPlayerDuration">Duração: 45 min</span>
+<div class="video-player video-player-embed" id="videoPlayer" style="position:relative;overflow:hidden;border-radius:14px;min-height:260px;background:#0a1914;">
+<iframe id="videoIframe" src="https://www.youtube.com/embed/JbzM3wtWOUU" title="Videoaula BioTech University" style="width:100%;height:100%;min-height:260px;border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 </div>
 <div class="video-details">
 <h3 id="videoTitle">Genética Básica: Do DNA ao CRISPR</h3>
 <p id="videoDesc">Nesta aula você irá aprender os conceitos fundamentais de hereditariedade, estrutura do DNA e como a técnica CRISPR está revolucionando a engenharia genética.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;">
 <span class="video-modulo-tag" id="videoModuloTag">Módulo 1</span>
-<button class="btn-download" onclick="baixarApostila('raciocinio-cientifico')">
-             Baixar Material PDF
-            </button>
+<span class="video-modulo-tag" id="videoPlayerDuration" style="opacity:0.85;">Duração: 25 min</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;">
+<a class="btn-download" id="btnPdfComplementar" href="pdfs/dna-rna-transcricao.pdf" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+Baixar Material PDF
+</a>
+<button class="btn-download" type="button" onclick="baixarApostila('raciocinio-cientifico')" style="opacity:0.9;">
+Apostila Resumida
+</button>
+</div>
 <p class="dimensao-status" id="dimensaoStatus"></p>
 </div>
 </div>
@@ -178,53 +183,49 @@
 <div class="content-grid">
 <!-- ARTIGOS -->
 <section class="articles">
-<h2><i class="fas fa-book-open"></i> Artigos &amp; Textos</h2>
+<h2>Artigos &amp; Textos</h2>
 <a class="article-card" href="crispr.html">
 <div class="article-icon">
-<img alt="CRISPR" src="img/crispr.jpg"/>
+<img alt="CRISPR" src="img/crispr.jpg"/ loading="lazy" decoding="async">
 </div>
 <div class="article-text">
 <h3>CRISPR: A Tesoura Genética</h3>
 <p>Entenda como funciona a técnica de edição genética que promete curar doenças hereditárias.</p>
 <span class="article-link">
-            Ler mais <i class="fas fa-arrow-right"></i>
-</span>
+            Ler mais </span>
 </div>
 </a>
 <a class="article-card" href="biotecnologia-vegetal.html">
 <div class="article-icon">
-<img alt="Biotecnologia Vegetal" src="img/biotecnologia-vegetal.jpg"/>
+<img alt="Biotecnologia Vegetal" src="img/biotecnologia-vegetal.jpg"/ loading="lazy" decoding="async">
 </div>
 <div class="article-text">
 <h3>Biotecnologia Vegetal</h3>
 <p>Como a transgenia está ajudando a criar plantações resistentes à secas e pragas.</p>
 <span class="article-link">
-                Ler mais <i class="fas fa-arrow-right"></i>
-</span>
+                Ler mais </span>
 </div>
 </a>
 <a class="article-card" href="bioinformatica.html">
 <div class="article-icon">
-<img alt="Bioinformática" src="img/bioinformatica.jpg"/>
+<img alt="Bioinformática" src="img/bioinformatica.jpg"/ loading="lazy" decoding="async">
 </div>
 <div class="article-text">
 <h3>Bioinformática</h3>
 <p>A importância do uso de Big Data e IA na análise de sequências biológicas.</p>
 <span class="article-link">
-                Ler mais <i class="fas fa-arrow-right"></i>
-</span>
+                Ler mais </span>
 </div>
 </a>
 <a class="article-card" href="etica-biotecnologia.html">
 <div class="article-icon">
-<img alt="Ética" src="img/etica-biotecnologia.jpg"/>
+<img alt="Ética" src="img/etica-biotecnologia.jpg"/ loading="lazy" decoding="async">
 </div>
 <div class="article-text">
 <h3>Ética em Biotecnologia</h3>
 <p>Discussão sobre os limites éticos da manipulação genética em humanos.</p>
 <span class="article-link">
-                Ler mais <i class="fas fa-arrow-right"></i>
-</span>
+                Ler mais </span>
 </div>
 </a>
 </section>
@@ -234,14 +235,13 @@
 <div class="questionarios-box">
 <div class="modulo-header">
 <span>Trilha de Avaliações</span>
-<i class="fas fa-route"></i>
 </div>
 <a class="questionario-card" data-modulo="raciocinio" href="raciocinio-cientifico.html?modulo=1&amp;aula=0&amp;questionario=0" id="card-raciocinio">
 <div class="qc-numero">1</div>
 <div class="qc-conteudo">
 <div class="qc-topo">
 <span>Raciocínio Científico</span>
-<span class="qc-status"><i class="fas fa-lock-open"></i> Disponível</span>
+<span class="qc-status">Disponível</span>
 </div>
 <div class="progress">
 <div class="progress-bar" style="width:0%;"></div>
@@ -295,10 +295,34 @@
 <section class="certificado-section">
 <div class="certificado-card">
 <div class="certificado-icon">
-<i class="fas fa-award"></i>
 </div>
 <div class="certificado-info">
 <h3>Certificado de Conclusão</h3>
+<!-- ===== DASHBOARD DE DESEMPENHO ===== -->
+<section class="study-dashboard-section" id="studyDashboardSection" style="margin: 2.5rem 0; padding: 1.75rem; border-radius: 18px; background: rgba(112, 174, 132, 0.08); border: 1px solid rgba(112, 174, 132, 0.28);">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:1.25rem;">
+    <div>
+      <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#70ae84;">Analytics Acadêmico</span>
+      <h2 style="margin:4px 0 0;font-size:1.45rem;">Dashboard de Progresso nos Estudos</h2>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div style="padding:10px 16px;border-radius:12px;background:rgba(0,0,0,0.18);min-width:120px;">
+        <small style="display:block;font-size:11px;opacity:.75;">Módulos Concluídos</small>
+        <strong id="dashModulosConcluidos" style="font-size:1.25rem;color:#70ae84;">0 / 4</strong>
+      </div>
+      <div style="padding:10px 16px;border-radius:12px;background:rgba(0,0,0,0.18);min-width:120px;">
+        <small style="display:block;font-size:11px;opacity:.75;">Média Questionários</small>
+        <strong id="dashMediaGeral" style="font-size:1.25rem;color:#70ae84;">0%</strong>
+      </div>
+      <div style="padding:10px 16px;border-radius:12px;background:rgba(0,0,0,0.18);min-width:120px;">
+        <small style="display:block;font-size:11px;opacity:.75;">Aulas Estudadas</small>
+        <strong id="dashAulasTotal" style="font-size:1.25rem;color:#70ae84;">0</strong>
+      </div>
+    </div>
+  </div>
+  <div id="studyChartBars" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;"></div>
+</section>
+<!-- ===== FIM DASHBOARD ===== -->
 <p>Complete todos os questionários para liberar seu certificado oficial da BioTech Solutions.</p>
 <div class="certificado-progresso">
 <span class="cert-label">Progresso geral:</span>
@@ -310,8 +334,7 @@
 </div>
 <div class="certificado-acao">
 <button class="btn-emitir-cert" id="btnEmitirCert" onclick="emitirCertificado()">
-<i class="fas fa-certificate"></i>
-                            Emitir Certificado
+Emitir Certificado
                         </button>
 </div>
 </div>
@@ -321,7 +344,6 @@
 <div class="cert-modal-overlay" id="certModalOverlay" onclick="fecharCertificado(event)">
 <div class="cert-modal" id="certModal">
 <button class="cert-modal-close" onclick="fecharCertificado(null, true)">
-<i class="fas fa-times"></i>
 </button>
 <div class="cert-documento" id="certDocumento">
 <!-- Cabeçalho -->
@@ -349,7 +371,6 @@
 <small>BioTech Solutions</small>
 </div>
 <div class="cert-data-box">
-<i class="fas fa-calendar-check"></i>
 <p id="certData">14 de junho de 2025</p>
 <small>Data de emissão</small>
 </div>
@@ -360,16 +381,15 @@
 </div>
 </div>
 <div class="cert-codigo">
-<i class="fas fa-shield-alt"></i>
-                            Código de autenticidade: <span id="certCodigo">BT-2025-000000</span>
+Código de autenticidade: <span id="certCodigo">BT-2025-000000</span>
 </div>
 </div>
 <div class="cert-modal-acoes">
 <button class="btn-baixar-cert" onclick="baixarCertificado()">
-<i class="fas fa-download"></i> Baixar PDF
+Baixar PDF
                         </button>
 <button class="btn-compartilhar-cert" onclick="compartilharCertificado()">
-<i class="fas fa-share-alt"></i> Compartilhar
+Compartilhar
                         </button>
 </div>
 </div>
@@ -382,7 +402,6 @@
 <div class="footer-inner">
 <div class="footer-brand">
 <div class="footer-logo">
-<div class="footer-logo-icon"><i class="ti ti-leaf"></i></div>
 <span class="footer-logo-text">BioTech <span>University</span></span>
 </div>
 <p class="footer-tagline">Biotecnologia com propósito. Desenvolvendo soluções biológicas que regeneram o planeta e transformam a agricultura.</p>
@@ -410,7 +429,7 @@
 </div>
 <div class="footer-bottom">
 <span>© 2026 BioTech University. Todos os direitos reservados.</span>
-<span>Feito com <i class="ti ti-leaf"></i> no Brasil</span>
+<span>Feito com no Brasil</span>
 </div>
 </footer><script type="text/biotech" src="js/aulas-progresso.js"></script>
 <script type="text/biotech" src="js/apostila.js"></script>

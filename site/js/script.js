@@ -1,16 +1,20 @@
 const themeToggle = document.getElementById('themeToggle');
-const knob = themeToggle.querySelector('.knob');
+const knob = themeToggle ? themeToggle.querySelector('.knob') : null;
 
 // O tema escolhido aqui vale para a home, apostila, blog e dimensão 360 (ver js/theme.js).
 function syncKnob() {
-  knob.textContent = BioTheme.get() === 'dark' ? '☀️' : '🌙';
+  if (knob && window.BioTheme) {
+    knob.textContent = BioTheme.get() === 'dark' ? '☀️' : '🌙';
+  }
 }
 syncKnob();
 
-themeToggle.addEventListener('click', () => {
-  BioTheme.toggle();
-  syncKnob();
-});
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    if (window.BioTheme) BioTheme.toggle();
+    syncKnob();
+  });
+}
 
 const tabLogin = document.getElementById('tabLogin');
 const tabSignup = document.getElementById('tabSignup');
@@ -44,9 +48,12 @@ const explain=e=>({'auth/invalid-credential':'E-mail ou senha incorretos.','auth
 async function submit(kind){
  const button=document.getElementById(kind+'Btn'),error=document.getElementById(kind+'Error');
  button.disabled=true;error.style.display='none';
- if(kind==='login')document.getElementById('loginSuccess').classList.remove('show');
+ if(kind==='login')document.getElementById('loginSuccess')?.classList.remove('show');
  try {
   const email=document.getElementById(kind+'Email').value.trim().toLowerCase(),password=document.getElementById(kind+'Pass').value;
+  if(kind==='login' && !email.endsWith('@biotech.educ.com') && !email.endsWith('@biotech.docente.com')){
+   throw Error('Use seu e-mail institucional (@biotech.educ.com ou @biotech.docente.com).');
+  }
   if(kind==='signup'){
    const name=document.getElementById('signupName').value.trim();
    if(!name||!email||password.length<6)throw Error('Preencha nome, e-mail e uma senha com pelo menos 6 caracteres.');
@@ -57,7 +64,7 @@ async function submit(kind){
    document.getElementById('loginPass').value='';
    for(const id of ['signupPass','signupPass2'])document.getElementById(id).value='';
    showLogin();
-   document.getElementById('loginSuccess').classList.add('show');
+   document.getElementById('loginSuccess')?.classList.add('show');
    document.getElementById('loginPass').focus();
    return;
   }

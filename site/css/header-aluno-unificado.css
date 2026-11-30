@@ -1,11 +1,619 @@
-/* Cabeçalho compartilhado com SOBRE, BLOG e APOSTILA. */
-body #navbar {position:fixed;top:0;left:0;right:0;width:100%;height:66px;z-index:10000;
-  background:rgba(13,43,20,.57);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  box-shadow:0 2px 14px rgba(0,0,0,.08);box-sizing:border-box;}
-body #navbar .nav-logo, body #navbar .nav-links, body #navbar .user-profile{z-index:1;}
-body.page-apostila #navbar {color:white;}
-body.page-apostila #navbar .nav-logo-text, body.page-apostila #navbar .nav-links a {color:#f8fff8;}
-body.page-apostila #navbar .nav-logo-text span, body.page-apostila #navbar .nav-links a.active {color:#9ace9c;}
-body.page-apostila #navbar .user-trigger {color:white;}
-body.page-apostila .main-content {padding-top:66px;}
-@media(max-width:800px){body #navbar{height:68px;}body.page-apostila .main-content{padding-top:68px;}}
+/* ==========================================================================
+   BIOTECH UNIVERSITY — SISTEMA VISUAL UNIFICADO (PORTAL DO ALUNO)
+   Unifica cabeçalho, paleta de cores, tipografia e tema claro/escuro
+   em TODAS as páginas (Sobre, Apostila, Blog, Dimensão 360, Professor,
+   Alunos, Configurações, Artigos, Login e Landing Page).
+   ========================================================================== */
+
+:root {
+  --verde-deep: #0d2b14;
+  --verde-dark: #1a4a25;
+  --verde-mid: #2d7a3a;
+  --verde-bright: #156118;
+  --verde-light: #a1e4a5;
+  --verde-pale: #c8e6c9;
+  --verde-glow: #9ace9c;
+  --cream: #f5f0e8;
+  --off-white: #fafaf7;
+  --gold: #c9a84c;
+  --text-dark: #0d1f10;
+  --text-mid: #2e4d34;
+  --text-light: #6a8f6e;
+
+  --surface-bg: #fafaf7;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f8f2;
+  --surface-border: rgba(13, 43, 20, 0.14);
+  --surface-shadow: 0 14px 34px rgba(13, 43, 20, 0.08);
+  --ink-primary: #0d1f10;
+  --ink-secondary: #2e4d34;
+  --ink-muted: #5a7a5f;
+  --accent-primary: #1a4a25;
+  --accent-hover: #2d7a3a;
+  --accent-glow: #9ace9c;
+  --input-bg: #f3f9f4;
+  --input-border: rgba(26, 74, 37, 0.28);
+}
+
+html[data-theme="dark"] {
+  --surface-bg: #0a1510;
+  --surface-card: #0f1d15;
+  --surface-subtle: #12241a;
+  --surface-border: rgba(154, 206, 156, 0.18);
+  --surface-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  --ink-primary: #e6f0e8;
+  --ink-secondary: #c5dcc9;
+  --ink-muted: #8fb89a;
+  --accent-primary: #2d7a3a;
+  --accent-hover: #3c964b;
+  --accent-glow: #9ace9c;
+  --input-bg: #08120d;
+  --input-border: rgba(154, 206, 156, 0.28);
+}
+
+/* ==================== NAVBAR UNIFICADA EM TODAS AS PÁGINAS ==================== */
+body #navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 68px;
+  z-index: 10000;
+  padding: 0 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13, 43, 20, 0.88) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(154, 206, 156, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
+  box-sizing: border-box;
+  color: #f8fff8;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+body #navbar.scrolled {
+  background: rgba(13, 43, 20, 0.96) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* No tema claro da Home (sobre.html) e demais páginas, o header mantém o mesmo padrão elegante do portal */
+html[data-theme="light"] body #navbar {
+  background: rgba(13, 43, 20, 0.90) !important;
+}
+
+body #navbar .nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  z-index: 2;
+}
+
+body #navbar .nav-logo-icon {
+  display: none !important;
+}
+
+body #navbar .nav-logo-text {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: #ffffff !important;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+body #navbar .nav-logo-text span {
+  color: #9ace9c !important;
+}
+
+body #navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+
+body #navbar .nav-links a {
+  color: rgba(255, 255, 255, 0.88) !important;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 6px 2px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+body #navbar .nav-links a:hover,
+body #navbar .nav-links a.active {
+  color: #9ace9c !important;
+  font-weight: 700;
+}
+
+body #navbar .nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: #9ace9c;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+body #navbar .nav-links a:hover::after,
+body #navbar .nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+/* Ferramentas à direita: alternador de tema + perfil */
+body #navbar .nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  z-index: 2;
+}
+
+body #navbar .theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(154, 206, 156, 0.35) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f8fff8 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+body #navbar .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: rotate(-10deg);
+}
+
+body #navbar .user-profile {
+  position: relative;
+  z-index: 2;
+}
+
+body #navbar .user-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(154, 206, 156, 0.3) !important;
+  color: #ffffff !important;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+body #navbar .user-trigger:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: #9ace9c !important;
+}
+
+body #navbar .user-trigger-name {
+  color: #ffffff !important;
+}
+
+body #navbar .user-trigger-arrow {
+  color: #9ace9c !important;
+  font-size: 0.72rem;
+}
+
+body #navbar .user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a4a25, #2d7a3a);
+  border: 1px solid rgba(154, 206, 156, 0.45);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+body #navbar .user-card {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 284px;
+  background: #ffffff;
+  color: #0d1f10;
+  border-radius: 18px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(13, 43, 20, 0.16);
+  overflow: hidden;
+  z-index: 10020;
+}
+
+body #navbar .user-profile.open .user-card {
+  display: block;
+}
+
+html[data-theme="dark"] body #navbar .user-card {
+  background: #12241a;
+  color: #e6f0e8;
+  border-color: rgba(154, 206, 156, 0.22);
+}
+
+body #navbar .user-card-header {
+  padding: 18px;
+  text-align: center;
+  background: linear-gradient(135deg, #0d2b14, #1a4a25);
+  color: #ffffff;
+}
+
+body #navbar .user-card-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(154, 206, 156, 0.2);
+  border: 1px solid rgba(154, 206, 156, 0.45);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 8px;
+  font: 700 22px 'Playfair Display', Georgia, serif;
+}
+
+body #navbar .user-card-name {
+  font-weight: 700;
+  font-size: 15.5px;
+}
+
+body #navbar .user-card-email {
+  font-size: 12px;
+  color: #c8e6c9;
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+body #navbar .user-card-body {
+  padding: 13px 18px;
+}
+
+body #navbar .user-card-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(106, 143, 110, 0.18);
+  font-size: 12.5px;
+}
+
+body #navbar .user-card-row:last-child {
+  border-bottom: none;
+}
+
+body #navbar .user-card-label {
+  color: var(--ink-muted);
+}
+
+body #navbar .user-card-value {
+  font-weight: 700;
+}
+
+body #navbar .user-card-footer {
+  padding: 12px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body #navbar .account-settings-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: rgba(45, 122, 58, 0.12);
+  color: #1a4a25;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+body #navbar .account-settings-link:hover {
+  background: rgba(45, 122, 58, 0.2);
+}
+
+html[data-theme="dark"] body #navbar .account-settings-link {
+  background: rgba(154, 206, 156, 0.14);
+  color: #9ace9c;
+}
+
+body #navbar .logout-btn {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid #2d7a3a;
+  background: transparent;
+  color: #1a4a25;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+html[data-theme="dark"] body #navbar .logout-btn {
+  border-color: #9ace9c;
+  color: #e6f0e8;
+}
+
+body #navbar .logout-btn:hover {
+  background: #2d7a3a;
+  border-color: #2d7a3a;
+  color: #ffffff;
+}
+
+/* ==================== PÁGINAS DE PROFESSOR E ALUNOS (MESMO CONCEITO DE CORES) ==================== */
+body.page-professor {
+  background: var(--surface-bg) !important;
+  color: var(--ink-primary) !important;
+}
+
+body.page-professor .prof-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 98px 22px 84px;
+}
+
+body.page-professor .prof-hero {
+  background: linear-gradient(135deg, #0d2b14 0%, #1a4a25 58%, #2d7a3a 100%) !important;
+  border: 1px solid rgba(154, 206, 156, 0.26);
+  color: #ffffff !important;
+  box-shadow: 0 18px 42px rgba(13, 43, 20, 0.22);
+}
+
+body.page-professor .prof-eyebrow {
+  border: 1px solid #9ace9c;
+  color: #9ace9c !important;
+  background: rgba(13, 43, 20, 0.45) !important;
+  letter-spacing: 2px;
+}
+
+body.page-professor .prof-hero h1 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  color: #ffffff !important;
+}
+
+body.page-professor .prof-hero p {
+  color: rgba(255, 255, 255, 0.84) !important;
+}
+
+body.page-professor .btn-blog-shortcut {
+  background: #9ace9c !important;
+  color: #0d2b14 !important;
+}
+
+body.page-professor .btn-secondary-shortcut {
+  border: 1px solid rgba(154, 206, 156, 0.45) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+body.page-professor .btn-secondary-shortcut:hover {
+  background: rgba(154, 206, 156, 0.18) !important;
+  border-color: #9ace9c !important;
+}
+
+body.page-professor .room-switcher-bar,
+body.page-professor .stats article,
+body.page-professor .panel {
+  background: var(--surface-card) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--surface-shadow) !important;
+  color: var(--ink-primary) !important;
+}
+
+body.page-professor .room-switcher-label {
+  color: var(--accent-primary) !important;
+}
+
+html[data-theme="dark"] body.page-professor .room-switcher-label {
+  color: #9ace9c !important;
+}
+
+body.page-professor .room-quick-select,
+body.page-professor .create input,
+body.page-professor .all-students input,
+body.page-professor #alunosFilterInput {
+  background: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  color: var(--ink-primary) !important;
+}
+
+body.page-professor .switcher-pill {
+  background: var(--surface-subtle) !important;
+  border: 1px solid var(--surface-border) !important;
+  color: var(--ink-secondary) !important;
+}
+
+body.page-professor .switcher-pill.active,
+body.page-professor .switcher-pill:hover {
+  background: #1a4a25 !important;
+  border-color: #2d7a3a !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] body.page-professor .switcher-pill.active,
+html[data-theme="dark"] body.page-professor .switcher-pill:hover {
+  background: #2d7a3a !important;
+  border-color: #9ace9c !important;
+  color: #ffffff !important;
+}
+
+body.page-professor .room {
+  background: var(--surface-subtle) !important;
+  border: 1px solid var(--surface-border) !important;
+  color: var(--ink-primary) !important;
+}
+
+body.page-professor .room.selected {
+  background: linear-gradient(135deg, #0d2b14, #1a4a25) !important;
+  border-color: #9ace9c !important;
+  color: #ffffff !important;
+}
+
+body.page-professor .create button,
+body.page-professor .student-row button {
+  background: linear-gradient(135deg, #1a4a25, #2d7a3a) !important;
+  color: #ffffff !important;
+}
+
+body.page-professor .metrics span {
+  background: rgba(45, 122, 58, 0.14) !important;
+  color: #1a4a25 !important;
+}
+
+html[data-theme="dark"] body.page-professor .metrics span {
+  background: rgba(154, 206, 156, 0.15) !important;
+  color: #9ace9c !important;
+}
+
+body.page-professor .stats small,
+body.page-professor .panel-title p,
+body.page-professor .student-row small {
+  color: var(--ink-muted) !important;
+  opacity: 1 !important;
+}
+
+/* ==================== PÁGINA DE CONFIGURAÇÕES (MESMO CONCEITO DE CORES) ==================== */
+body.page-configuracoes {
+  background: var(--surface-bg) !important;
+  color: var(--ink-primary) !important;
+}
+
+body.page-configuracoes .settings-main {
+  max-width: 1140px;
+  padding: 98px 20px 88px;
+  margin: auto;
+}
+
+body.page-configuracoes .eyebrow {
+  border: 1px solid rgba(45, 122, 58, 0.35);
+  color: #1a4a25 !important;
+  background: rgba(45, 122, 58, 0.1) !important;
+}
+
+html[data-theme="dark"] body.page-configuracoes .eyebrow {
+  border-color: #9ace9c;
+  color: #9ace9c !important;
+  background: rgba(154, 206, 156, 0.12) !important;
+}
+
+body.page-configuracoes .page-heading h1 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  color: var(--ink-primary) !important;
+}
+
+body.page-configuracoes .page-heading p,
+body.page-configuracoes .settings-card p,
+body.page-configuracoes .identity-info span,
+body.page-configuracoes .identity-info small {
+  color: var(--ink-muted) !important;
+}
+
+body.page-configuracoes .identity,
+body.page-configuracoes .settings-card {
+  background: var(--surface-card) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--surface-shadow) !important;
+  color: var(--ink-primary) !important;
+}
+
+body.page-configuracoes .avatar-ring {
+  background: linear-gradient(135deg, #1a4a25, #9ace9c) !important;
+}
+
+body.page-configuracoes .avatar {
+  background: #0d2b14 !important;
+  color: #ffffff !important;
+}
+
+body.page-configuracoes .badge-course,
+body.page-configuracoes .card-step {
+  background: rgba(45, 122, 58, 0.14) !important;
+  color: #1a4a25 !important;
+}
+
+html[data-theme="dark"] body.page-configuracoes .badge-course,
+html[data-theme="dark"] body.page-configuracoes .card-step {
+  background: rgba(154, 206, 156, 0.15) !important;
+  color: #9ace9c !important;
+}
+
+body.page-configuracoes input {
+  background: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  color: var(--ink-primary) !important;
+}
+
+body.page-configuracoes input:focus {
+  border-color: #2d7a3a !important;
+  box-shadow: 0 0 0 3px rgba(45, 122, 58, 0.18) !important;
+}
+
+body.page-configuracoes button[type="submit"] {
+  background: linear-gradient(135deg, #1a4a25, #2d7a3a) !important;
+  color: #ffffff !important;
+}
+
+body.page-configuracoes button[type="submit"]:hover {
+  filter: brightness(1.06);
+}
+
+/* ==================== ESPAÇAMENTO SUPERIOR DA APOSTILA E ARTIGOS ==================== */
+body.page-apostila .main-content {
+  padding-top: 68px;
+}
+
+/* ==================== RESPONSIVO MOBILE ==================== */
+@media (max-width: 920px) {
+  body #navbar {
+    height: 68px;
+    padding-inline: 14px;
+  }
+  body #navbar .nav-links {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    transform: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 20px 22px;
+    background: rgba(13, 43, 20, 0.97);
+    border-bottom: 1px solid rgba(154, 206, 156, 0.22);
+    display: none;
+  }
+  body #navbar.menu-open .nav-links {
+    display: flex !important;
+  }
+  body.page-apostila .main-content {
+    padding-top: 68px;
+  }
+}

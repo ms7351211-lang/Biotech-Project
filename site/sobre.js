@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('click', (e) => {
-      if (!userProfile.contains(e.target)) {
+      if (userProfile && !userProfile.contains(e.target)) {
         userProfile.classList.remove('open');
       }
     });
@@ -19,6 +19,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Carregar Dados do Usuário Logado ──
   function loadUserData() {
+    if (window.BioProfile) {
+      const p = window.BioProfile;
+      const name = p.name || 'Usuário';
+      const initial = name.trim().charAt(0).toUpperCase() || 'U';
+      const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+      setText('userAvatar', initial);
+      setText('userCardAvatar', initial);
+      setText('userTriggerName', name);
+      setText('userCardName', name);
+      setText('userCardEmail', p.email || '');
+      setText('userCardCourse', p.role === 'teacher' ? 'Docente · Biotecnologia' : 'Biotecnologia');
+      setText('userCardId', p.role === 'teacher' ? 'DOCENTE' : '001');
+      return;
+    }
     const sessionData = localStorage.getItem('userLoggedIn');
 
     // Redireciona para o login se não houver usuário logado
@@ -27,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const user = JSON.parse(sessionData);
+    let user; try { user = JSON.parse(sessionData); } catch { localStorage.removeItem('userLoggedIn'); window.location.href = 'login.html'; return; }
 
     // Mapeamento dos dados salvos no cadastro/login
     const name = user.name || 'Usuário';
