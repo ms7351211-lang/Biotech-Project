@@ -242,6 +242,12 @@ function buildModuloButtons(track) {
 function renderTrack() {
     const track = document.getElementById('aulasTrack');
     if (!track) return;
+    try {
+        const atual = JSON.parse(localStorage.getItem('biotech_aula_ativa') || 'null');
+        if (!atual || Number(atual.modulo) !== 1) {
+            localStorage.setItem('biotech_aula_ativa', JSON.stringify({ modulo: 1, indice: 0 }));
+        }
+    } catch (_) {}
     buildModuloButtons(track);
 }
 
@@ -312,6 +318,20 @@ function moveCarousel(direction) {
 // --- TROCA O VÍDEO COM ANIMAÇÃO AO SELECIONAR UM MÓDULO ---
 function selecionarModulo(btn, num) {
     moduloAtivo = num;
+
+    // Cada aula mantém seu próprio contexto. Ao trocar de módulo, os cards
+    // consultam somente os resultados daquela aula, sem herdar a aula anterior.
+    const contextoAula = { modulo: num, indice: 0 };
+    try { localStorage.setItem('biotech_aula_ativa', JSON.stringify(contextoAula)); } catch (_) {}
+    document.querySelectorAll('.questionario-card').forEach(card => {
+        const url = new URL(card.href, window.location.href);
+        url.searchParams.set('modulo', String(num));
+        url.searchParams.set('aula', '0');
+        card.href = url.href;
+    });
+    if (typeof window.renderizarCardsQuestionarios === 'function') {
+        window.renderizarCardsQuestionarios();
+    }
 
     // Atualiza botão ativo apenas entre os visíveis na esteira
     document.querySelectorAll('.modulo-btn').forEach(b => b.classList.remove('active'));

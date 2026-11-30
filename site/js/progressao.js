@@ -71,6 +71,24 @@ function getProgressoModulos() {
     } catch (e) {
         console.warn('Não foi possível migrar progresso anterior:', e);
     }
+    // Na apostila, o progresso exibido é sempre o da aula selecionada.
+    // O histórico de outras aulas continua salvo, mas não contamina esta tela.
+    if (window.location.pathname.toLowerCase().endsWith('/apostila.html') ||
+        window.location.pathname.toLowerCase().endsWith('apostila.html')) {
+        try {
+            const contexto = JSON.parse(localStorage.getItem('biotech_aula_ativa') || '{"modulo":1,"indice":0}');
+            const porAula = JSON.parse(localStorage.getItem('biotech_questionarios_por_aula_v1') || '{}');
+            const resultados = porAula[`${Number(contexto?.modulo || 1)}:${Number(contexto?.indice || 0)}`] || {};
+            const isolado = {};
+            BIOTECH_MODULOS_ORDEM.forEach(id => {
+                if (Object.prototype.hasOwnProperty.call(resultados, id)) {
+                    const percentual = Math.max(0, Math.min(100, Number(resultados[id]) || 0));
+                    isolado[id] = { percentual, concluido: true, data: null };
+                }
+            });
+            return isolado;
+        } catch (_) { return {}; }
+    }
     return dados;
 }
 
