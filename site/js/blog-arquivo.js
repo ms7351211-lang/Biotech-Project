@@ -1,67 +1,82 @@
 const TAG_LABELS = { urgente: 'Urgente', info: 'Estudo', evento: 'Evento', lab: 'Laboratório' };
-const PRIORITY_LABELS = { urgente: 'Prioridade Urgente', alta: 'Prioridade Alta', normal: 'Informativo', evento: 'Evento / Grêmio' };
 const ROLE_LABELS = { professor: 'Professor(a)', gremio: 'Grêmio Estudantil', student_authorized: 'Aluno(a) Autorizado(a)' };
 
 let notices = [
   {
-    id: 'local-1', cat: 'urgente', priority: 'urgente', roomId: 'sala-1', roomName: 'Sala 1',
-    authorRole: 'professor',
+    id: 1, cat: 'urgente', roomId: 'geral', roomName: '',
     title: 'Prazo de entrega do trabalho de Biologia Celular',
     author: 'Prof.ª Ana Lúcia', date: '10 jun 2026', place: 'Portal acadêmico',
     body: 'O prazo final para entrega do trabalho sobre divisão celular foi antecipado para sexta-feira, 20/06. Verifique as diretrizes atualizadas no portal acadêmico e certifique-se de seguir as normas ABNT.',
-    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false
+    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
   },
   {
-    id: 'local-2', cat: 'evento', priority: 'evento', roomId: 'geral', roomName: 'Todas as salas',
-    authorRole: 'gremio',
+    id: 2, cat: 'evento', roomId: 'geral', roomName: '',
     title: 'Semana de Biotecnologia — inscrições abertas',
-    author: 'Grêmio Estudantil BioTech', date: '9 jun 2026', place: 'Auditório Principal',
+    author: 'Coordenação', date: '9 jun 2026', place: 'Auditório Principal',
     body: 'A 3ª edição da Semana de Biotecnologia acontecerá de 24 a 28 de junho com palestras, workshops e feira de projetos. Vagas limitadas — inscreva-se pelo portal antes de 18/06.',
-    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false
+    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
   },
   {
-    id: 'local-3', cat: 'info', priority: 'normal', roomId: 'sala-2', roomName: 'Sala 2',
-    authorRole: 'professor',
+    id: 3, cat: 'info', roomId: 'geral', roomName: '',
     title: 'Lista de exercícios de Genética disponível',
     author: 'Prof. Marcos Vieira', date: '8 jun 2026', place: 'Plataforma online',
     body: 'A nova lista sobre hereditariedade e probabilidade genética está disponível na plataforma. Resolução até 25/06. Dúvidas podem ser enviadas pelo fórum da disciplina.',
-    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false
+    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
   },
   {
-    id: 'local-4', cat: 'lab', priority: 'alta', roomId: 'sala-3', roomName: 'Sala 3',
-    authorRole: 'professor',
+    id: 4, cat: 'lab', roomId: 'geral', roomName: '',
     title: 'Aula prática de microbiologia confirmada',
     author: 'Coordenação de Lab', date: '7 jun 2026', place: 'Lab 03 — 14h',
     body: 'A aula de laboratório está confirmada para segunda-feira às 14h no Lab 03. Traga jaleco, óculos de proteção e luvas. Leia o manual de segurança antes da aula.',
-    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false
+    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
   },
   {
-    id: 'local-5', cat: 'evento', priority: 'evento', roomId: 'geral', roomName: 'Todas as salas',
-    authorRole: 'gremio',
-    title: 'Visita Técnica ao Parque da Ciência — Instituto Butantan',
-    author: 'Grêmio & Coordenação', date: '28 abr 2026', place: '09h às 11h',
-    body: 'Passeio ao Parque da Ciência confirmado para sexta-feira no Instituto Butantan. Traga documento com foto, lanche e garrafa de água.',
-    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false
+    id: 5, cat: 'lab', roomId: 'geral', roomName: '',
+    title: 'Aula práticano laboratorio confirmada',
+    author: 'Coordenação de Lab', date: '19 jul 2025', place: 'Lab 05 — 10h',
+    body: 'A aula de laboratório está confirmada para Quarta-feira às 10h no Lab 05. Traga jaleco, óculos de proteção e luvas. Leia o manual de segurança antes da aula.',
+    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
   },
   {
-    id: 'local-6', cat: 'urgente', priority: 'urgente', roomId: 'sala-1', roomName: 'Sala 1',
-    authorRole: 'student_authorized',
-    title: 'Revisão coletiva e entrega de Biofísica',
-    author: 'Monitoria Autorizada', date: '14 jun 2026', place: 'Portal acadêmico',
-    body: 'Lembrete da entrega do relatório de Biofísica e grupo de revisão antes da avaliação modular.',
-    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false
+    id: 6, cat: 'evento', roomId: 'geral', roomName: '',
+    title: 'Passeio no Parque da Ciencia',
+    author: 'Coordenação de Lab', date: '28 abril 2026', place: '09hr-11hr',
+    body: 'Passeio ao Parque da Ciencia está confirmada para Sexta-feira às 09h-11hr no Instituto Butantan. Traga lanche, blusa de frio e nao esquecam a garrafa de agua!',
+    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
+  },
+  {
+    id: 7, cat: 'urgente', roomId: 'geral', roomName: '',
+    title: 'Prazo de Entrega do Trabalho de Biofisica ',
+    author: 'Coordenação de Lab', date: '14 jun 2026', place: 'Portal acadêmico',
+    body: 'O prazo final para entrega do trabalho sobre Biofisica. Verifique as diretrizes atualizadas no portal acadêmico e certifique-se de seguir as normas ABNT.',
+    likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
   }
 ];
 
 let activeFilter = 'todos';
-let activeRoom = 'todas';
 
 function escHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+function getHiddenIds() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem('biotech_blog_hidden_ids') || '[]').map(String));
+  } catch { return new Set(); }
+}
+
+function hideLocalNoticeId(id) {
+  try {
+    const s = getHiddenIds();
+    s.add(String(id));
+    localStorage.setItem('biotech_blog_hidden_ids', JSON.stringify([...s]));
+  } catch {}
+}
+
 function applySavedPreferences() {
   try {
+    const hidden = getHiddenIds();
+    notices = notices.filter(n => !hidden.has(String(n.id)));
     const saved = JSON.parse(localStorage.getItem('biotech_blog_acervo_estado') || '{}');
     for (const n of notices) {
       n.seen = Boolean(saved[n.id]?.seen);
@@ -69,13 +84,13 @@ function applySavedPreferences() {
       n.liked = Boolean(saved[n.id]?.liked);
       n.likes = n.liked ? 1 : 0;
     }
-  } catch (error) { console.warn('Preferências do blog indisponíveis:', error); }
+  } catch (error) { console.warn('Preferências do acervo indisponíveis:', error); }
 }
 
 function saveArchivePreferences() {
   try {
     localStorage.setItem('biotech_blog_acervo_estado', JSON.stringify(Object.fromEntries(notices.map(n => [n.id, { seen: n.seen, reminded: n.reminded, liked: n.liked }]))));
-  } catch (error) { console.warn('Não foi possível salvar preferências:', error); }
+  } catch (error) { console.warn('Não foi possível salvar preferências do acervo:', error); }
 }
 
 applySavedPreferences();
@@ -83,14 +98,26 @@ applySavedPreferences();
 function fakeLink(n) { return new URL('blog.html#card-' + n.id, window.location.href).href; }
 
 function updateStats() {
+  const visible = getVisibleNotices();
   const sTotal = document.getElementById('sTotal');
   const sUrg = document.getElementById('sUrg');
   const sVistos = document.getElementById('sVistos');
   const sLembretes = document.getElementById('sLembretes');
-  if (sTotal) sTotal.textContent = notices.length;
-  if (sUrg) sUrg.textContent = notices.filter(n => n.cat === 'urgente' || n.priority === 'urgente').length;
-  if (sVistos) sVistos.textContent = notices.filter(n => n.seen).length;
-  if (sLembretes) sLembretes.textContent = notices.filter(n => n.reminded).length;
+  if (sTotal) sTotal.textContent = visible.length;
+  if (sUrg) sUrg.textContent = visible.filter(n => n.cat === 'urgente').length;
+  if (sVistos) sVistos.textContent = visible.filter(n => n.seen).length;
+  if (sLembretes) sLembretes.textContent = visible.filter(n => n.reminded).length;
+}
+
+function getVisibleNotices() {
+  const profile = window.BioProfile;
+  const isTeacher = profile?.role === 'teacher';
+  const studentRoom = profile?.classId || '';
+  return notices.filter(n => {
+    if (isTeacher) return true;
+    if (!n.roomId || n.roomId === 'geral') return true;
+    return studentRoom && n.roomId === studentRoom;
+  });
 }
 
 function renderNotices() {
@@ -99,9 +126,10 @@ function renderNotices() {
   const list = document.getElementById('noticeList');
   if (!list) return;
 
-  const filtered = notices.filter(n => {
-    const matchRoom = activeRoom === 'todas' || n.roomId === activeRoom || (activeRoom !== 'geral' && n.roomId === 'geral');
-    if (!matchRoom) return false;
+  const isTeacher = window.BioProfile?.role === 'teacher';
+  const baseList = getVisibleNotices();
+
+  const filtered = baseList.filter(n => {
     if (activeFilter === 'lembrete') return n.reminded;
     if (activeFilter === 'nao-vistos') return !n.seen;
     const matchCat = activeFilter === 'todos' || n.cat === activeFilter;
@@ -110,91 +138,118 @@ function renderNotices() {
   });
 
   if (!filtered.length) {
-    list.innerHTML = `<div class="empty-state">Nenhum aviso encontrado para esta sala ou filtro.</div>`;
+    list.innerHTML = `<div class="empty-state"><i class="ti ti-search"></i>Nenhum aviso encontrado para esse filtro.</div>`;
     updateStats();
     return;
   }
 
   list.innerHTML = filtered.map(n => {
-    const prio = n.priority || (n.cat === 'urgente' ? 'urgente' : n.cat === 'evento' ? 'evento' : 'normal');
-    const roleClass = n.authorRole === 'gremio' ? 'role-gremio' : 'role-professor';
-    const roleLabel = ROLE_LABELS[n.authorRole] || 'Equipe BioTech';
+    const idStr = String(n.id);
+    const idAttr = escHtml(idStr);
     return `
-    <div class="notice-card priority-${escHtml(prio)}${n.seen ? ' seen' : ''}${n.reminded ? ' reminded' : ''}${n.shareOpen ? ' expanded' : ''}" id="card-${escHtml(n.id)}">
-      <div class="nc-header" onclick="toggleCard('${escHtml(n.id)}')">
+    <div class="notice-card${n.seen ? ' seen' : ''}${n.reminded ? ' reminded' : ''}${n.shareOpen ? ' expanded' : ''}" id="card-${idAttr}">
+
+      <div class="nc-header" onclick="toggleCard('${idAttr}')">
         <div class="nc-header-left">
           <div class="nc-tag-row">
             <span class="nc-tag tag-${escHtml(n.cat)}">${escHtml(TAG_LABELS[n.cat] || 'Aviso')}</span>
-            <span class="nc-room-badge">${escHtml(n.roomName || 'Todas as salas')}</span>
-            <span class="nc-author-role ${roleClass}">${escHtml(roleLabel)}</span>
-            <span class="badge badge-reminder${n.reminded ? ' show' : ''}" id="rbadge-${escHtml(n.id)}">
-              Lembrete
+            ${n.roomName ? `<span class="nc-room-tag">${escHtml(n.roomName)}</span>` : ''}
+            <span class="badge badge-reminder${n.reminded ? ' show' : ''}" id="rbadge-${idAttr}">
+              <i class="ti ti-bell" style="font-size:10px"></i> Lembrete
             </span>
-            <span class="badge badge-seen${n.seen ? ' show' : ''}" id="sbadge-${escHtml(n.id)}">
-              Visto
+            <span class="badge badge-seen${n.seen ? ' show' : ''}" id="sbadge-${idAttr}">
+              <i class="ti ti-eye" style="font-size:10px"></i> Visto
             </span>
           </div>
-          <div class="nc-title" id="ntitle-${escHtml(n.id)}">${escHtml(n.title)}</div>
+          <div class="nc-title" id="ntitle-${idAttr}">${escHtml(n.title)}</div>
         </div>
-        </div>
+        <i class="ti ti-chevron-down nc-chevron" id="chev-${idAttr}"></i>
+      </div>
 
-      <div class="nc-body" id="body-${escHtml(n.id)}"${n.shareOpen ? ' style="display:block"' : ''}>
+      <div class="nc-body" id="body-${idAttr}"${n.shareOpen ? ' style="display:block"' : ''}>
         <p>${escHtml(n.body)}</p>
 
         <div class="nc-actions">
-          <button class="nc-btn${n.reminded ? ' reminder-on' : ''}" id="rbtn-${escHtml(n.id)}" onclick="toggleReminder('${escHtml(n.id)}')">
-            <span id="rlabel-${escHtml(n.id)}">${n.reminded ? 'Lembrete ativo' : 'Lembrar-me'}</span>
+          <button class="nc-btn${n.reminded ? ' reminder-on' : ''}" id="rbtn-${idAttr}" onclick="toggleReminder('${idAttr}')">
+            <i class="ti ti-bell"></i>
+            <span id="rlabel-${idAttr}">${n.reminded ? 'Lembrete ativo' : 'Lembrar-me'}</span>
           </button>
-          <button class="nc-btn${n.seen ? ' seen-on' : ''}" id="vbtn-${escHtml(n.id)}" onclick="toggleSeen('${escHtml(n.id)}')">
-            <span id="vlabel-${escHtml(n.id)}">${n.seen ? 'Não visto' : 'Marcar visto'}</span>
+          <button class="nc-btn${n.seen ? ' seen-on' : ''}" id="vbtn-${idAttr}" onclick="toggleSeen('${idAttr}')">
+            <i class="ti ti-${n.seen ? 'eye-off' : 'eye'}" id="vicon-${idAttr}"></i>
+            <span id="vlabel-${idAttr}">${n.seen ? 'Não visto' : 'Marcar visto'}</span>
           </button>
-          <button class="nc-btn${n.shareOpen ? ' share-on' : ''}" id="shbtn-${escHtml(n.id)}" onclick="toggleShare('${escHtml(n.id)}')">
-            Compartilhar
+          <button class="nc-btn${n.shareOpen ? ' share-on' : ''}" id="shbtn-${idAttr}" onclick="toggleShare('${idAttr}')">
+            <i class="ti ti-share"></i> Compartilhar
           </button>
-          <button class="like-btn${n.liked ? ' liked' : ''}" id="lbtn-${escHtml(n.id)}" onclick="toggleLike('${escHtml(n.id)}')">
-            <span id="lcnt-${escHtml(n.id)}">${n.likes}</span>
+          ${isTeacher ? `<button class="nc-btn delete-post-btn" onclick="deleteNotice('${idAttr}')">
+            <i class="ti ti-trash"></i> Excluir artigo
+          </button>` : ''}
+          <button class="like-btn${n.liked ? ' liked' : ''}" id="lbtn-${idAttr}" onclick="toggleLike('${idAttr}')">
+            <i class="ti ti-heart"></i> <span id="lcnt-${idAttr}">${n.likes}</span>
           </button>
         </div>
 
-        <div class="share-panel${n.shareOpen ? ' show' : ''}" id="share-${escHtml(n.id)}">
+        <div class="share-panel${n.shareOpen ? ' show' : ''}" id="share-${idAttr}">
           <div class="share-panel-label">Compartilhar aviso via:</div>
           <div class="share-btns">
-            <button class="share-opt" onclick="shareVia('whatsapp', '${escHtml(n.id)}')">
-              <div class="share-icon"></div>
+            <button class="share-opt" onclick="shareVia('whatsapp', '${idAttr}')">
+              <div class="share-icon"><i class="ti ti-brand-whatsapp icon-wa"></i></div>
               <span>WhatsApp</span>
             </button>
-            <button class="share-opt" onclick="shareVia('telegram', '${escHtml(n.id)}')">
-              <div class="share-icon"></div>
+            <button class="share-opt" onclick="shareVia('telegram', '${idAttr}')">
+              <div class="share-icon"><i class="ti ti-brand-telegram icon-tg"></i></div>
               <span>Telegram</span>
             </button>
-            <button class="share-opt" onclick="shareVia('twitter', '${escHtml(n.id)}')">
-              <div class="share-icon"></div>
+            <button class="share-opt" onclick="shareVia('twitter', '${idAttr}')">
+              <div class="share-icon"><i class="ti ti-brand-x icon-tw"></i></div>
               <span>X / Twitter</span>
             </button>
-            <button class="share-opt" onclick="shareVia('email', '${escHtml(n.id)}')">
-              <div class="share-icon"></div>
+            <button class="share-opt" onclick="shareVia('email', '${idAttr}')">
+              <div class="share-icon"><i class="ti ti-mail icon-em"></i></div>
               <span>E-mail</span>
             </button>
           </div>
           <div class="copy-row">
-            <input type="text" id="linkInput-${escHtml(n.id)}" value="${escHtml(fakeLink(n))}" readonly>
-            <button class="copy-btn" id="copybtn-${escHtml(n.id)}" onclick="copyLink('${escHtml(n.id)}')">
-              Copiar
+            <input type="text" id="linkInput-${idAttr}" value="${escHtml(fakeLink(n))}" readonly>
+            <button class="copy-btn" id="copybtn-${idAttr}" onclick="copyLink('${idAttr}')">
+              <i class="ti ti-copy"></i> Copiar
             </button>
           </div>
         </div>
       </div>
 
       <div class="nc-footer">
-        ${escHtml(n.date)}
-        &nbsp;·&nbsp;${escHtml(n.author)}
-        &nbsp;·&nbsp;${escHtml(PRIORITY_LABELS[prio] || 'Informativo')}
+        <i class="ti ti-calendar"></i>${escHtml(n.date)}
+        &nbsp;·&nbsp;<i class="ti ti-user"></i>${escHtml(n.author)}
+        &nbsp;·&nbsp;<i class="ti ti-map-pin"></i>${escHtml(n.place)}
       </div>
     </div>
   `;
   }).join('');
 
   updateStats();
+}
+
+async function deleteNotice(id) {
+  if (window.BioProfile?.role !== 'teacher') return;
+  const idx = notices.findIndex(x => String(x.id) === String(id));
+  if (idx === -1) return;
+  const target = notices[idx];
+  if (!confirm(`Deseja realmente excluir "${target.title}"?`)) return;
+
+  try {
+    if (target.isRemote && window.BioDB?.deleteBlogPost) {
+      await window.BioDB.deleteBlogPost(String(target.id));
+    } else {
+      hideLocalNoticeId(target.id);
+    }
+    notices.splice(idx, 1);
+    saveArchivePreferences();
+    renderNotices();
+    showToast('Artigo/aviso excluído com sucesso.', 'green');
+  } catch (err) {
+    showToast('Não foi possível excluir: ' + err.message, 'amber');
+  }
 }
 
 function toggleCard(id) {
@@ -206,7 +261,7 @@ function toggleCard(id) {
   const open = card.classList.contains('expanded');
   card.classList.toggle('expanded', !open);
   body.style.display = open ? 'none' : 'block';
-  chev.style.transform = open ? '' : 'rotate(180deg)';
+  if (chev) chev.style.transform = open ? '' : 'rotate(180deg)';
   if (open) { n.shareOpen = false; const sp = document.getElementById('share-' + id); if (sp) sp.classList.remove('show'); }
 }
 
@@ -238,10 +293,10 @@ function copyLink(id) {
   if (!inp || !btn) return;
   inp.select();
   try { document.execCommand('copy'); } catch (e) {}
-  btn.innerHTML = 'Copiado!';
+  btn.innerHTML = '<i class="ti ti-check"></i> Copiado!';
   btn.style.background = '#1a6b2f';
   showToast('Link copiado para a área de transferência!', 'green');
-  setTimeout(() => { btn.innerHTML = 'Copiar'; btn.style.background = ''; }, 2200);
+  setTimeout(() => { btn.innerHTML = '<i class="ti ti-copy"></i> Copiar'; btn.style.background = ''; }, 2200);
 }
 
 function toggleReminder(id) {
@@ -301,6 +356,11 @@ function showToast(msg, type) {
   t._timer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
+function setNav(el) {
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
 document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', function () {
     document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -310,70 +370,33 @@ document.querySelectorAll('.tab').forEach(btn => {
   });
 });
 
-document.querySelectorAll('.room-pill').forEach(btn => {
-  btn.addEventListener('click', function () {
-    document.querySelectorAll('.room-pill').forEach(b => b.classList.remove('active'));
-    this.classList.add('active');
-    activeRoom = this.dataset.room;
-    renderNotices();
-  });
-});
-
 document.getElementById('searchInput')?.addEventListener('input', renderNotices);
 
 document.getElementById('notifBtn')?.addEventListener('click', function () {
   const dot = document.getElementById('notifDot');
   if (dot) dot.style.display = 'none';
-  showToast('Você consultou as notificações das salas.', 'green');
+  showToast('Você consultou as notificações do acervo.', 'green');
 });
 
-// Permissões de publicação: somente Professores, Alunos Autorizados e Grêmio
-(async function initBlogPermissionsAndSync() {
+(async function initBlogSyncAndPermissions() {
   const profile = window.BioProfile;
   const DB = window.BioDB;
-  if (!profile) return;
+  if (!profile) { renderNotices(); return; }
 
   const isTeacher = profile.role === 'teacher';
   const canWrite = isTeacher || profile.blogRole === 'student_authorized' || profile.blogRole === 'gremio';
   const authorRole = isTeacher ? 'professor' : (profile.blogRole || '');
 
-  // Os botões de navegação entre salas (Sala 1 / 2 / 3) ficam visíveis APENAS para o professor
-  const bar = document.getElementById('roomFilterBar');
-  if (bar) {
-    bar.style.display = isTeacher ? 'flex' : 'none';
-  }
-
-  // Se for aluno matriculado em uma sala, filtra automaticamente os avisos da sala dele + Geral
-  if (!isTeacher && profile.classId) {
-    activeRoom = profile.classId;
-  }
-
-  // Sincroniza salas reais do Firestore se disponíveis
-  if (DB?.listStudentClasses) {
+  // Popula seletor de salas para quem publica (apenas professor / autorizados)
+  if (canWrite && DB?.listClasses && isTeacher) {
     try {
-      const rooms = await DB.listStudentClasses();
-      if (rooms.length) {
-        const select = document.getElementById('postRoom');
-        if (bar && isTeacher) {
-          bar.innerHTML = `<span class="room-filter-label">Sala:</span>
-            <button type="button" class="room-pill active" data-room="todas">Todas as salas</button>
-            <button type="button" class="room-pill" data-room="geral">Geral</button>` +
-            rooms.map(r => `<button type="button" class="room-pill" data-room="${escHtml(r.id)}">${escHtml(r.name)}</button>`).join('');
-          bar.querySelectorAll('.room-pill').forEach(btn => {
-            btn.addEventListener('click', function () {
-              bar.querySelectorAll('.room-pill').forEach(b => b.classList.remove('active'));
-              this.classList.add('active');
-              activeRoom = this.dataset.room;
-              renderNotices();
-            });
-          });
-        }
-        if (select) {
-          select.innerHTML = `<option value="geral">Todas as salas (Geral)</option>` +
-            rooms.map(r => `<option value="${escHtml(r.id)}">${escHtml(r.name)}</option>`).join('');
-        }
+      const rooms = await DB.listClasses(profile.uid);
+      const select = document.getElementById('postRoom');
+      if (select && rooms.length) {
+        select.innerHTML = `<option value="geral">Todas as salas (Geral)</option>` +
+          rooms.map(r => `<option value="${escHtml(r.id)}">${escHtml(r.name)}</option>`).join('');
       }
-    } catch (e) { console.warn('Salas remotas indisponíveis:', e); }
+    } catch (e) { console.warn('Salas do docente indisponíveis:', e); }
   }
 
   // Carrega posts reais publicados no Firestore
@@ -384,44 +407,30 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
         const mapped = remotePosts.map(rp => ({
           id: rp.id,
           cat: rp.category || 'info',
-          priority: rp.priority || 'normal',
           roomId: rp.roomId || 'geral',
-          roomName: rp.roomName || 'Todas as salas',
-          authorRole: rp.authorGroup || 'professor',
+          roomName: rp.roomId && rp.roomId !== 'geral' ? (rp.roomName || '') : '',
           title: rp.title,
           author: rp.authorName || 'Equipe BioTech',
           date: rp.createdAt?.toDate?.()?.toLocaleDateString('pt-BR') || 'Recente',
           place: rp.place || 'Portal BioTech',
           body: rp.body,
-          likes: 0, liked: false, reminded: false, seen: false, shareOpen: false
+          likes: 0, liked: false, reminded: false, seen: false, shareOpen: false,
+          isRemote: true
         }));
         notices = [...mapped, ...notices];
         applySavedPreferences();
-        renderNotices();
       }
     } catch (e) { console.warn('Publicações remotas indisponíveis:', e); }
   }
 
   if (canWrite) {
-    const quickBar = document.getElementById('teacherBlogQuickBar');
-    const heroBtn = document.getElementById('heroNewArticleBtn');
     const box = document.getElementById('blogPublisherBox');
     const toggleBtn = document.getElementById('togglePublisherBtn');
     const form = document.getElementById('blogPostForm');
     const badge = document.getElementById('publisherRoleBadge');
     const info = document.getElementById('publisherAuthorInfo');
 
-    if (quickBar) quickBar.style.display = 'flex';
     if (box) box.style.display = 'block';
-
-    heroBtn?.addEventListener('click', () => {
-      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (form && form.style.display !== 'block') {
-        form.style.display = 'block';
-        if (toggleBtn) toggleBtn.innerHTML = 'Fechar editor';
-      }
-      setTimeout(() => document.getElementById('postTitle')?.focus(), 350);
-    });
     if (badge) badge.textContent = ROLE_LABELS[authorRole] || 'Autorizado';
     if (info) info.textContent = `Publicando como ${profile.name} (${ROLE_LABELS[authorRole]})`;
 
@@ -429,7 +438,7 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
       if (!form) return;
       const open = form.style.display === 'block';
       form.style.display = open ? 'none' : 'block';
-      toggleBtn.textContent = open ? 'Novo artigo / aviso' : 'Fechar editor';
+      toggleBtn.innerHTML = open ? '<i class="ti ti-plus"></i> Novo artigo / aviso' : '<i class="ti ti-x"></i> Fechar editor';
     });
 
     form?.addEventListener('submit', async (e) => {
@@ -437,9 +446,8 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
       const title = document.getElementById('postTitle').value.trim();
       const body = document.getElementById('postBody').value.trim();
       const roomSel = document.getElementById('postRoom');
-      const roomId = roomSel.value;
-      const roomName = roomSel.options[roomSel.selectedIndex]?.text || 'Todas as salas';
-      const priority = document.getElementById('postPriority').value;
+      const roomId = roomSel ? roomSel.value : 'geral';
+      const roomName = roomSel && roomId !== 'geral' ? (roomSel.options[roomSel.selectedIndex]?.text || '') : 'Todas as salas';
       const category = document.getElementById('postCategory').value;
 
       if (!title || !body) return;
@@ -447,32 +455,39 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
       submitBtn.disabled = true;
 
       try {
+        let newId = 'post-' + Date.now();
         if (DB?.createBlogPost) {
-          await DB.createBlogPost({
-            title, body, category, priority, roomId, roomName,
-            authorGroup: authorRole, authorName: profile.name
+          const createdId = await DB.createBlogPost({
+            title, body, category, priority: category === 'urgente' ? 'urgente' : 'normal',
+            roomId, roomName, authorGroup: authorRole, authorName: profile.name
           });
+          if (createdId) newId = createdId;
         }
         notices.unshift({
-          id: 'post-' + Date.now(),
-          cat: category, priority, roomId, roomName,
-          authorRole, title, author: profile.name,
+          id: newId,
+          cat: category,
+          roomId,
+          roomName: roomId !== 'geral' ? roomName : '',
+          title,
+          author: profile.name,
           date: new Date().toLocaleDateString('pt-BR'),
-          place: roomName, body,
-          likes: 0, liked: false, reminded: false, seen: false, shareOpen: false
+          place: 'Portal BioTech',
+          body,
+          likes: 0, liked: false, reminded: false, seen: false, shareOpen: false,
+          isRemote: true
         });
         form.reset();
         form.style.display = 'none';
-        if (toggleBtn) toggleBtn.innerHTML = 'Novo artigo / aviso';
+        if (toggleBtn) toggleBtn.innerHTML = '<i class="ti ti-plus"></i> Novo artigo / aviso';
         renderNotices();
-        showToast('Aviso publicado com sucesso no mural!', 'green');
+        showToast('Artigo publicado com sucesso no Blog!', 'green');
       } catch (err) {
-        showToast('Erro ao publicar aviso: ' + err.message, 'amber');
+        showToast('Erro ao publicar: ' + err.message, 'amber');
       } finally {
         submitBtn.disabled = false;
       }
     });
   }
-})();
 
-renderNotices();
+  renderNotices();
+})();

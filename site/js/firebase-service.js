@@ -205,7 +205,7 @@ export async function listBlogPosts(){
 }
 export async function createBlogPost(post){
   const user=signedUser();if(!user)throw Error('Faça login para publicar.');
-  await addDoc(collection(db,'blogPosts'),{
+  const ref=await addDoc(collection(db,'blogPosts'),{
     title:String(post.title||'').trim(),
     body:String(post.body||'').trim(),
     category:post.category||'info',
@@ -218,6 +218,7 @@ export async function createBlogPost(post){
     place:String(post.place||'Portal BioTech').trim(),
     createdAt:serverTimestamp()
   });
+  return ref.id;
 }
 export async function deleteBlogPost(postId){
   await deleteDoc(doc(db,'blogPosts',postId));
@@ -225,4 +226,31 @@ export async function deleteBlogPost(postId){
 export async function setStudentBlogPermission(studentUid,blogRole){
   // blogRole: '' | 'student_authorized' | 'gremio'
   await updateDoc(doc(db,'users',studentUid),{blogRole:blogRole||''});
+}
+
+export async function redistributeStudentsFiftyFifty(teacherId){
+  const studentsList=await listStudents();
+  let allRooms=await listClasses(teacherId);
+  const presetNames=['Sala 1 — Biotecnologia A','Sala 2 — Biotecnologia B'];
+  for(const n of presetNames){
+    if(!allRooms.some(c=>c.name.toLowerCase()===n.toLowerCase())){
+      await createClass(teacherId,n);
+    }
+  }
+  allRooms=await listClasses(teacherId);
+  allRooms.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  const sala1=allRooms[0];
+  const sala2=allRooms[1];
+  if(!sala1 || !sala2)throw Error('Crie pelo menos duas salas primeiro.');
+  if(!studentsList.length)return {total:0,sala1:0,sala2:0};
+
+  const sorted=[...studentsList].sort((a,b)=>String(a.name||a.email||a.uid).localeCompare(String(b.name||b.email||b.uid),'pt-BR'));
+  const half=Math.ceil(sorted.length/2);
+  let c1=0,c2=0;
+  for(let i=0;i<sorted.length;i++){
+    const targetRoom=i<half?sala1:sala2;
+    await assignStudent(sorted[i].uid,targetRoom.id);
+    if(i<half)c1++;else c2++;
+  }
+  return {total:sorted.length,sala1:c1,sala2:c2,sala1Name:sala1.name,sala2Name:sala2.name};
 }
