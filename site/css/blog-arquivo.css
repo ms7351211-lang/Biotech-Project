@@ -1,5 +1,5 @@
-/* A seção histórica preserva os componentes do Blog original sem ocupar a tela toda. */
-.blog-archive {max-width: 1240px; margin: 0 auto 56px; padding: 22px 24px 40px;}
+/* Seção do Blog: cards com borda lateral de importância, filtro por sala e botão na lateral */
+.blog-archive {max-width: 1240px; margin: 28px auto 56px; padding: 22px 24px 40px;}
 .blog-archive-heading {max-width: 760px; margin-bottom: 22px;}
 .blog-archive-heading h2 {font-family: 'Playfair Display', Georgia, serif; color: #123b28; font-size: clamp(1.65rem, 2.8vw, 2.35rem); margin: 8px 0 12px;}
 .blog-archive-heading p {font-family:'DM Sans', sans-serif; line-height: 1.7; color: #57675f;}
@@ -7,4 +7,210 @@
 .blog-archive .layout {max-width:100%; margin-left:auto; margin-right:auto;}
 .blog-archive .section-label {font-family:'Playfair Display', Georgia, serif;}
 .blog-archive .nc-title, .blog-archive .sb-text {overflow-wrap:anywhere;}
-@media (max-width: 760px) {.blog-archive {padding: 20px 14px 32px;} .blog-archive .layout {padding: 10px 0;} .blog-archive .tabs {padding: 10px 0;} }
+
+/* Cards do blog: apenas a cor lateral mostrando a importância da postagem */
+.blog-archive .notice-card {
+  border-left: 6px solid #2e9e52 !important;
+  position: relative;
+}
+.blog-archive .notice-card.imp-urgente {
+  border-left-color: #d93829 !important;
+}
+.blog-archive .notice-card.imp-info {
+  border-left-color: #2e9e52 !important;
+}
+.blog-archive .notice-card.imp-evento {
+  border-left-color: #2563eb !important;
+}
+.blog-archive .notice-card.imp-lab {
+  border-left-color: #7c3aed !important;
+}
+/* Oculta a pílula colorida de categoria dentro do card para deixar apenas a cor lateral */
+.blog-archive .notice-card .nc-tag {
+  display: none !important;
+}
+.blog-archive .notice-card .nc-room-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e3f3e8;
+  color: #175239;
+  border: 1px solid #b8dec4;
+}
+html[data-theme="dark"] .blog-archive .notice-card .nc-room-tag {
+  background: #163a27;
+  color: #9ee3af;
+  border-color: #2c5b41;
+}
+
+/* Barra de navegação por salas para professores no Blog */
+.teacher-room-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: #f2f9f4;
+  border: 1px solid #cde2d3;
+}
+html[data-theme="dark"] .teacher-room-filter {
+  background: #0f261a;
+  border-color: #284a35;
+}
+.teacher-room-filter-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #175239;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+html[data-theme="dark"] .teacher-room-filter-label {
+  color: #9ace9c;
+}
+.teacher-room-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.room-filter-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #b9d4c0;
+  background: #ffffff;
+  color: #175239;
+  font: 600 12.5px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+html[data-theme="dark"] .room-filter-pill {
+  background: #143323;
+  border-color: #335d44;
+  color: #d6eedb;
+}
+.room-filter-pill.active,
+.room-filter-pill:hover {
+  background: #1f6b41;
+  border-color: #1f6b41;
+  color: #ffffff;
+}
+
+/* Botão e formulário de postar comunicado na sidebar do professor */
+.teacher-sidebar-publisher {
+  border: 1.5px solid #2e8b57 !important;
+  background: linear-gradient(180deg, #f6fbf7 0%, #ffffff 100%) !important;
+}
+html[data-theme="dark"] .teacher-sidebar-publisher {
+  background: linear-gradient(180deg, #122e1f 0%, #0d2116 100%) !important;
+  border-color: #357a52 !important;
+}
+.sidebar-pub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.publisher-badge {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #d8f3dc;
+  color: #175239;
+}
+.btn-sidebar-post-toggle {
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 0;
+  background: #1f6b41;
+  color: #ffffff;
+  font: 700 13.5px 'DM Sans', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: filter .2s ease, transform .15s ease;
+}
+.btn-sidebar-post-toggle:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.sidebar-publisher-form {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #cce2d1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.sidebar-publisher-form label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 2px;
+  display: block;
+}
+.sidebar-publisher-form input,
+.sidebar-publisher-form select,
+.sidebar-publisher-form textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid #b9d4c0;
+  background: #ffffff;
+  color: #143322;
+  font: 400 13px 'DM Sans', sans-serif;
+}
+html[data-theme="dark"] .sidebar-publisher-form input,
+html[data-theme="dark"] .sidebar-publisher-form select,
+html[data-theme="dark"] .sidebar-publisher-form textarea {
+  background: #081b12;
+  color: #edf6eb;
+  border-color: #3a6148;
+}
+.publisher-author-info {
+  display: block;
+  font-size: 11.5px;
+  opacity: .8;
+  margin-top: 2px;
+}
+.btn-publish-post {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: #175239;
+  color: #ffffff;
+  font: 700 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-publish-post:hover {
+  filter: brightness(1.1);
+}
+.delete-post-btn {
+  color: #c0392b !important;
+  border-color: #f1b8b2 !important;
+}
+.delete-post-btn:hover {
+  background: #fdecea !important;
+}
+
+@media (max-width: 760px) {
+  .blog-archive {padding: 20px 14px 32px;}
+  .blog-archive .layout {padding: 10px 0;}
+  .blog-archive .tabs {padding: 10px 0;}
+}

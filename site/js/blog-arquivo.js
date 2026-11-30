@@ -32,28 +32,29 @@ let notices = [
   },
   {
     id: 5, cat: 'lab', roomId: 'geral', roomName: '',
-    title: 'Aula práticano laboratorio confirmada',
+    title: 'Aula prática no laboratório confirmada',
     author: 'Coordenação de Lab', date: '19 jul 2025', place: 'Lab 05 — 10h',
     body: 'A aula de laboratório está confirmada para Quarta-feira às 10h no Lab 05. Traga jaleco, óculos de proteção e luvas. Leia o manual de segurança antes da aula.',
     likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
   },
   {
     id: 6, cat: 'evento', roomId: 'geral', roomName: '',
-    title: 'Passeio no Parque da Ciencia',
+    title: 'Passeio no Parque da Ciência',
     author: 'Coordenação de Lab', date: '28 abril 2026', place: '09hr-11hr',
-    body: 'Passeio ao Parque da Ciencia está confirmada para Sexta-feira às 09h-11hr no Instituto Butantan. Traga lanche, blusa de frio e nao esquecam a garrafa de agua!',
+    body: 'Passeio ao Parque da Ciência está confirmado para Sexta-feira às 09h-11hr no Instituto Butantan. Traga lanche, blusa de frio e não esqueçam a garrafa de água!',
     likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
   },
   {
     id: 7, cat: 'urgente', roomId: 'geral', roomName: '',
-    title: 'Prazo de Entrega do Trabalho de Biofisica ',
+    title: 'Prazo de Entrega do Trabalho de Biofísica',
     author: 'Coordenação de Lab', date: '14 jun 2026', place: 'Portal acadêmico',
-    body: 'O prazo final para entrega do trabalho sobre Biofisica. Verifique as diretrizes atualizadas no portal acadêmico e certifique-se de seguir as normas ABNT.',
+    body: 'O prazo final para entrega do trabalho sobre Biofísica. Verifique as diretrizes atualizadas no portal acadêmico e certifique-se de seguir as normas ABNT.',
     likes: 0, liked: false, reminded: false, seen: false, shareOpen: false, isRemote: false
   }
 ];
 
 let activeFilter = 'todos';
+let activeRoomFilter = 'todas';
 
 function escHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -114,7 +115,11 @@ function getVisibleNotices() {
   const isTeacher = profile?.role === 'teacher';
   const studentRoom = profile?.classId || '';
   return notices.filter(n => {
-    if (isTeacher) return true;
+    if (isTeacher) {
+      if (activeRoomFilter === 'todas') return true;
+      if (activeRoomFilter === 'geral') return !n.roomId || n.roomId === 'geral';
+      return n.roomId === activeRoomFilter;
+    }
     if (!n.roomId || n.roomId === 'geral') return true;
     return studentRoom && n.roomId === studentRoom;
   });
@@ -146,13 +151,13 @@ function renderNotices() {
   list.innerHTML = filtered.map(n => {
     const idStr = String(n.id);
     const idAttr = escHtml(idStr);
+    const impClass = 'imp-' + escHtml(n.cat || 'info');
     return `
-    <div class="notice-card${n.seen ? ' seen' : ''}${n.reminded ? ' reminded' : ''}${n.shareOpen ? ' expanded' : ''}" id="card-${idAttr}">
+    <div class="notice-card ${impClass}${n.seen ? ' seen' : ''}${n.reminded ? ' reminded' : ''}${n.shareOpen ? ' expanded' : ''}" id="card-${idAttr}">
 
       <div class="nc-header" onclick="toggleCard('${idAttr}')">
         <div class="nc-header-left">
           <div class="nc-tag-row">
-            <span class="nc-tag tag-${escHtml(n.cat)}">${escHtml(TAG_LABELS[n.cat] || 'Aviso')}</span>
             ${n.roomName ? `<span class="nc-room-tag">${escHtml(n.roomName)}</span>` : ''}
             <span class="badge badge-reminder${n.reminded ? ' show' : ''}" id="rbadge-${idAttr}">
               <i class="ti ti-bell" style="font-size:10px"></i> Lembrete
@@ -356,11 +361,6 @@ function showToast(msg, type) {
   t._timer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-function setNav(el) {
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-  el.classList.add('active');
-}
-
 document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', function () {
     document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -387,14 +387,38 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
   const canWrite = isTeacher || profile.blogRole === 'student_authorized' || profile.blogRole === 'gremio';
   const authorRole = isTeacher ? 'professor' : (profile.blogRole || '');
 
-  // Popula seletor de salas para quem publica (apenas professor / autorizados)
-  if (canWrite && DB?.listClasses && isTeacher) {
+  // Para professores: carrega salas (Sala 1, Sala 2, Sala 3...) para navegar pelos posts de cada sala e publicar
+  if (isTeacher && DB?.listClasses) {
     try {
       const rooms = await DB.listClasses(profile.uid);
+      rooms.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+
       const select = document.getElementById('postRoom');
-      if (select && rooms.length) {
+      if (select) {
         select.innerHTML = `<option value="geral">Todas as salas (Geral)</option>` +
           rooms.map(r => `<option value="${escHtml(r.id)}">${escHtml(r.name)}</option>`).join('');
+      }
+
+      const filterBar = document.getElementById('teacherRoomFilter');
+      const pillsWrap = document.getElementById('teacherRoomFilterPills');
+      if (filterBar && pillsWrap) {
+        filterBar.style.display = 'flex';
+        const roomPills = [
+          { id: 'todas', label: 'Todas as salas' },
+          { id: 'geral', label: 'Geral (Todas)' },
+          ...rooms.map(r => ({ id: r.id, label: r.name }))
+        ];
+        pillsWrap.innerHTML = roomPills.map(rp =>
+          `<button type="button" class="room-filter-pill${activeRoomFilter === rp.id ? ' active' : ''}" data-room="${escHtml(rp.id)}">${escHtml(rp.label)}</button>`
+        ).join('');
+        pillsWrap.querySelectorAll('.room-filter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            pillsWrap.querySelectorAll('.room-filter-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeRoomFilter = btn.dataset.room;
+            renderNotices();
+          });
+        });
       }
     } catch (e) { console.warn('Salas do docente indisponíveis:', e); }
   }
@@ -437,8 +461,10 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
     toggleBtn?.addEventListener('click', () => {
       if (!form) return;
       const open = form.style.display === 'block';
-      form.style.display = open ? 'none' : 'block';
-      toggleBtn.innerHTML = open ? '<i class="ti ti-plus"></i> Novo artigo / aviso' : '<i class="ti ti-x"></i> Fechar editor';
+      form.style.display = open ? 'none' : 'flex';
+      toggleBtn.innerHTML = open
+        ? '<i class="ti ti-plus"></i> Postar comunicado'
+        : '<i class="ti ti-x"></i> Fechar formulário';
     });
 
     form?.addEventListener('submit', async (e) => {
@@ -478,9 +504,9 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
         });
         form.reset();
         form.style.display = 'none';
-        if (toggleBtn) toggleBtn.innerHTML = '<i class="ti ti-plus"></i> Novo artigo / aviso';
+        if (toggleBtn) toggleBtn.innerHTML = '<i class="ti ti-plus"></i> Postar comunicado';
         renderNotices();
-        showToast('Artigo publicado com sucesso no Blog!', 'green');
+        showToast('Comunicado publicado com sucesso!', 'green');
       } catch (err) {
         showToast('Erro ao publicar: ' + err.message, 'amber');
       } finally {

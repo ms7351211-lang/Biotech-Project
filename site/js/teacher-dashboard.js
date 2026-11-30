@@ -109,30 +109,11 @@
   async function refresh(seedRooms=false){
     state.students=await DB.listStudents();
     state.classes=seedRooms && typeof DB.ensureInitialTeacherRooms==='function'
-      ? await DB.ensureInitialTeacherRooms(p.uid,state.students)
+      ? await DB.ensureInitialTeacherRooms(p.uid)
       : await DB.listClasses(p.uid);
     state.classes.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
     if(!state.classes.some(c=>c.id===state.selected))state.selected=state.classes[0]?.id||null;
     await loadProgress();renderClasses();selectClass(state.selected);
-  }
-  const btnSplit=el('btnSplitRooms');
-  if(btnSplit){
-    btnSplit.onclick=async()=>{
-      btnSplit.disabled=true;
-      try{
-        const res=await DB.redistributeStudentsFiftyFifty(p.uid);
-        if(res.total===0){
-          message('Nenhum aluno encontrado na coleção users com role="student". Verifique as regras do Firestore ou cadastre/importe os alunos.',true);
-        } else {
-          message(`Distribuição concluída! ${res.sala1} aluno(s) em ${res.sala1Name} e ${res.sala2} aluno(s) em ${res.sala2Name}.`);
-        }
-        await refresh(false);
-      }catch(err){
-        message('Erro ao dividir alunos (verifique se as Regras do Firestore foram publicadas): '+err.message,true);
-      }finally{
-        btnSplit.disabled=false;
-      }
-    };
   }
   el('studentSearch').oninput=renderStudents;
   el('newClassForm').onsubmit=async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;try{await DB.createClass(p.uid,el('className').value);el('className').value='';message('Sala criada com sucesso!');await refresh(false);}catch(err){message(err.message,true);}finally{btn.disabled=false;}};

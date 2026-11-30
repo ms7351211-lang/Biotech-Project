@@ -15,6 +15,7 @@
 if(p.role==='teacher'){
   const brandLink=get('confBrandLink');if(brandLink)brandLink.href='professor.html';
   const roleBadge=get('settingsRoleBadge');if(roleBadge)roleBadge.textContent='Docente · Biotecnologia';
+  const roomBadge=get('settingsRoomBadge');if(roomBadge)roomBadge.style.display='none';
   const metaLine=get('settingsMetaLine');if(metaLine)metaLine.innerHTML='Perfil: <b>Docente</b> · Status: <b>Ativo</b>';
   const eDesc=get('emailCardDesc');if(eDesc)eDesc.textContent='O e-mail institucional docente (@biotech.docente.com) é gerenciado pela administração.';
   const eInput=get('settingEmail');
@@ -26,6 +27,7 @@ if(p.role==='teacher'){
 }
  const name=p.name||'Aluno';
  get('settingsDisplayName').textContent=name;
+ if(p.role!=='teacher' && get('settingsRoomBadge')){get('settingsRoomBadge').textContent=p.className||p.classId||'Sem sala vinculada';}
  get('settingsDisplayEmail').textContent=p.email||'';
  get('settingsAvatar').textContent=name[0].toUpperCase();
  get('settingsSince').textContent=p.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado';

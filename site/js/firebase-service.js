@@ -55,7 +55,16 @@ export async function profile(user){
     catch(err){console.warn('[BioTech] Sincronização do e-mail pendente:',err);}
   }
   if(data.role!=='student')throw Error('Perfil não autorizado para acesso de aluno.');
-  return {...fallback,...data,uid:user.uid,email:user.email,role:'student'};
+  let className='';
+  if(data.classId){
+    try{
+      const classSnap=await getDoc(doc(db,'classes',data.classId));
+      if(classSnap.exists() && classSnap.data()?.name){
+        className=classSnap.data().name;
+      }
+    }catch(err){console.warn('[BioTech] Nome da sala indisponível:',err);}
+  }
+  return {...fallback,...data,className,uid:user.uid,email:user.email,role:'student'};
 }
 export function signedUser(){return auth?.currentUser||null;}
 export async function changeName(newName){
@@ -105,48 +114,20 @@ export async function createClass(teacherId,name){
   return ref.id;
 }
 
-export async function ensureInitialTeacherRooms(teacherId, studentsList=[]){
+export async function ensureInitialTeacherRooms(teacherId){
   const existing=await listClasses(teacherId);
   const presetNames=['Sala 1 — Biotecnologia A','Sala 2 — Biotecnologia B'];
-  const created=[];
   if(existing.length<2){
     for(const n of presetNames){
       if(!existing.some(c=>c.name.toLowerCase()===n.toLowerCase())){
         try{
-          const id=await createClass(teacherId,n);
-          created.push({id,name:n,teacherId});
+          await createClass(teacherId,n);
         }catch(e){console.warn('[BioTech] Não foi possível criar sala inicial:',n,e);}
       }
     }
   }
   const allRooms=await listClasses(teacherId);
   allRooms.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
-  const sala1=allRooms.find(c=>c.name.includes('Sala 1'))||allRooms[0];
-  const sala2=allRooms.find(c=>c.name.includes('Sala 2'))||allRooms[1];
-
-  // Distribui os alunos já cadastrados sem sala: metade na Sala 1 e a outra metade na Sala 2
-  if(sala1 && sala2 && Array.isArray(studentsList) && studentsList.length>0){
-    const validRoomIds=new Set(allRooms.map(r=>r.id));
-    const unassigned=studentsList.filter(s=>!s.classId || !validRoomIds.has(s.classId));
-    if(unassigned.length>0){
-      unassigned.sort((a,b)=>String(a.name||a.email||a.uid).localeCompare(String(b.name||b.email||b.uid),'pt-BR'));
-      const half=Math.ceil(unassigned.length/2);
-      const firstHalf=unassigned.slice(0,half);
-      const secondHalf=unassigned.slice(half);
-      for(const st of firstHalf){
-        try{
-          await assignStudent(st.uid,sala1.id);
-          st.classId=sala1.id;
-        }catch(e){console.warn('[BioTech] Vinculação Sala 1 pendente para:',st.uid,e);}
-      }
-      for(const st of secondHalf){
-        try{
-          await assignStudent(st.uid,sala2.id);
-          st.classId=sala2.id;
-        }catch(e){console.warn('[BioTech] Vinculação Sala 2 pendente para:',st.uid,e);}
-      }
-    }
-  }
   return allRooms;
 }
 export async function assignStudent(studentUid,classId){
@@ -228,29 +209,3 @@ export async function setStudentBlogPermission(studentUid,blogRole){
   await updateDoc(doc(db,'users',studentUid),{blogRole:blogRole||''});
 }
 
-export async function redistributeStudentsFiftyFifty(teacherId){
-  const studentsList=await listStudents();
-  let allRooms=await listClasses(teacherId);
-  const presetNames=['Sala 1 — Biotecnologia A','Sala 2 — Biotecnologia B'];
-  for(const n of presetNames){
-    if(!allRooms.some(c=>c.name.toLowerCase()===n.toLowerCase())){
-      await createClass(teacherId,n);
-    }
-  }
-  allRooms=await listClasses(teacherId);
-  allRooms.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
-  const sala1=allRooms[0];
-  const sala2=allRooms[1];
-  if(!sala1 || !sala2)throw Error('Crie pelo menos duas salas primeiro.');
-  if(!studentsList.length)return {total:0,sala1:0,sala2:0};
-
-  const sorted=[...studentsList].sort((a,b)=>String(a.name||a.email||a.uid).localeCompare(String(b.name||b.email||b.uid),'pt-BR'));
-  const half=Math.ceil(sorted.length/2);
-  let c1=0,c2=0;
-  for(let i=0;i<sorted.length;i++){
-    const targetRoom=i<half?sala1:sala2;
-    await assignStudent(sorted[i].uid,targetRoom.id);
-    if(i<half)c1++;else c2++;
-  }
-  return {total:sorted.length,sala1:c1,sala2:c2,sala1Name:sala1.name,sala2Name:sala2.name};
-}
