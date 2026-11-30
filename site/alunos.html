@@ -7,19 +7,22 @@
   <title>Alunos &amp; Progresso — BioTech University</title>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/>
+  <link href="css/professor.css?v=20261130-v10" rel="stylesheet"/>
   <link href="css/theme.css" rel="stylesheet"/>
   <link href="css/unificado-responsivo.css" rel="stylesheet"/>
+  <link href="css/tipografia-padronizada.css" rel="stylesheet"/>
+  <link href="css/cloud-status-fix.css?v=20261112-2" rel="stylesheet"/>
   <link href="css/mobile-fix.css?v=20261124-compact3" rel="stylesheet"/>
-  <link href="css/professor.css?v=20261129-v6" rel="stylesheet"/>
+  <link href="css/header-aluno-unificado.css?v=20261130-v10" rel="stylesheet"/>
   <style>.auth-loading body{visibility:hidden}</style>
   <script>document.documentElement.classList.add('auth-loading')</script>
-  <script type="module" src="js/app-bootstrap.js?v=20261129-v6"></script>
-<link rel="stylesheet" href="css/header-aluno-unificado.css?v=20261130-v10"/>
+  <script type="module" src="js/app-bootstrap.js?v=20261130-v10"></script>
 </head>
 <body class="page-professor">
 
+<!-- NAVBAR UNIFICADA -->
 <nav id="navbar">
   <a class="nav-logo" href="professor.html">
     <div class="nav-logo-text">BioTech <span>University</span></div>
@@ -31,6 +34,7 @@
     <li><a class="active" href="alunos.html">Alunos</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="professor.html">Minhas Salas</a></li>
+    <li class="mobile-settings-entry"><a href="configuracoes.html">Configurações de perfil</a></li>
   </ul>
   <div class="user-profile" id="userProfile">
     <div class="user-trigger" id="userTrigger">
@@ -65,51 +69,59 @@
   </div>
 </nav>
 
-<main class="prof-main">
-  <section class="prof-hero">
-    <div>
-      <span class="prof-eyebrow">ACOMPANHAMENTO DE TURMA · ALUNOS</span>
-      <h1>Alunos da Sala</h1>
-      <p>Veja todos os alunos já cadastrados no banco de dados vinculados à sala escolhida e acompanhe o progresso individual de cada um.</p>
+<!-- HERO (mesmo padrão visual de Blog e Dimensão 360) -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">Acompanhamento de turma · Alunos</div>
+      <h1>Alunos da <em>Sala</em></h1>
+      <p>Consulte todos os estudantes matriculados na turma selecionada e acompanhe o avanço nas aulas e avaliações.</p>
     </div>
     <div class="prof-hero-actions">
       <a href="professor.html" class="btn-blog-shortcut">Gerenciar Salas</a>
       <a href="blog.html" class="btn-secondary-shortcut">Criar artigo no Blog</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="room-switcher-bar" aria-label="Selecionar sala para ver alunos">
+<!-- OVERVIEW CARD FLUTUANTE -->
+<section class="dimension-overview prof-overview" aria-label="Resumo dos alunos da sala">
+  <div class="dimension-overview-title">
+    <span class="overview-dot"></span> DESEMPENHO DA TURMA
+    <span class="overview-caption">Dados reais sincronizados com o Firestore</span>
+  </div>
+  <div class="dimension-stats">
+    <div class="dimension-stat">
+      <strong id="roomStudentsCount">0</strong>
+      <span>Alunos na sala</span>
+    </div>
+    <div class="dimension-stat">
+      <strong id="roomActiveProgressCount">0</strong>
+      <span>Com progresso registrado</span>
+    </div>
+    <div class="dimension-stat">
+      <strong id="roomAvgScore">—</strong>
+      <span>Média de questionários</span>
+    </div>
+  </div>
+  <div class="room-switcher-inline" aria-label="Selecionar sala para ver alunos">
     <div class="room-switcher-top">
-      <div class="room-switcher-label">
-        <span>Sala selecionada:</span>
-      </div>
+      <span class="room-switcher-label">Sala selecionada:</span>
       <select id="alunosRoomSelect" class="room-quick-select" aria-label="Escolher sala">
         <option value="">Carregando salas...</option>
       </select>
     </div>
     <div class="room-switcher-pills" id="alunosRoomPills"></div>
-  </section>
+  </div>
+</section>
 
-  <section class="stats" aria-label="Resumo dos alunos">
-    <article>
-      <div>
-        <small>Alunos na sala</small>
-        <strong id="roomStudentsCount">0</strong>
-      </div>
-    </article>
-    <article>
-      <div>
-        <small>Com progresso registrado</small>
-        <strong id="roomActiveProgressCount">0</strong>
-      </div>
-    </article>
-    <article>
-      <div>
-        <small>Média de questionários</small>
-        <strong id="roomAvgScore">—</strong>
-      </div>
-    </article>
-  </section>
+<!-- CONTEÚDO PRINCIPAL -->
+<main class="prof-main">
+  <div class="section-intro-prof">
+    <div class="eyebrow">Evolução acadêmica</div>
+    <h2>Acompanhamento individual</h2>
+    <p>Filtre por nome ou e-mail institucional para visualizar aulas concluídas e aproveitamento nos módulos.</p>
+  </div>
 
   <section class="panel">
     <div class="panel-title">
@@ -118,10 +130,45 @@
         <p id="alunosRoomSubtitle">Dados reais lidos do Firestore para os alunos matriculados nesta sala.</p>
       </div>
     </div>
-    <input id="alunosFilterInput" placeholder="Filtrar aluno por nome ou e-mail…" autocomplete="off" style="width:100%;padding:11px 14px;border-radius:12px;border:1px solid #b9d4c0;margin-bottom:14px;font:inherit;">
+    <input id="alunosFilterInput" class="prof-search-input" placeholder="Filtrar aluno por nome ou e-mail…" autocomplete="off" style="margin-bottom:16px;">
     <div id="alunosProgressList"></div>
   </section>
 </main>
+
+<!-- FOOTER UNIFICADO -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="footer-logo-text">BioTech <span>University</span></span>
+      </div>
+      <p class="footer-tagline">Biotecnologia com propósito. Ecossistema educacional e portal docente integrado.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Portal Docente</h5>
+      <a href="professor.html">Minhas Salas</a>
+      <a href="alunos.html">Alunos</a>
+      <a href="blog.html">Blog</a>
+      <a href="configuracoes.html">Configurações</a>
+    </div>
+    <div class="footer-col">
+      <h5>Áreas</h5>
+      <span>Genética &amp; CRISPR</span>
+      <span>Bioinformática</span>
+      <span>Microbiologia</span>
+      <span>Bioética</span>
+    </div>
+    <div class="footer-col">
+      <h5>Contato</h5>
+      <a href="tel:1198826-8746">1198826-8746</a>
+      <span>Diadema, SP — Brasil</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 BioTech University. Todos os direitos reservados.</span>
+    <span>Portal Acadêmico · Docente</span>
+  </div>
+</footer>
 
 <script type="biotech">
 (async () => {
@@ -200,11 +247,11 @@
             <span>${esc(notaTxt)}</span>
           </div>
           <div style="margin-top:10px;height:8px;border-radius:999px;background:rgba(112,174,132,0.22);overflow:hidden;">
-            <div style="height:100%;width:${barPct}%;background:#247a4b;border-radius:999px;transition:width .25s ease;"></div>
+            <div style="height:100%;width:${barPct}%;background:#2e9e52;border-radius:999px;transition:width .25s ease;"></div>
           </div>
         </div>
         <div style="text-align:right;min-width:90px;">
-          <strong style="font-size:18px;color:#247a4b;">${pr ? barPct + '%' : '—'}</strong>
+          <strong style="font-size:20px;color:#2e9e52;font-family:'Playfair Display',serif;">${pr ? barPct + '%' : '—'}</strong>
           <small>Progresso</small>
         </div>
       </div>`;

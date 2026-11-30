@@ -373,92 +373,32 @@ textarea { height: 96px; resize: vertical; }
   * { transition: none !important; }
 }
 
-
-
-/* ==================== SINCRONIZAÇÃO COMPLETA COM O PORTAL BIOTECH UNIVERSITY ==================== */
-:root {
-  --bg: #fafaf7;
-  --surface: #ffffff;
-  --surface-alt: #f1f8f2;
-  --ink: #0d1f10;
-  --muted: #2e4d34;
-  --green-950: #0d2b14;
-  --green-900: #1a4a25;
-  --green-800: #156118;
-  --green-600: #2d7a3a;
-  --green-100: #e7f4ea;
-  --lime: #9ace9c;
-  --border: rgba(13, 43, 20, 0.14);
-}
-
-html[data-theme="dark"] {
-  --bg: #0a1510;
-  --surface: #0f1d15;
-  --surface-alt: #12241a;
-  --ink: #e6f0e8;
-  --muted: #9db8a5;
-  --green-950: #0d2b14;
-  --green-900: #1a4a25;
-  --green-800: #2d7a3a;
-  --green-600: #3c964b;
-  --green-100: #12241a;
-  --lime: #9ace9c;
-  --border: rgba(154, 206, 156, 0.18);
-}
-
-body {
-  background: var(--bg) !important;
-  color: var(--ink) !important;
-  font-family: 'DM Sans', sans-serif !important;
-}
-
+/* Sincronização visual do header da landing page com o portal */
 .header {
-  background: rgba(13, 43, 20, 0.90) !important;
+  background: rgba(13, 43, 20, 0.88) !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   border-bottom: 1px solid rgba(154, 206, 156, 0.2) !important;
-  color: #ffffff !important;
+  color: #f8fff8 !important;
 }
-
 .header .brand-text strong {
   font-family: 'Playfair Display', Georgia, serif !important;
-  color: #ffffff !important;
-  font-size: 1.35rem;
+  color: #f8fff8 !important;
 }
-
 .header .brand-text small {
-  font-family: 'Playfair Display', Georgia, serif !important;
   color: #9ace9c !important;
-  font-weight: 700;
 }
-
 .header .nav a {
-  color: rgba(255, 255, 255, 0.88) !important;
+  color: rgba(248, 255, 248, 0.88) !important;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.6px;
   font-size: 0.86rem;
 }
-
 .header .nav a:hover {
   color: #9ace9c !important;
 }
-
-.header .header-cta,
-.btn-first-access,
-.btn-primary {
-  background: linear-gradient(135deg, #1a4a25, #2d7a3a) !important;
+.header .header-cta {
+  background: #247a4b !important;
   color: #ffffff !important;
   border: 1px solid rgba(154, 206, 156, 0.35) !important;
-}
-
-.hero h1,
-.section-head h2,
-.card h3 {
-  font-family: 'Playfair Display', Georgia, serif !important;
-}
-
-.eyebrow {
-  border: 1px solid #9ace9c !important;
-  color: #9ace9c !important;
-  background: rgba(13, 43, 20, 0.55) !important;
 }
