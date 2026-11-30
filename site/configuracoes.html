@@ -2,30 +2,71 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Configurações da conta | BioTech University</title>
+<title>Configurações do perfil | BioTech University</title>
 <script src="js/theme.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/configuracoes.css?v=20261129-redesign">
+<link href="css/theme.css" rel="stylesheet"/>
+<link href="css/unificado-responsivo.css" rel="stylesheet"/>
+<link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/>
+<link href="css/mobile-fix.css?v=20261124-compact3" rel="stylesheet"/>
+<link rel="stylesheet" href="css/configuracoes.css?v=20261129-v7">
 <style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add('auth-loading')</script>
-<script type="module" src="js/app-bootstrap.js?v=20261129-fix"></script>
+<script type="module" src="js/app-bootstrap.js?v=20261129-v7"></script>
 </head>
-<body>
-<header class="settings-header">
-  <a href="sobre.html" class="brand" aria-label="BioTech University - início">
-    <span class="brand-mark" aria-hidden="true">🌿</span>
-    <span class="brand-words">BioTech <span>University</span></span>
+<body class="page-configuracoes">
+
+<!-- MESMO HEADER DAS DEMAIS PÁGINAS -->
+<nav id="navbar">
+  <a class="nav-logo" href="sobre.html" id="confBrandLink">
+    <div class="nav-logo-text">BioTech <span>University</span></div>
   </a>
-  <nav class="settings-actions" aria-label="Navegação da conta">
-    <button type="button" class="settings-theme" aria-label="Alternar tema" title="Alternar tema">☾</button>
-    <a href="sobre.html" class="back">← <span>Voltar ao portal</span></a>
-  </nav>
-</header>
+  <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="menu-principal">
+    <li><a href="sobre.html">Sobre</a></li>
+    <li><a href="apostila.html">Apostila</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="dimensao.html">Dimensão 360</a></li>
+  </ul>
+  <div class="user-profile" id="userProfile">
+    <div class="user-trigger" id="userTrigger">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <span class="user-trigger-name" id="userTriggerName">Usuário</span>
+      <span class="user-trigger-arrow">▼</span>
+    </div>
+    <div class="user-card" id="userCard">
+      <div class="user-card-header">
+        <div class="user-card-avatar" id="userCardAvatar">U</div>
+        <div class="user-card-name" id="userCardName">Nome Usuário</div>
+        <div class="user-card-email" id="userCardEmail">usuario@email.com</div>
+      </div>
+      <div class="user-card-body">
+        <div class="user-card-row">
+          <span class="user-card-label">Perfil</span>
+          <span class="user-card-value" id="userCardCourse">Biotecnologia</span>
+        </div>
+        <div class="user-card-row">
+          <span class="user-card-label">Identificação</span>
+          <span class="user-card-value" id="userCardId">—</span>
+        </div>
+        <div class="user-card-row">
+          <span class="user-card-label">Status</span>
+          <span class="user-card-value" id="userCardSince">2026</span>
+        </div>
+      </div>
+      <div class="user-card-footer">
+        <button class="logout-btn" id="logoutBtn">Sair da Conta</button>
+      </div>
+    </div>
+  </div>
+</nav>
 
 <main class="settings-main">
   <div class="page-heading">
     <span class="eyebrow">MINHA CONTA · SEGURANÇA &amp; PERFIL</span>
     <h1>Configurações do perfil</h1>
-    <p>Personalize sua identificação acadêmica e gerencie suas credenciais de acesso. Todo o seu progresso nas aulas e questionários permanece vinculado exclusivamente à sua conta.</p>
+    <p>Personalize sua identificação acadêmica e gerencie suas credenciais de acesso.</p>
   </div>
 
   <section class="identity" aria-label="Resumo do perfil">
@@ -34,23 +75,22 @@
     </div>
     <div class="identity-info">
       <div class="identity-badges">
-        <span class="badge-course">🧬 Biotecnologia</span>
-        <span class="badge-status">● Conta ativa</span>
+        <span class="badge-course" id="settingsRoleBadge">Biotecnologia</span>
+        <span class="badge-status">Conta ativa</span>
       </div>
-      <strong id="settingsDisplayName">Aluno</strong>
+      <strong id="settingsDisplayName">Usuário</strong>
       <span id="settingsDisplayEmail">Carregando...</span>
-      <small>ID de exibição: <b>001</b> · Membro desde <b id="settingsSince">—</b></small>
+      <small id="settingsMetaLine">ID de exibição: <b>001</b> · Membro desde <b id="settingsSince">—</b></small>
     </div>
   </section>
 
   <section class="settings-grid" aria-label="Configurações pessoais">
     <form class="settings-card" id="nameForm">
       <div class="card-top">
-        <div class="card-icon">✎</div>
         <span class="card-step">Identidade</span>
       </div>
       <h2>Nome de exibição</h2>
-      <p>Escolha como seu nome aparece no cabeçalho, certificados e murais das salas.</p>
+      <p>Escolha como seu nome aparece no cabeçalho e nas publicações das salas.</p>
       <label for="settingName">Nome completo</label>
       <input id="settingName" autocomplete="name" maxlength="200" minlength="2" placeholder="Seu nome completo" required>
       <button type="submit">Salvar alterações</button>
@@ -59,14 +99,13 @@
 
     <form class="settings-card" id="emailForm">
       <div class="card-top">
-        <div class="card-icon">✉</div>
         <span class="card-step">Acesso</span>
       </div>
       <h2>E-mail institucional</h2>
-      <p>Informe um novo endereço <strong>@biotech.educ.com</strong>. Enviaremos um link de verificação.</p>
-      <label for="settingEmail">Novo e-mail institucional</label>
+      <p id="emailCardDesc">Informe um novo endereço <strong>@biotech.educ.com</strong>. Enviaremos um link de verificação.</p>
+      <label for="settingEmail">E-mail institucional</label>
       <input type="email" id="settingEmail" autocomplete="email" placeholder="novo.nome@biotech.educ.com" required>
-      <label for="emailCurrentPass">Senha atual</label>
+      <label for="emailCurrentPass" id="emailPassLabel">Senha atual</label>
       <input type="password" id="emailCurrentPass" autocomplete="current-password" placeholder="••••••••" required>
       <button type="submit">Atualizar e-mail</button>
       <div class="feedback" id="emailFeedback" role="status" aria-live="polite"></div>
@@ -74,7 +113,6 @@
 
     <form class="settings-card" id="passwordForm">
       <div class="card-top">
-        <div class="card-icon">🔒</div>
         <span class="card-step">Proteção</span>
       </div>
       <h2>Senha de segurança</h2>
@@ -91,13 +129,19 @@
   </section>
 </main>
 
-<script type="text/biotech" src="js/configuracoes.js?v=20261124-1"></script>
+<script type="text/biotech" src="js/configuracoes.js?v=20261129-v7"></script>
+<script defer src="js/menu-responsivo.js"></script>
 <script>
-(function(){
- const b=document.querySelector('.settings-theme');if(!b)return;
- const sync=()=>{let dark=document.documentElement.getAttribute('data-theme')==='dark';b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');};
- b.addEventListener('click',()=>{window.BioTheme?.toggle();sync();});
- document.addEventListener('biotheme',sync);sync();
-})();
+document.addEventListener('DOMContentLoaded', () => {
+  const trigger = document.getElementById('userTrigger');
+  const profileBox = document.getElementById('userProfile');
+  trigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    profileBox?.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (profileBox && !profileBox.contains(e.target)) profileBox.classList.remove('open');
+  });
+});
 </script>
 </body></html>

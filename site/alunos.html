@@ -22,7 +22,7 @@
 
 <nav id="navbar">
   <a class="nav-logo" href="professor.html">
-    <div class="nav-logo-icon">🌿</div>
+    <div class="nav-logo-icon"></div>
     <div class="nav-logo-text">BioTech <span>University</span></div>
   </a>
   <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button">
@@ -31,7 +31,6 @@
   <ul class="nav-links" id="menu-principal">
     <li><a class="active" href="alunos.html">Alunos</a></li>
     <li><a href="blog.html">Blog</a></li>
-    <li><a href="dimensao.html">Dimensão 360</a></li>
     <li><a href="professor.html">Minhas Salas</a></li>
   </ul>
   <div class="user-profile" id="userProfile">
@@ -70,20 +69,19 @@
 <main class="prof-main">
   <section class="prof-hero">
     <div>
-      <span class="prof-eyebrow"><i class="ti ti-users"></i> ACOMPANHAMENTO DE TURMA · ALUNOS</span>
+      <span class="prof-eyebrow">ACOMPANHAMENTO DE TURMA · ALUNOS</span>
       <h1>Alunos da Sala</h1>
       <p>Veja todos os alunos já cadastrados no banco de dados vinculados à sala escolhida e acompanhe o progresso individual de cada um.</p>
     </div>
     <div class="prof-hero-actions">
-      <a href="professor.html" class="btn-blog-shortcut"><i class="ti ti-door"></i> Gerenciar Salas</a>
-      <a href="blog.html" class="btn-secondary-shortcut"><i class="ti ti-pencil-plus"></i> Criar artigo no Blog</a>
+      <a href="professor.html" class="btn-blog-shortcut">Gerenciar Salas</a>
+      <a href="blog.html" class="btn-secondary-shortcut">Criar artigo no Blog</a>
     </div>
   </section>
 
   <section class="room-switcher-bar" aria-label="Selecionar sala para ver alunos">
     <div class="room-switcher-top">
       <div class="room-switcher-label">
-        <i class="ti ti-switch-horizontal"></i>
         <span>Sala selecionada:</span>
       </div>
       <select id="alunosRoomSelect" class="room-quick-select" aria-label="Escolher sala">
@@ -95,21 +93,18 @@
 
   <section class="stats" aria-label="Resumo dos alunos">
     <article>
-      <div class="stat-icon"><i class="ti ti-users"></i></div>
       <div>
         <small>Alunos na sala</small>
         <strong id="roomStudentsCount">0</strong>
       </div>
     </article>
     <article>
-      <div class="stat-icon"><i class="ti ti-circle-check"></i></div>
       <div>
         <small>Com progresso registrado</small>
         <strong id="roomActiveProgressCount">0</strong>
       </div>
     </article>
     <article>
-      <div class="stat-icon"><i class="ti ti-award"></i></div>
       <div>
         <small>Média de questionários</small>
         <strong id="roomAvgScore">—</strong>
@@ -120,7 +115,7 @@
   <section class="panel">
     <div class="panel-title">
       <div>
-        <h2 id="alunosRoomTitle"><i class="ti ti-list-check"></i> Alunos e Progresso Individual</h2>
+        <h2 id="alunosRoomTitle">Alunos e Progresso Individual</h2>
         <p id="alunosRoomSubtitle">Dados reais lidos do Firestore para os alunos matriculados nesta sala.</p>
       </div>
     </div>
@@ -177,7 +172,7 @@
     const members = students.filter(s => s.classId === selectedId);
     const filtered = members.filter(s => ((s.name || '') + ' ' + (s.email || '')).toLocaleLowerCase('pt-BR').includes(q));
 
-    el('alunosRoomTitle').innerHTML = `<i class="ti ti-list-check"></i> ${esc(room ? room.name : 'Alunos')} · Progresso Individual`;
+    el('alunosRoomTitle').innerHTML = `${esc(room ? room.name : 'Alunos')} · Progresso Individual`;
     el('roomStudentsCount').textContent = String(members.length);
 
     const activeCount = members.filter(s => !!progressMap[s.uid]?.data).length;

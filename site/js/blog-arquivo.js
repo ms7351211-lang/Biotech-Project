@@ -110,7 +110,7 @@ function renderNotices() {
   });
 
   if (!filtered.length) {
-    list.innerHTML = `<div class="empty-state"><i class="ti ti-search"></i>Nenhum aviso encontrado para esta sala ou filtro.</div>`;
+    list.innerHTML = `<div class="empty-state">Nenhum aviso encontrado para esta sala ou filtro.</div>`;
     updateStats();
     return;
   }
@@ -125,37 +125,34 @@ function renderNotices() {
         <div class="nc-header-left">
           <div class="nc-tag-row">
             <span class="nc-tag tag-${escHtml(n.cat)}">${escHtml(TAG_LABELS[n.cat] || 'Aviso')}</span>
-            <span class="nc-room-badge"><i class="ti ti-door"></i> ${escHtml(n.roomName || 'Todas as salas')}</span>
+            <span class="nc-room-badge">${escHtml(n.roomName || 'Todas as salas')}</span>
             <span class="nc-author-role ${roleClass}">${escHtml(roleLabel)}</span>
             <span class="badge badge-reminder${n.reminded ? ' show' : ''}" id="rbadge-${escHtml(n.id)}">
-              <i class="ti ti-bell" style="font-size:10px"></i> Lembrete
+              Lembrete
             </span>
             <span class="badge badge-seen${n.seen ? ' show' : ''}" id="sbadge-${escHtml(n.id)}">
-              <i class="ti ti-eye" style="font-size:10px"></i> Visto
+              Visto
             </span>
           </div>
           <div class="nc-title" id="ntitle-${escHtml(n.id)}">${escHtml(n.title)}</div>
         </div>
-        <i class="ti ti-chevron-down nc-chevron" id="chev-${escHtml(n.id)}"></i>
-      </div>
+        </div>
 
       <div class="nc-body" id="body-${escHtml(n.id)}"${n.shareOpen ? ' style="display:block"' : ''}>
         <p>${escHtml(n.body)}</p>
 
         <div class="nc-actions">
           <button class="nc-btn${n.reminded ? ' reminder-on' : ''}" id="rbtn-${escHtml(n.id)}" onclick="toggleReminder('${escHtml(n.id)}')">
-            <i class="ti ti-bell"></i>
             <span id="rlabel-${escHtml(n.id)}">${n.reminded ? 'Lembrete ativo' : 'Lembrar-me'}</span>
           </button>
           <button class="nc-btn${n.seen ? ' seen-on' : ''}" id="vbtn-${escHtml(n.id)}" onclick="toggleSeen('${escHtml(n.id)}')">
-            <i class="ti ti-${n.seen ? 'eye-off' : 'eye'}" id="vicon-${escHtml(n.id)}"></i>
             <span id="vlabel-${escHtml(n.id)}">${n.seen ? 'Não visto' : 'Marcar visto'}</span>
           </button>
           <button class="nc-btn${n.shareOpen ? ' share-on' : ''}" id="shbtn-${escHtml(n.id)}" onclick="toggleShare('${escHtml(n.id)}')">
-            <i class="ti ti-share"></i> Compartilhar
+            Compartilhar
           </button>
           <button class="like-btn${n.liked ? ' liked' : ''}" id="lbtn-${escHtml(n.id)}" onclick="toggleLike('${escHtml(n.id)}')">
-            <i class="ti ti-heart"></i> <span id="lcnt-${escHtml(n.id)}">${n.likes}</span>
+            <span id="lcnt-${escHtml(n.id)}">${n.likes}</span>
           </button>
         </div>
 
@@ -163,35 +160,35 @@ function renderNotices() {
           <div class="share-panel-label">Compartilhar aviso via:</div>
           <div class="share-btns">
             <button class="share-opt" onclick="shareVia('whatsapp', '${escHtml(n.id)}')">
-              <div class="share-icon"><i class="ti ti-brand-whatsapp icon-wa"></i></div>
+              <div class="share-icon"></div>
               <span>WhatsApp</span>
             </button>
             <button class="share-opt" onclick="shareVia('telegram', '${escHtml(n.id)}')">
-              <div class="share-icon"><i class="ti ti-brand-telegram icon-tg"></i></div>
+              <div class="share-icon"></div>
               <span>Telegram</span>
             </button>
             <button class="share-opt" onclick="shareVia('twitter', '${escHtml(n.id)}')">
-              <div class="share-icon"><i class="ti ti-brand-x icon-tw"></i></div>
+              <div class="share-icon"></div>
               <span>X / Twitter</span>
             </button>
             <button class="share-opt" onclick="shareVia('email', '${escHtml(n.id)}')">
-              <div class="share-icon"><i class="ti ti-mail icon-em"></i></div>
+              <div class="share-icon"></div>
               <span>E-mail</span>
             </button>
           </div>
           <div class="copy-row">
             <input type="text" id="linkInput-${escHtml(n.id)}" value="${escHtml(fakeLink(n))}" readonly>
             <button class="copy-btn" id="copybtn-${escHtml(n.id)}" onclick="copyLink('${escHtml(n.id)}')">
-              <i class="ti ti-copy"></i> Copiar
+              Copiar
             </button>
           </div>
         </div>
       </div>
 
       <div class="nc-footer">
-        <i class="ti ti-calendar"></i>${escHtml(n.date)}
-        &nbsp;·&nbsp;<i class="ti ti-user"></i>${escHtml(n.author)}
-        &nbsp;·&nbsp;<i class="ti ti-flag"></i>${escHtml(PRIORITY_LABELS[prio] || 'Informativo')}
+        ${escHtml(n.date)}
+        &nbsp;·&nbsp;${escHtml(n.author)}
+        &nbsp;·&nbsp;${escHtml(PRIORITY_LABELS[prio] || 'Informativo')}
       </div>
     </div>
   `;
@@ -241,10 +238,10 @@ function copyLink(id) {
   if (!inp || !btn) return;
   inp.select();
   try { document.execCommand('copy'); } catch (e) {}
-  btn.innerHTML = '<i class="ti ti-check"></i> Copiado!';
+  btn.innerHTML = 'Copiado!';
   btn.style.background = '#1a6b2f';
   showToast('Link copiado para a área de transferência!', 'green');
-  setTimeout(() => { btn.innerHTML = '<i class="ti ti-copy"></i> Copiar'; btn.style.background = ''; }, 2200);
+  setTimeout(() => { btn.innerHTML = 'Copiar'; btn.style.background = ''; }, 2200);
 }
 
 function toggleReminder(id) {
@@ -347,7 +344,7 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
         const bar = document.getElementById('roomFilterBar');
         const select = document.getElementById('postRoom');
         if (bar) {
-          bar.innerHTML = `<span class="room-filter-label"><i class="ti ti-door"></i> Sala:</span>
+          bar.innerHTML = `<span class="room-filter-label">Sala:</span>
             <button type="button" class="room-pill active" data-room="todas">Todas as salas</button>
             <button type="button" class="room-pill" data-room="geral">Geral</button>` +
             rooms.map(r => `<button type="button" class="room-pill" data-room="${escHtml(r.id)}">${escHtml(r.name)}</button>`).join('');
@@ -410,7 +407,7 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
       if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (form && form.style.display !== 'block') {
         form.style.display = 'block';
-        if (toggleBtn) toggleBtn.innerHTML = '<i class="ti ti-x"></i> Fechar editor';
+        if (toggleBtn) toggleBtn.innerHTML = 'Fechar editor';
       }
       setTimeout(() => document.getElementById('postTitle')?.focus(), 350);
     });
@@ -421,7 +418,7 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
       if (!form) return;
       const open = form.style.display === 'block';
       form.style.display = open ? 'none' : 'block';
-      toggleBtn.innerHTML = open ? '<i class="ti ti-pencil-plus"></i> Novo artigo / aviso' : '<i class="ti ti-x"></i> Fechar editor';
+      toggleBtn.textContent = open ? 'Novo artigo / aviso' : 'Fechar editor';
     });
 
     form?.addEventListener('submit', async (e) => {
@@ -455,7 +452,7 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
         });
         form.reset();
         form.style.display = 'none';
-        if (toggleBtn) toggleBtn.innerHTML = '<i class="ti ti-pencil-plus"></i> Novo artigo / aviso';
+        if (toggleBtn) toggleBtn.innerHTML = 'Novo artigo / aviso';
         renderNotices();
         showToast('Aviso publicado com sucesso no mural!', 'green');
       } catch (err) {

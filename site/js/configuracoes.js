@@ -13,8 +13,14 @@
  const db=window.BioDB,p=window.BioProfile;
  if(!db||!p){location.replace('sobre.html');return;}
 if(p.role==='teacher'){
+  const brandLink=get('confBrandLink');if(brandLink)brandLink.href='professor.html';
+  const roleBadge=get('settingsRoleBadge');if(roleBadge)roleBadge.textContent='Docente · Biotecnologia';
+  const metaLine=get('settingsMetaLine');if(metaLine)metaLine.innerHTML='Perfil: <b>Docente</b> · Status: <b>Ativo</b>';
+  const eDesc=get('emailCardDesc');if(eDesc)eDesc.textContent='O e-mail institucional docente (@biotech.docente.com) é gerenciado pela administração.';
   const eInput=get('settingEmail');
-  if(eInput){eInput.readOnly=true;eInput.title='E-mail docente gerenciado pela administração';}
+  if(eInput){eInput.readOnly=true;}
+  const passLbl=get('emailPassLabel');if(passLbl)passLbl.style.display='none';
+  const passInp=get('emailCurrentPass');if(passInp)passInp.style.display='none';
   const eBtn=get('emailForm')?.querySelector('button[type=submit]');
   if(eBtn)eBtn.style.display='none';
 }

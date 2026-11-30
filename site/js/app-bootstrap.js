@@ -98,7 +98,7 @@ try{
   if(isTeacher){
     const navList=document.getElementById('menu-principal');
     if(navList){
-      navList.querySelectorAll('a[href="sobre.html"],a[href="apostila.html"]').forEach(a=>a.parentElement?.remove());
+      navList.querySelectorAll('a[href="sobre.html"],a[href="apostila.html"],a[href="dimensao.html"]').forEach(a=>a.parentElement?.remove());
       if(!navList.querySelector('a[href="alunos.html"]')){
         const liAlunos=document.createElement('li');
         const aAlunos=document.createElement('a');
@@ -130,8 +130,8 @@ try{
     const link=document.createElement('a');link.className='account-settings-link';
     link.href='configuracoes.html';
     link.innerHTML=isTeacher
-      ? '<span aria-hidden="true">⚙</span> <span>Configurações de perfil</span>'
-      : '<span aria-hidden="true">⚙</span> <span>Configurações da conta</span>';
+      ? '<span>Configurações de perfil</span>'
+      : '<span>Configurações da conta</span>';
     footer.prepend(link);
   }
  }

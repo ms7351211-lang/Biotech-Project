@@ -22,7 +22,7 @@
 
 <nav id="navbar">
   <a class="nav-logo" href="professor.html">
-    <div class="nav-logo-icon">🌿</div>
+    <div class="nav-logo-icon"></div>
     <div class="nav-logo-text">BioTech <span>University</span></div>
   </a>
   <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button">
@@ -31,7 +31,6 @@
   <ul class="nav-links" id="menu-principal">
     <li><a href="alunos.html">Alunos</a></li>
     <li><a href="blog.html">Blog</a></li>
-    <li><a href="dimensao.html">Dimensão 360</a></li>
     <li><a class="active" href="professor.html">Minhas Salas</a></li>
   </ul>
   <div class="user-profile" id="userProfile">
@@ -70,20 +69,19 @@
 <main class="prof-main">
   <section class="prof-hero">
     <div>
-      <span class="prof-eyebrow"><i class="ti ti-school"></i> GESTÃO ACADÊMICA · PORTAL DOCENTE</span>
+      <span class="prof-eyebrow">GESTÃO ACADÊMICA · PORTAL DOCENTE</span>
       <h1>Minhas Salas</h1>
       <p>Troque entre suas salas para monitorar alunos já cadastrados, acompanhar o progresso de cada um e publicar artigos no Blog.</p>
     </div>
     <div class="prof-hero-actions">
-      <a href="blog.html" class="btn-blog-shortcut"><i class="ti ti-pencil-plus"></i> Criar artigo no Blog</a>
-      <a href="alunos.html" class="btn-secondary-shortcut"><i class="ti ti-users"></i> Ver Alunos da Sala</a>
+      <a href="blog.html" class="btn-blog-shortcut">Criar artigo no Blog</a>
+      <a href="alunos.html" class="btn-secondary-shortcut">Ver Alunos da Sala</a>
     </div>
   </section>
 
   <section class="room-switcher-bar" aria-label="Alternar sala monitorada">
     <div class="room-switcher-top">
       <div class="room-switcher-label">
-        <i class="ti ti-switch-horizontal"></i>
         <span>Trocar sala monitorada:</span>
       </div>
       <select id="roomQuickSelect" class="room-quick-select" aria-label="Selecionar sala">
@@ -95,21 +93,18 @@
 
   <section class="stats" aria-label="Resumo da turma">
     <article>
-      <div class="stat-icon"><i class="ti ti-door"></i></div>
       <div>
         <small>Salas ativas</small>
         <strong id="classCount">0</strong>
       </div>
     </article>
     <article>
-      <div class="stat-icon"><i class="ti ti-users"></i></div>
       <div>
         <small id="enrolledLabel">Alunos na sala selecionada</small>
         <strong id="enrolledCount">0</strong>
       </div>
     </article>
     <article>
-      <div class="stat-icon"><i class="ti ti-chart-bar"></i></div>
       <div>
         <small id="progressLabel">Média da sala selecionada</small>
         <strong id="progressCount">—</strong>
@@ -121,13 +116,13 @@
     <section class="panel">
       <div class="panel-title">
         <div>
-          <h2><i class="ti ti-layout-grid"></i> Suas Salas</h2>
+          <h2>Suas Salas</h2>
           <p>Duas salas iniciais são preparadas automaticamente; crie novas ou clique para alternar.</p>
         </div>
       </div>
       <form id="newClassForm" class="create">
         <input id="className" placeholder="Ex.: Sala 3 — Genética" maxlength="80" required aria-label="Nome da nova sala">
-        <button type="submit"><i class="ti ti-plus"></i> Criar</button>
+        <button type="submit">Criar</button>
       </form>
       <div id="classesList" class="classes-list"></div>
     </section>
@@ -146,7 +141,7 @@
   <section class="panel all-students">
     <div class="panel-title">
       <div>
-        <h2><i class="ti ti-user-plus"></i> Matricular alunos existentes</h2>
+        <h2>Matricular alunos existentes</h2>
         <p>Vincule contas já existentes no banco de dados à sala selecionada no momento.</p>
       </div>
     </div>
