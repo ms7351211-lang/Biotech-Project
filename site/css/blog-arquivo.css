@@ -266,3 +266,38 @@ html[data-theme="dark"] .sidebar-publisher-form textarea {
 .blog-archive .notice-card.imp-evento { border-left-color: #2878d0 !important; }
 .blog-archive .notice-card.imp-lab { border-left-color: #8052c7 !important; }
 html[data-theme="dark"] .blog-archive .notice-card { border-color: #294536 !important; }
+
+
+/* Refinamento visual solicitado: filtros em duas linhas e cards compactos. */
+.blog-archive .teacher-room-filter { margin: 0 0 12px; padding: 10px 14px; background: #f4faf6; border-color: #d5e6da; }
+.blog-archive .teacher-room-filter + .tabs { margin-top: 0; }
+.blog-archive .room-filter-pill { min-height: 34px; padding: 7px 17px; font-size: 12px; border-color: #d6e1da; color: #315b46; }
+.blog-archive .room-filter-pill.active, .blog-archive .room-filter-pill:hover { background: #249b61; border-color: #249b61; color: #fff; }
+
+/* Tons mais vivos, mantendo fundos claros e leitura confortável. */
+.blog-archive .notice-card.imp-info { border-left-color: #25b99a !important; }
+.blog-archive .notice-card.imp-evento { border-left-color: #83c8f5 !important; }
+.blog-archive .notice-card.imp-urgente { border-left-color: #e34d59 !important; }
+.blog-archive .notice-card.imp-lab { border-left-color: #9b70d6 !important; }
+
+/* Cards fechados mostram título e metadados; ao abrir, crescem com o conteúdo. */
+.blog-archive .notice-card { min-height: 0 !important; padding: 14px 18px !important; margin-bottom: 10px !important; border-radius: 15px !important; transition: padding .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.blog-archive .notice-card:not(.expanded) .nc-tag-row { margin-bottom: 0 !important; }
+.blog-archive .notice-card:not(.expanded) .nc-header { align-items: center; }
+.blog-archive .notice-card:not(.expanded) .nc-title { font-size: 16px; line-height: 1.4; }
+.blog-archive .notice-card:not(.expanded) .nc-footer { margin-top: 9px !important; font-size: 12px; gap: 8px; }
+.blog-archive .notice-card.expanded { padding: 22px 24px !important; box-shadow: 0 9px 26px rgba(23, 82, 57, .09); }
+.blog-archive .notice-card.expanded .nc-title { font-size: 18px; }
+.blog-archive .notice-card.expanded .nc-body { margin-top: 16px; padding-top: 16px; }
+.blog-archive .notice-card.expanded .nc-footer { margin-top: 16px; }
+
+/* O cabeçalho de publicação exibe somente o botão solicitado. */
+.blog-archive .sidebar-pub-head { justify-content: center; }
+.blog-archive .btn-sidebar-post-toggle { width: 100%; margin-top: 0; }
+@media (min-width: 821px) { .blog-archive .sidebar-pub-head { justify-content: center; } .blog-archive .btn-sidebar-post-toggle { width: 100%; } }
+@media (max-width: 600px) {
+  .blog-archive .notice-card { padding: 12px 14px !important; }
+  .blog-archive .notice-card.expanded { padding: 17px !important; }
+  .blog-archive .notice-card:not(.expanded) .nc-title { font-size: 15px; }
+  .blog-archive .notice-card:not(.expanded) .nc-footer { font-size: 11px; }
+}

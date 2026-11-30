@@ -404,9 +404,11 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
       if (filterBar && pillsWrap) {
         filterBar.style.display = 'flex';
         const roomPills = [
-          { id: 'todas', label: 'Todas as salas' },
-          { id: 'geral', label: 'Geral (Todas)' },
-          ...rooms.map(r => ({ id: r.id, label: r.name }))
+          { id: 'todas', label: 'Todas' },
+          ...rooms.map((r, index) => ({
+            id: r.id,
+            label: (String(r.name || '').match(/^sala\s*(\d+)/i) ? `Sala ${String(r.name).match(/^sala\s*(\d+)/i)[1]}` : (r.name || `Sala ${index + 1}`))
+          }))
         ];
         pillsWrap.innerHTML = roomPills.map(rp =>
           `<button type="button" class="room-filter-pill${activeRoomFilter === rp.id ? ' active' : ''}" data-room="${escHtml(rp.id)}">${escHtml(rp.label)}</button>`

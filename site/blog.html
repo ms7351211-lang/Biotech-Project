@@ -15,7 +15,7 @@
 <link href="css/unificado-responsivo.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
 <link href="css/tipografia-padronizada.css" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script src="js/app-bootstrap.js?v=20261130-v12" type="module"></script><link href="css/cloud-status-fix.css?v=20261112-2" rel="stylesheet"/><link href="css/header-aluno-unificado.css?v=20261130-v12" rel="stylesheet"/><link href="css/blog-arquivo.css?v=20261130-v12" rel="stylesheet"/><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-dark3"/>
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script src="js/app-bootstrap.js?v=20261130-v12" type="module"></script><link href="css/cloud-status-fix.css?v=20261112-2" rel="stylesheet"/><link href="css/header-aluno-unificado.css?v=20261130-v12" rel="stylesheet"/><link href="css/blog-arquivo.css?v=20261130-v16" rel="stylesheet"/><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-dark3"/>
 </head>
 <body class="page-blog">
 <!-- NAVBAR -->
@@ -78,7 +78,13 @@
 </div>
 </div>
 </div>
-<section class="blog-archive" id="blog-arquivo"><div class="blog-archive-heading"><span class="blog-learning-kicker"><i class="ti ti-archive"></i> ACERVO DO BLOG ORIGINAL</span><h2>Avisos, eventos e materiais do arquivo</h2><p>Conteúdos recuperados da versão anterior do Blog. As datas e os prazos são históricos e não representam comunicados atuais. Os lembretes e marcações servem para organizar esta lista no navegador.</p></div><div class="tabs" id="tabsBar">
+<section class="blog-archive" id="blog-arquivo"><div class="blog-archive-heading"><span class="blog-learning-kicker"><i class="ti ti-archive"></i> ACERVO DO BLOG ORIGINAL</span><h2>Avisos, eventos e materiais do arquivo</h2><p>Conteúdos recuperados da versão anterior do Blog. As datas e os prazos são históricos e não representam comunicados atuais. Os lembretes e marcações servem para organizar esta lista no navegador.</p></div><div class="teacher-room-filter" id="teacherRoomFilter" style="display:none;">
+  <span class="teacher-room-filter-label"><i class="ti ti-door"></i> Filtrar por sala:</span>
+  <div class="teacher-room-filter-pills" id="teacherRoomFilterPills">
+    <button type="button" class="room-filter-pill active" data-room="todas">Todas as salas</button>
+  </div>
+</div>
+<div class="tabs" id="tabsBar">
 <button class="tab active" data-cat="todos">Todos</button>
 <button class="tab" data-cat="urgente">Urgente</button>
 <button class="tab" data-cat="info">Estudo</button>
@@ -103,18 +109,11 @@
 <span id="toastMsg"></span>
 </div>
 <div class="section-label">Avisos do acervo</div>
-<div class="teacher-room-filter" id="teacherRoomFilter" style="display:none;">
-  <span class="teacher-room-filter-label"><i class="ti ti-door"></i> Filtrar por sala:</span>
-  <div class="teacher-room-filter-pills" id="teacherRoomFilterPills">
-    <button type="button" class="room-filter-pill active" data-room="todas">Todas as salas</button>
-  </div>
-</div>
 <div id="noticeList"></div>
 </div>
 <aside class="sidebar">
 <div class="sidebar-card teacher-sidebar-publisher" id="blogPublisherBox" style="display:none;">
   <div class="sidebar-pub-head">
-    <span class="publisher-badge" id="publisherRoleBadge">Docente</span>
     <button type="button" class="btn-sidebar-post-toggle" id="togglePublisherBtn">
       <i class="ti ti-plus"></i> Postar comunicado
     </button>
@@ -193,7 +192,7 @@
 <span>© 2026 BioTech University. Todos os direitos reservados.</span>
 <span>Feito com <i class="ti ti-leaf"></i> no Brasil</span>
 </div>
-</footer><script src="js/blog-arquivo.js?v=20261130-v12" type="text/biotech"></script>
+</footer><script src="js/blog-arquivo.js?v=20261130-v16" type="text/biotech"></script>
 <script src="chatbot.js?v=20261124-3" type="text/biotech"></script>
 <script src="https://vlibras.gov.br/app/vlibras-plugin.js" type="text/biotech"></script>
 <script src="sobre.js" type="text/biotech"></script>
