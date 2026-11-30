@@ -48,7 +48,7 @@ nav {
 
 nav.scrolled {
   background: rgba(13, 43, 20, 0.95);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
   box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 

@@ -13,8 +13,8 @@ a{color:inherit}
   top:0;
   z-index:20;
   background:rgba(16,54,37,0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
   color:#fff;
   padding:16px max(20px,calc((100% - 1140px)/2));
   display:flex;
@@ -272,8 +272,8 @@ body.page-configuracoes #navbar{
   padding:0 clamp(1.5rem,4vw,4rem);
   display:flex;align-items:center;justify-content:space-between;
   background:rgba(13,43,20,0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid rgba(154,206,156,0.18);
   color:#fff;
 }
