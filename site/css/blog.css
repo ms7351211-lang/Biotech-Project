@@ -2139,3 +2139,41 @@ nav {
   border-left: 5px solid #3b82f6 !important;
   background: linear-gradient(135deg, rgba(59, 130, 246, 0.11), rgba(59, 130, 246, 0.03)) !important;
 }
+
+.btn-new-article-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #2e8b57 0%, #3ca66b 100%);
+  color: #ffffff;
+  font: 700 14px 'DM Sans', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(46, 139, 87, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-new-article-hero:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 12px 26px rgba(46, 139, 87, 0.45);
+}
+.btn-manage-rooms-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font: 600 13.5px 'DM Sans', sans-serif;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-manage-rooms-hero:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}

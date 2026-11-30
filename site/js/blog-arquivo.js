@@ -395,13 +395,25 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
   }
 
   if (canWrite) {
+    const quickBar = document.getElementById('teacherBlogQuickBar');
+    const heroBtn = document.getElementById('heroNewArticleBtn');
     const box = document.getElementById('blogPublisherBox');
     const toggleBtn = document.getElementById('togglePublisherBtn');
     const form = document.getElementById('blogPostForm');
     const badge = document.getElementById('publisherRoleBadge');
     const info = document.getElementById('publisherAuthorInfo');
 
+    if (quickBar) quickBar.style.display = 'flex';
     if (box) box.style.display = 'block';
+
+    heroBtn?.addEventListener('click', () => {
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (form && form.style.display !== 'block') {
+        form.style.display = 'block';
+        if (toggleBtn) toggleBtn.innerHTML = '<i class="ti ti-x"></i> Fechar editor';
+      }
+      setTimeout(() => document.getElementById('postTitle')?.focus(), 350);
+    });
     if (badge) badge.textContent = ROLE_LABELS[authorRole] || 'Autorizado';
     if (info) info.textContent = `Publicando como ${profile.name} (${ROLE_LABELS[authorRole]})`;
 
@@ -409,7 +421,7 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
       if (!form) return;
       const open = form.style.display === 'block';
       form.style.display = open ? 'none' : 'block';
-      toggleBtn.innerHTML = open ? '<i class="ti ti-plus"></i> Escrever aviso' : '<i class="ti ti-x"></i> Fechar editor';
+      toggleBtn.innerHTML = open ? '<i class="ti ti-pencil-plus"></i> Novo artigo / aviso' : '<i class="ti ti-x"></i> Fechar editor';
     });
 
     form?.addEventListener('submit', async (e) => {
@@ -443,7 +455,7 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
         });
         form.reset();
         form.style.display = 'none';
-        if (toggleBtn) toggleBtn.innerHTML = '<i class="ti ti-plus"></i> Escrever aviso';
+        if (toggleBtn) toggleBtn.innerHTML = '<i class="ti ti-pencil-plus"></i> Novo artigo / aviso';
         renderNotices();
         showToast('Aviso publicado com sucesso no mural!', 'green');
       } catch (err) {

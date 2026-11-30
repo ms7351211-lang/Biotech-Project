@@ -19,15 +19,21 @@ try{
  if(page!=='login.html'){
   const user=await DB.session();if(!user){location.replace('login.html');throw Error('REDIRECT');}
   const p=await DB.profile(user);window.BioProfile=p;
-  if(p.role==='teacher' && page!=='professor.html' && page!=='blog.html'){location.replace('professor.html');throw Error('REDIRECT');}
+  // Professores acessam o mesmo portal dos alunos (Sobre, Apostila, Blog, Dimensão 360) + aba Minhas Salas (professor.html).
   if(p.role!=='teacher' && page==='professor.html'){location.replace('sobre.html');throw Error('REDIRECT');}
-  try { if(p.role!=='teacher')await DB.hydrate(user.uid); } catch (err) { console.warn('[BioTech] Progresso local preservado; sincronização remota indisponível:',err); }
+  if(p.role!=='teacher'){
+   if(localStorage.getItem('biotech_progress_owner_uid')!==user.uid){
+    DB.clearLocalProgress?.();
+    localStorage.setItem('biotech_progress_owner_uid',user.uid);
+   }
+   try { await DB.hydrate(user.uid); } catch (err) { console.warn('[BioTech] Progresso isolado para esta conta; sincronização remota indisponível:',err); }
+  }
   localStorage.removeItem('users');
   const memberSince=p.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado';
   if(p.role!=='teacher')localStorage.setItem('userLoggedIn',JSON.stringify({...p,id:'001',course:'Biotecnologia',since:memberSince}));
   localStorage.setItem('biotech_nome_usuario',p.name);
   window.dispatchEvent(new CustomEvent('biotech-profile-ready',{detail:{name:p.name,email:p.email,uid:p.uid,role:p.role,classId:p.classId||'',blogRole:p.blogRole||''}}));
-  document.addEventListener('click',e=>{if(e.target.closest('#logoutBtn,[data-logout]')){e.preventDefault();e.stopImmediatePropagation();(async()=>{await window.BioFlush?.();await DB.logout();})().catch(err=>banner(err.message,true));}},true);
+  document.addEventListener('click',e=>{if(e.target.closest('#logoutBtn,[data-logout]')){e.preventDefault();e.stopImmediatePropagation();(async()=>{await window.BioFlush?.();DB.clearLocalProgress?.();localStorage.removeItem('biotech_progress_owner_uid');await DB.logout();})().catch(err=>banner(err.message,true));}},true);
   // Salvamento automático e silencioso, sem beforeunload ou interrupção de navegação.
   // O localStorage é o registro imediato; a nuvem recebe alterações em segundo plano.
   let timer, chain=Promise.resolve(), revision=0, syncedRevision=0;
@@ -75,17 +81,47 @@ try{
  const profile=window.BioProfile;
  if(profile){
   const name=profile.name||profile.email?.split('@')[0]||'Usuário';
-  const fields={userTriggerName:name,userCardName:name,userCardEmail:profile.email||'',userAvatar:name.charAt(0).toUpperCase(),userCardAvatar:name.charAt(0).toUpperCase(),userCardCourse:'Biotecnologia',userCardId:'001',userCardSince:profile.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado'};
+  const isTeacher=profile.role==='teacher';
+  const fields={
+    userTriggerName:name,
+    userCardName:name,
+    userCardEmail:profile.email||'',
+    userAvatar:name.charAt(0).toUpperCase(),
+    userCardAvatar:name.charAt(0).toUpperCase(),
+    userCardCourse:isTeacher?'Docente · Biotecnologia':'Biotecnologia',
+    userCardId:isTeacher?'DOCENTE':'001',
+    userCardSince:profile.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||(isTeacher?'Ativo':'Não registrado')
+  };
   for(const [id,value] of Object.entries(fields)){const node=document.getElementById(id);if(node)node.textContent=value;}
-  // Link de configuração compartilhado pelos cards das páginas de aluno.
-  if(profile.role==='student'){
-    const footer=document.querySelector('#userCard .user-card-footer');
-    if(footer&&!footer.querySelector('.account-settings-link')){
-      const link=document.createElement('a');link.className='account-settings-link';
-      link.href='configuracoes.html';link.textContent='⚙ Configurações da conta';
-      link.style.cssText='display:block;text-align:center;padding:11px 12px;margin:5px 0 10px;border:1px solid #70ae84;border-radius:12px;color:inherit;text-decoration:none;font-weight:700;font:600 13px DM Sans,sans-serif';
-      footer.prepend(link);
+
+  // Adiciona o link "Minhas Salas" na barra de navegação quando o usuário for professor
+  if(isTeacher){
+    const navList=document.getElementById('menu-principal');
+    if(navList && !navList.querySelector('a[href="professor.html"]')){
+      const li=document.createElement('li');
+      const a=document.createElement('a');
+      a.href='professor.html';
+      a.textContent='Minhas Salas';
+      if(page==='professor.html')a.classList.add('active');
+      const mobileEntry=navList.querySelector('.mobile-settings-entry');
+      li.appendChild(a);
+      if(mobileEntry)navList.insertBefore(li,mobileEntry);
+      else navList.appendChild(li);
     }
+  }
+
+  // Link de configuração / painel compartilhado no card do perfil
+  const footer=document.querySelector('#userCard .user-card-footer');
+  if(footer&&!footer.querySelector('.account-settings-link')){
+    const link=document.createElement('a');link.className='account-settings-link';
+    if(isTeacher){
+      link.href='professor.html';
+      link.innerHTML='<span aria-hidden="true">🏫</span> <span>Gerenciar Minhas Salas</span>';
+    } else {
+      link.href='configuracoes.html';
+      link.innerHTML='<span aria-hidden="true">⚙</span> <span>Configurações da conta</span>';
+    }
+    footer.prepend(link);
   }
  }
  document.documentElement.classList.remove('auth-loading');

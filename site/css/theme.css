@@ -892,3 +892,23 @@ main > section, .card, .notice-card, .blog-learning-card, .settings-card, .panel
     transition: none !important;
   }
 }
+
+/* Garantia de contraste alto no botão de Configurações do perfil em todas as páginas */
+#userCard .account-settings-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #1b5e3a 0%, #267a4d 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #2e8b57 !important;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+html[data-theme="dark"] #userCard .account-settings-link {
+  background: linear-gradient(135deg, #215c3d 0%, #2d7a52 100%) !important;
+  color: #f3fbf4 !important;
+  border-color: #66b884 !important;
+}

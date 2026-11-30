@@ -20,6 +20,7 @@ export async function signup(name,email,password){
   try {
     await setDoc(doc(db,'users',user.uid),{name,email:user.email,role:'student',createdAt:serverTimestamp()});
   } finally {
+    clearLocalProgress();localStorage.removeItem(OWNER_KEY);
     await signOut(auth);
   }
   return user;
@@ -106,19 +107,39 @@ export async function readStudentProgress(studentUid){
   return snap.exists()?snap.data():null;
 }
 export async function logout(){
-  await signOut(auth);keys.forEach(k=>localStorage.removeItem(k));
+  await signOut(auth);clearLocalProgress();localStorage.removeItem(OWNER_KEY);
   localStorage.removeItem('userLoggedIn');location.href='login.html';
 }
+const OWNER_KEY='biotech_progress_owner_uid';
+export function clearLocalProgress(){
+  keys.forEach(k=>localStorage.removeItem(k));
+  localStorage.removeItem('biotech_blog_acervo_estado');
+}
 export async function hydrate(uid){
+  const prevOwner=localStorage.getItem(OWNER_KEY);
+  // Se outra conta estava usando este navegador (ou não havia dono vinculado),
+  // limpa o cache local antes de carregar exclusivamente o progresso deste uid.
+  if(prevOwner!==uid){
+    clearLocalProgress();
+    localStorage.setItem(OWNER_KEY,uid);
+  }
   const snap=await getDoc(doc(db,'progress',uid));
-  const saved=snap.data()?.data||{};
-  // Sem registro remoto: preserve o progresso local existente.
-  // Com registro remoto: atualize apenas chaves que realmente foram sincronizadas.
-  keys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(saved,k))localStorage.setItem(k,JSON.stringify(saved[k]));});
+  const saved=snap.exists()?(snap.data()?.data||{}):{};
+  // Carrega estritamente o que pertence a este uid; chaves ausentes no Firestore ficam vazias.
+  keys.forEach(k=>{
+    if(Object.prototype.hasOwnProperty.call(saved,k)){
+      localStorage.setItem(k,JSON.stringify(saved[k]));
+    } else {
+      localStorage.removeItem(k);
+    }
+  });
 }
 export async function saveProgress(uid){
+  const owner=localStorage.getItem(OWNER_KEY);
+  if(owner && owner!==uid)return;
+  localStorage.setItem(OWNER_KEY,uid);
   const data={};for(const k of keys){try{const raw=localStorage.getItem(k);if(raw!==null)data[k]=JSON.parse(raw);}catch{}}
-  // Um único documento do aluno, sem consultar turmas nem funções pagas.
+  // Um único documento isolado por uid do aluno.
   await setDoc(doc(db,'progress',uid),{data,updatedAt:serverTimestamp()});
 }
 
