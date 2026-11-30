@@ -1824,8 +1824,7 @@ document.querySelectorAll(".option").forEach(function (option) {
         }
 
         // Atualiza texto
-        moduloSelecionado.textContent =
-            modulos[numeroModulo].nome;
+        moduloSelecionado.textContent = `Sala ${numeroModulo}`;
 
 
         // Remove ativo dos outros
@@ -2559,11 +2558,9 @@ function aulaLiberada(modulo, indice) {
     modulo = Number(modulo);
     indice = Number(indice);
     if (!modulos[modulo] || indice < 0 || indice >= modulos[modulo].aulas.length) return false;
-    if (indice === 0) {
-        if (modulo === 1) return true;
-        const anterior = modulos[modulo - 1];
-        return !!anterior && anterior.aulas.every((_, i) => aulaEstaConcluida(modulo - 1, i));
-    }
+    // Cada sala tem sua própria sequência: a primeira aula fica disponível,
+    // e as seguintes são liberadas após a conclusão da aula imediatamente anterior.
+    if (indice === 0) return true;
     return aulaEstaConcluida(modulo, indice - 1);
 }
 function atualizarEstadoAulas() {

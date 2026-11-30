@@ -17,13 +17,10 @@ if(p.role==='teacher'){
   const roleBadge=get('settingsRoleBadge');if(roleBadge)roleBadge.textContent='Docente · Biotecnologia';
   const roomBadge=get('settingsRoomBadge');if(roomBadge)roomBadge.style.display='none';
   const metaLine=get('settingsMetaLine');if(metaLine)metaLine.innerHTML='Perfil: <b>Docente</b> · Status: <b>Ativo</b>';
-  const eDesc=get('emailCardDesc');if(eDesc)eDesc.textContent='O e-mail institucional docente (@biotech.docente.com) é gerenciado pela administração.';
-  const eInput=get('settingEmail');
-  if(eInput){eInput.readOnly=true;}
-  const passLbl=get('emailPassLabel');if(passLbl)passLbl.style.display='none';
-  const passInp=get('emailCurrentPass');if(passInp)passInp.style.display='none';
-  const eBtn=get('emailForm')?.querySelector('button[type=submit]');
-  if(eBtn)eBtn.style.display='none';
+  // O e-mail docente é institucional e administrado pela equipe responsável.
+  // A opção de alteração não deve existir nas configurações do professor.
+  get('emailForm')?.remove();
+  document.querySelector('.settings-grid')?.classList.add('teacher-settings-grid');
 }
  const name=p.name||'Aluno';
  get('settingsDisplayName').textContent=name;
@@ -32,7 +29,7 @@ if(p.role==='teacher'){
  get('settingsAvatar').textContent=name[0].toUpperCase();
  get('settingsSince').textContent=p.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado';
  get('settingName').value=name;
- get('settingEmail').value=p.email||'';
+ const settingEmail=get('settingEmail');if(settingEmail)settingEmail.value=p.email||'';
  function submit(id,callback){const form=get(id);form.addEventListener('submit',async e=>{
   e.preventDefault();const btn=form.querySelector('button[type=submit]');btn.disabled=true;
   try{await callback();}catch(err){feedback(id.replace('Form','Feedback'),explain(err),true);}finally{btn.disabled=false;}
@@ -42,7 +39,7 @@ if(p.role==='teacher'){
   get('settingsDisplayName').textContent=newName;get('settingsAvatar').textContent=newName[0].toUpperCase();
   feedback('nameFeedback','Nome atualizado com sucesso.',false);
  });
- submit('emailForm',async()=>{
+ if(p.role!=='teacher' && get('emailForm')) submit('emailForm',async()=>{
   await db.changeEmail(get('settingEmail').value,get('emailCurrentPass').value);
   get('emailCurrentPass').value='';
   feedback('emailFeedback','Enviamos um link de confirmação para o novo e-mail. Confirme-o antes de usar o endereço no login.',false);

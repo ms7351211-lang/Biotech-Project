@@ -90,56 +90,18 @@
 <!-- ===== SEÇÃO AULAS ===== -->
 <section class="aulas-section">
 <h2 class="aulas-titulo">Aulas</h2>
-<!-- FILTRO DE MÓDULOS -->
-<div class="modulo-select-area">
-<span class="assunto-label">Assunto</span>
-<span class="separador">•</span>
-<div class="custom-select" id="customSelect">
-<button class="select-button" id="selectButton">
-<span id="moduloSelecionado">
-                    Módulo 1 — Fundamentos Científicos e Acadêmicos
-                </span>
-</button>
-<!-- LISTA DE MÓDULOS -->
-<div class="select-options" id="selectOptions">
-<button class="option active" data-modulo="1">
-        Módulo 1 — Fundamentos Científicos e Acadêmicos
+<!-- FILTRO DE SALAS -->
+<div class="modulo-select-area filtro-salas-area">
+  <span class="assunto-label">Filtrar aulas</span>
+  <div class="custom-select" id="customSelect">
+    <button class="select-button" id="selectButton" type="button" aria-hidden="true" tabindex="-1">
+      <span id="moduloSelecionado">Sala 1</span>
     </button>
-<button class="option" data-modulo="2">
-        Módulo 2 — Biologia e Saúde Humana
-    </button>
-<button class="option" data-modulo="3">
-        Módulo 3 — Química e Biomoléculas
-    </button>
-<button class="option" data-modulo="4">
-        Módulo 4 — Biologia Celular e Genética
-    </button>
-<button class="option" data-modulo="5">
-        Módulo 5 — Microbiologia e Processos Biológicos
-    </button>
-<button class="option" data-modulo="6">
-        Módulo 6 — Tecnologia Laboratorial e Métodos
-    </button>
-<button class="option" data-modulo="7">
-        Módulo 7 — Biotecnologia Molecular
-    </button>
-<button class="option" data-modulo="8">
-        Módulo 8 — Bioinformática
-    </button>
-<button class="option" data-modulo="9">
-        Módulo 9 — Biotecnologia Industrial e Inovação
-    </button>
-<button class="option" data-modulo="10">
-        Módulo 10 — Biotecnologia Vegetal e Ambiental
-    </button>
-<button class="option" data-modulo="11">
-        Módulo 11 — Biotecnologia Aplicada
-    </button>
-<button class="option" data-modulo="12">
-        Módulo 12 — Inovação e Mercado
-    </button>
-</div>
-</div>
+    <div class="select-options filtro-salas" id="selectOptions" role="group" aria-label="Filtrar aulas por sala">
+      <button class="option active" type="button" data-modulo="1">Sala 1</button>
+      <button class="option" type="button" data-modulo="2">Sala 2</button>
+    </div>
+  </div>
 </div>
 <!-- ESTEIRA DE AULAS -->
 <div class="aulas-track-wrapper">

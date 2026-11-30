@@ -55,18 +55,18 @@
    Data: the 12 modules and which 3D structure represents each one
 ---------------------------------------------------------------- */
 const MODULES = [
-  { deg: '0°', title: 'Módulo 1 — Fundamentos Científicos e Acadêmicos', desc: 'Base de biologia, química e metodologia científica para sustentar toda a trilha.', type: 'atom' },
-  { deg: '30°', title: 'Módulo 2 — Biologia e Saúde Humana', desc: 'Anatomia, fisiologia e a célula humana como unidade básica da saúde.', type: 'cell' },
-  { deg: '60°', title: 'Módulo 3 — Química e Biomoléculas', desc: 'Estrutura e função de proteínas, lipídios e ácidos nucleicos em laboratório.', type: 'molecule' },
-  { deg: '90°', title: 'Módulo 4 — Biologia Celular e Genética', desc: 'Herança, expressão gênica e edição genômica com CRISPR.', type: 'dna' },
-  { deg: '120°', title: 'Módulo 5 — Microbiologia e Processos Biológicos', desc: 'Cultivo, identificação e controle de microrganismos em bioprocessos.', type: 'bacteria' },
-  { deg: '150°', title: 'Módulo 6 — Tecnologia Laboratorial e Métodos', desc: 'Instrumentação, boas práticas e protocolos de bancada.', type: 'labtech' },
-  { deg: '180°', title: 'Módulo 7 — Biotecnologia Molecular', desc: 'Clonagem, PCR e engenharia de DNA recombinante em plasmídeos.', type: 'plasmid' },
-  { deg: '210°', title: 'Módulo 8 — Bioinformática', desc: 'Análise de dados biológicos com programação e IA aplicada.', type: 'network' },
-  { deg: '240°', title: 'Módulo 9 — Biotecnologia Industrial e Inovação', desc: 'Escalonamento de bioprocessos em biorreatores para produção industrial.', type: 'reactor' },
-  { deg: '270°', title: 'Módulo 10 — Biotecnologia Vegetal e Ambiental', desc: 'Melhoramento genético, bioinsumos e agricultura sustentável.', type: 'plant' },
-  { deg: '300°', title: 'Módulo 11 — Biotecnologia Aplicada', desc: 'Projetos integrados em saúde, agro e indústria com parceiros reais.', type: 'appliedbio' },
-  { deg: '330°', title: 'Módulo 12 — Inovação e Mercado', desc: 'Empreendedorismo, propriedade intelectual e entrada no mercado biotech.', type: 'innovation' },
+  { deg: '0°', title: 'Módulo 1 — Fundamentos Científicos e Acadêmicos', desc: 'Base de biologia, química e metodologia científica para sustentar toda a trilha.', examples: 'Prótons, nêutrons, elétrons e organização dos elementos.', type: 'atom' },
+  { deg: '30°', title: 'Módulo 2 — Biologia e Saúde Humana', desc: 'Anatomia, fisiologia e a célula humana como unidade básica da saúde.', examples: 'Membrana plasmática, núcleo, mitocôndrias e ribossomos.', type: 'cell' },
+  { deg: '60°', title: 'Módulo 3 — Química e Biomoléculas', desc: 'Estrutura e função de proteínas, lipídios e ácidos nucleicos em laboratório.', examples: 'Aminoácidos, glicose, lipídios e ligações químicas.', type: 'molecule' },
+  { deg: '90°', title: 'Módulo 4 — Biologia Celular e Genética', desc: 'Herança, expressão gênica e edição genômica com CRISPR.', examples: 'Dupla-hélice, genes, cromossomos e pareamento de bases.', type: 'dna' },
+  { deg: '120°', title: 'Módulo 5 — Microbiologia e Processos Biológicos', desc: 'Cultivo, identificação e controle de microrganismos em bioprocessos.', examples: 'Bacilos, colônias, placas de Petri e crescimento microbiano.', type: 'bacteria' },
+  { deg: '150°', title: 'Módulo 6 — Tecnologia Laboratorial e Métodos', desc: 'Instrumentação, boas práticas e protocolos de bancada.', examples: 'Microscópio, pipeta, tubos de ensaio e equipamentos de proteção.', type: 'labtech' },
+  { deg: '180°', title: 'Módulo 7 — Biotecnologia Molecular', desc: 'Clonagem, PCR e engenharia de DNA recombinante em plasmídeos.', examples: 'Plasmídeos, enzimas de restrição, primers e PCR.', type: 'plasmid' },
+  { deg: '210°', title: 'Módulo 8 — Bioinformática', desc: 'Análise de dados biológicos com programação e IA aplicada.', examples: 'Sequenciamento, alinhamento genético e bancos de dados.', type: 'network' },
+  { deg: '240°', title: 'Módulo 9 — Biotecnologia Industrial e Inovação', desc: 'Escalonamento de bioprocessos em biorreatores para produção industrial.', examples: 'Fermentadores, sensores, controle de pH e oxigenação.', type: 'reactor' },
+  { deg: '270°', title: 'Módulo 10 — Biotecnologia Vegetal e Ambiental', desc: 'Melhoramento genético, bioinsumos e agricultura sustentável.', examples: 'Cloroplastos, estômatos, raízes e cultura de tecidos vegetais.', type: 'plant' },
+  { deg: '300°', title: 'Módulo 11 — Biotecnologia Aplicada', desc: 'Projetos integrados em saúde, agro e indústria com parceiros reais.', examples: 'Vacinas, bioinsumos, diagnóstico e cultura celular.', type: 'appliedbio' },
+  { deg: '330°', title: 'Módulo 12 — Inovação e Mercado', desc: 'Empreendedorismo, propriedade intelectual e entrada no mercado biotech.', examples: 'Biofábricas, protótipos, produtos biológicos e inovação.', type: 'innovation' },
 ];
 
 /* ---------------------------------------------------------------
@@ -524,6 +524,10 @@ class Scene3D {
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
+    // Mantém os modelos inteiros visíveis em telas estreitas e aproveita melhor telas largas.
+    const aspect = w / h;
+    const fit = aspect < 1 ? Math.min(1.55, 1 / Math.max(.62, aspect)) : 1;
+    this.camera.position.z = this.defaultDist * fit;
     this.camera.updateProjectionMatrix();
   }
   frame(t) {
@@ -593,6 +597,7 @@ MODULES.forEach((m, idx) => {
       <div class="module-topline"><span class="module-kicker">EXPERIÊNCIA ${String(idx + 1).padStart(2, '0')}</span><span class="module-state"></span></div>
       <h3>${m.title}</h3>
       <p>${m.desc}</p>
+      <div class="module-examples"><strong>Exemplos:</strong> ${m.examples}</div>
       <div class="module-bottom"><span class="module-progress"></span><a href="apostila.html" class="module-action">Ver aulas <i class="ti ti-arrow-right"></i></a></div>
     </div>`;
   container.appendChild(card);
