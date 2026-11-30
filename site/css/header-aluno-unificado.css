@@ -261,3 +261,46 @@ body.page-apostila .main-content {
     padding-top: 68px;
   }
 }
+
+/* Ajustes finos para barra do blog (abas + busca sem sobreposição) e cabeçalho unificado */
+body #navbar .nav-links li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+body.page-blog .blog-archive .tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0.9rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+body.page-blog .blog-archive .tabs .nav-right {
+  position: static !important;
+  right: auto !important;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body.page-blog .blog-archive .tabs .search-wrap input {
+  width: 175px;
+}
+@media (max-width: 960px) {
+  body.page-blog .blog-archive .tabs .nav-right {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 6px;
+    justify-content: space-between;
+  }
+  body.page-blog .blog-archive .tabs .search-wrap {
+    flex: 1;
+  }
+  body.page-blog .blog-archive .tabs .search-wrap input {
+    width: 100%;
+  }
+}

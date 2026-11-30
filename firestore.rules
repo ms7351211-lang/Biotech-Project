@@ -52,8 +52,12 @@ service cloud.firestore {
       // mas não editar nome/email/role nem transferir turma de outro docente.
       allow update: if teacher()
         && resource.data.role == 'student'
-        && request.resource.data.diff(resource.data).affectedKeys().hasAny(['classId','blogRole']) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['classId','blogRole'])
-        && assignedTeacher(request.resource.data.classId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasAny(['classId','blogRole'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['classId','blogRole'])
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['classId'])
+          || assignedTeacher(request.resource.data.classId)
+        )
         && (!('classId' in resource.data) || resource.data.classId == ''
             || assignedTeacher(resource.data.classId));
       allow delete: if false;
