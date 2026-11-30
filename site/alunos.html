@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script src="js/theme.js"></script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Alunos &amp; Progresso — BioTech University</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/>
+  <link href="css/theme.css" rel="stylesheet"/>
+  <link href="css/unificado-responsivo.css" rel="stylesheet"/>
+  <link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/>
+  <link href="css/mobile-fix.css?v=20261124-compact3" rel="stylesheet"/>
+  <link href="css/professor.css?v=20261129-v6" rel="stylesheet"/>
+  <style>.auth-loading body{visibility:hidden}</style>
+  <script>document.documentElement.classList.add('auth-loading')</script>
+  <script type="module" src="js/app-bootstrap.js?v=20261129-v6"></script>
+</head>
+<body class="page-professor">
+
+<nav id="navbar">
+  <a class="nav-logo" href="professor.html">
+    <div class="nav-logo-icon">🌿</div>
+    <div class="nav-logo-text">BioTech <span>University</span></div>
+  </a>
+  <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="menu-principal">
+    <li><a class="active" href="alunos.html">Alunos</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="dimensao.html">Dimensão 360</a></li>
+    <li><a href="professor.html">Minhas Salas</a></li>
+  </ul>
+  <div class="user-profile" id="userProfile">
+    <div class="user-trigger" id="userTrigger">
+      <div class="user-avatar" id="userAvatar">P</div>
+      <span class="user-trigger-name" id="userTriggerName">Professor</span>
+      <span class="user-trigger-arrow">▼</span>
+    </div>
+    <div class="user-card" id="userCard">
+      <div class="user-card-header">
+        <div class="user-card-avatar" id="userCardAvatar">P</div>
+        <div class="user-card-name" id="userCardName">Professor</div>
+        <div class="user-card-email" id="userCardEmail">docente@biotech.docente.com</div>
+      </div>
+      <div class="user-card-body">
+        <div class="user-card-row">
+          <span class="user-card-label">Perfil</span>
+          <span class="user-card-value" id="userCardCourse">Docente · Biotecnologia</span>
+        </div>
+        <div class="user-card-row">
+          <span class="user-card-label">Acesso</span>
+          <span class="user-card-value" id="userCardId">DOCENTE</span>
+        </div>
+        <div class="user-card-row">
+          <span class="user-card-label">Status</span>
+          <span class="user-card-value" id="userCardSince">Ativo</span>
+        </div>
+      </div>
+      <div class="user-card-footer">
+        <button class="logout-btn" id="logoutBtn">Sair da Conta</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="prof-main">
+  <section class="prof-hero">
+    <div>
+      <span class="prof-eyebrow"><i class="ti ti-users"></i> ACOMPANHAMENTO DE TURMA · ALUNOS</span>
+      <h1>Alunos da Sala</h1>
+      <p>Veja todos os alunos já cadastrados no banco de dados vinculados à sala escolhida e acompanhe o progresso individual de cada um.</p>
+    </div>
+    <div class="prof-hero-actions">
+      <a href="professor.html" class="btn-blog-shortcut"><i class="ti ti-door"></i> Gerenciar Salas</a>
+      <a href="blog.html" class="btn-secondary-shortcut"><i class="ti ti-pencil-plus"></i> Criar artigo no Blog</a>
+    </div>
+  </section>
+
+  <section class="room-switcher-bar" aria-label="Selecionar sala para ver alunos">
+    <div class="room-switcher-top">
+      <div class="room-switcher-label">
+        <i class="ti ti-switch-horizontal"></i>
+        <span>Sala selecionada:</span>
+      </div>
+      <select id="alunosRoomSelect" class="room-quick-select" aria-label="Escolher sala">
+        <option value="">Carregando salas...</option>
+      </select>
+    </div>
+    <div class="room-switcher-pills" id="alunosRoomPills"></div>
+  </section>
+
+  <section class="stats" aria-label="Resumo dos alunos">
+    <article>
+      <div class="stat-icon"><i class="ti ti-users"></i></div>
+      <div>
+        <small>Alunos na sala</small>
+        <strong id="roomStudentsCount">0</strong>
+      </div>
+    </article>
+    <article>
+      <div class="stat-icon"><i class="ti ti-circle-check"></i></div>
+      <div>
+        <small>Com progresso registrado</small>
+        <strong id="roomActiveProgressCount">0</strong>
+      </div>
+    </article>
+    <article>
+      <div class="stat-icon"><i class="ti ti-award"></i></div>
+      <div>
+        <small>Média de questionários</small>
+        <strong id="roomAvgScore">—</strong>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">
+      <div>
+        <h2 id="alunosRoomTitle"><i class="ti ti-list-check"></i> Alunos e Progresso Individual</h2>
+        <p id="alunosRoomSubtitle">Dados reais lidos do Firestore para os alunos matriculados nesta sala.</p>
+      </div>
+    </div>
+    <input id="alunosFilterInput" placeholder="Filtrar aluno por nome ou e-mail…" autocomplete="off" style="width:100%;padding:11px 14px;border-radius:12px;border:1px solid #b9d4c0;margin-bottom:14px;font:inherit;">
+    <div id="alunosProgressList"></div>
+  </section>
+</main>
+
+<script type="biotech">
+(async () => {
+  const DB = window.BioDB, p = window.BioProfile;
+  if (!DB || p?.role !== 'teacher') return;
+  const el = id => document.getElementById(id);
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let classes = [], students = [], selectedId = null, progressMap = {};
+
+  function calcProgress(docData) {
+    if (!docData?.data) return null;
+    const d = docData.data;
+    const aulas = d.biotech_aulas_concluidas || {};
+    const done = Object.values(aulas).reduce((n, v) => n + (Array.isArray(v?.feitas) ? v.feitas.length : 0), 0);
+    const total = Object.values(aulas).reduce((n, v) => n + (Number(v?.total) || 0), 0);
+    const mods = d.biotech_progresso_modulos_v1 || {};
+    const scores = Object.values(mods).map(v => Number(v?.percentual)).filter(Number.isFinite);
+    const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+    const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : (avg ?? 0);
+    return { done, total, avg, pct };
+  }
+
+  function renderSwitcher() {
+    const sel = el('alunosRoomSelect');
+    const pills = el('alunosRoomPills');
+    if (sel) {
+      sel.innerHTML = classes.length
+        ? classes.map(c => `<option value="${esc(c.id)}" ${c.id === selectedId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')
+        : '<option value="">Nenhuma sala encontrada</option>';
+      sel.onchange = () => selectRoom(sel.value);
+    }
+    if (pills) {
+      pills.innerHTML = classes.map(c => {
+        const count = students.filter(s => s.classId === c.id).length;
+        return `<button type="button" class="switcher-pill ${c.id === selectedId ? 'active' : ''}" data-r="${esc(c.id)}">
+          <span>${esc(c.name)}</span>
+          <span class="pill-count">${count}</span>
+        </button>`;
+      }).join('');
+      pills.querySelectorAll('[data-r]').forEach(b => b.onclick = () => selectRoom(b.dataset.r));
+    }
+  }
+
+  function renderList() {
+    const q = (el('alunosFilterInput')?.value || '').toLocaleLowerCase('pt-BR');
+    const room = classes.find(c => c.id === selectedId);
+    const members = students.filter(s => s.classId === selectedId);
+    const filtered = members.filter(s => ((s.name || '') + ' ' + (s.email || '')).toLocaleLowerCase('pt-BR').includes(q));
+
+    el('alunosRoomTitle').innerHTML = `<i class="ti ti-list-check"></i> ${esc(room ? room.name : 'Alunos')} · Progresso Individual`;
+    el('roomStudentsCount').textContent = String(members.length);
+
+    const activeCount = members.filter(s => !!progressMap[s.uid]?.data).length;
+    el('roomActiveProgressCount').textContent = String(activeCount);
+
+    const avgs = members.map(s => calcProgress(progressMap[s.uid])?.avg).filter(n => typeof n === 'number');
+    el('roomAvgScore').textContent = avgs.length ? `${Math.round(avgs.reduce((a, b) => a + b, 0) / avgs.length)}%` : '—';
+
+    const listEl = el('alunosProgressList');
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="empty">Nenhum aluno encontrado nesta sala com o filtro atual.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(st => {
+      const pr = calcProgress(progressMap[st.uid]);
+      const aulasTxt = pr ? `${pr.done}/${pr.total || '?'} aulas` : 'Sem aulas registradas';
+      const notaTxt = pr && pr.avg !== null ? `${pr.avg}% de média` : 'Sem nota salva';
+      const barPct = pr ? pr.pct : 0;
+      return `<div class="student-row">
+        <div style="flex:1;min-width:240px;">
+          <strong>${esc(st.name || 'Aluno')}</strong>
+          <small>${esc(st.email || '')}</small>
+          <div class="metrics">
+            <span>${esc(aulasTxt)}</span>
+            <span>${esc(notaTxt)}</span>
+          </div>
+          <div style="margin-top:10px;height:8px;border-radius:999px;background:rgba(112,174,132,0.22);overflow:hidden;">
+            <div style="height:100%;width:${barPct}%;background:#247a4b;border-radius:999px;transition:width .25s ease;"></div>
+          </div>
+        </div>
+        <div style="text-align:right;min-width:90px;">
+          <strong style="font-size:18px;color:#247a4b;">${pr ? barPct + '%' : '—'}</strong>
+          <small>Progresso</small>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function selectRoom(id) {
+    selectedId = id;
+    renderSwitcher();
+    renderList();
+  }
+
+  el('alunosFilterInput')?.addEventListener('input', renderList);
+
+  students = await DB.listStudents();
+  classes = typeof DB.ensureInitialTeacherRooms === 'function'
+    ? await DB.ensureInitialTeacherRooms(p.uid, students)
+    : await DB.listClasses(p.uid);
+  classes.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+  selectedId = classes[0]?.id || null;
+
+  const assigned = students.filter(s => classes.some(c => c.id === s.classId));
+  await Promise.all(assigned.map(async s => {
+    try { progressMap[s.uid] = await DB.readStudentProgress(s.uid); } catch {}
+  }));
+
+  renderSwitcher();
+  renderList();
+})();
+</script>
+<script defer src="js/menu-responsivo.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const trigger = document.getElementById('userTrigger');
+  const profileBox = document.getElementById('userProfile');
+  trigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    profileBox?.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (profileBox && !profileBox.contains(e.target)) profileBox.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>

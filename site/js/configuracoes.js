@@ -11,7 +11,13 @@
   return err?.message||'Não foi possível salvar. Tente novamente.';
  }
  const db=window.BioDB,p=window.BioProfile;
- if(!db||!p||p.role!=='student'){location.replace('sobre.html');return;}
+ if(!db||!p){location.replace('sobre.html');return;}
+if(p.role==='teacher'){
+  const eInput=get('settingEmail');
+  if(eInput){eInput.readOnly=true;eInput.title='E-mail docente gerenciado pela administração';}
+  const eBtn=get('emailForm')?.querySelector('button[type=submit]');
+  if(eBtn)eBtn.style.display='none';
+}
  const name=p.name||'Aluno';
  get('settingsDisplayName').textContent=name;
  get('settingsDisplayEmail').textContent=p.email||'';

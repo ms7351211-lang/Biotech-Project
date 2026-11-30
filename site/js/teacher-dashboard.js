@@ -44,7 +44,7 @@
           <span>${esc(c.name)}</span>
           <span class="pill-count">${count}</span>
         </button>`;
-      }).join(''):'<span style="font-size:13px;opacity:.75;">Crie sua primeira sala abaixo para começar a alternar entre turmas.</span>';
+      }).join(''):'<span style="font-size:13px;opacity:.75;">Crie uma sala abaixo para alternar entre turmas.</span>';
       pills.querySelectorAll('[data-switch-room]').forEach(b=>b.onclick=()=>selectClass(b.dataset.switchRoom));
     }
   }
@@ -68,8 +68,8 @@
   function selectClass(id){
     state.selected=id;
     const c=state.classes.find(c=>c.id===id);
-    el('classTitle').textContent=c?`Monitorando: ${c.name}`:'Selecione uma sala';
-    el('classDescription').textContent=c?'Progresso individual nas aulas, questionários e permissões no Blog desta turma.':'Escolha uma sala para ver e matricular alunos.';
+    el('classTitle').textContent=c?`${c.name} · Progresso dos alunos`:'Selecione uma sala';
+    el('classDescription').textContent=c?'Aulas concluídas, média nos questionários e permissão no Blog dos alunos desta sala.':'Escolha uma sala para ver e matricular alunos.';
     renderClasses();
     updateSelectedRoomStats();
     renderRoster();
@@ -82,7 +82,7 @@
   }
   function renderRoster(){
     const members=state.students.filter(s=>s.classId===state.selected);
-    el('roster').innerHTML=!state.selected?'<div class="empty">Selecione uma sala para monitorar.</div>':!members.length?'<div class="empty">Esta sala ainda não tem alunos vinculados. Matricule alunos na seção abaixo.</div>':members.map(s=>{
+    el('roster').innerHTML=!state.selected?'<div class="empty">Selecione uma sala para monitorar.</div>':!members.length?'<div class="empty">Esta sala ainda não tem alunos vinculados. Use a lista abaixo para matricular alunos já cadastrados.</div>':members.map(s=>{
       const v=summary(state.progress[s.uid]);
       const roleVal=s.blogRole||'';
       return `<div class="student-row"><div><strong>${esc(s.name||'Sem nome')}</strong><small>${esc(s.email||'')}</small><div class="metrics"><span>Aulas: ${v?v.done+'/'+(v.total||'?'):'sem dados'}</span><span>Questionários: ${v&&v.average!==null?v.average+'% de média':'sem dados'}</span></div><div style="margin-top:9px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><label style="font-size:12px;opacity:.85;">Permissão no Blog:</label><select data-blog-role="${esc(s.uid)}" style="padding:5px 9px;border-radius:8px;font-size:12px;"><option value="" ${roleVal===''?'selected':''}>Somente leitura</option><option value="student_authorized" ${roleVal==='student_authorized'?'selected':''}>Aluno autorizado</option><option value="gremio" ${roleVal==='gremio'?'selected':''}>Membro do Grêmio</option></select></div></div></div>`;
@@ -106,13 +106,16 @@
       btn.disabled=true;try{await DB.assignStudent(btn.dataset.uid,state.selected);message('Aluno vinculado à sala com sucesso.');await refresh();}catch(e){message('Não foi possível matricular: '+e.message,true);btn.disabled=false;}
     });
   }
-  async function refresh(){
-    [state.classes,state.students]=await Promise.all([DB.listClasses(p.uid),DB.listStudents()]);
+  async function refresh(seedRooms=false){
+    state.students=await DB.listStudents();
+    state.classes=seedRooms && typeof DB.ensureInitialTeacherRooms==='function'
+      ? await DB.ensureInitialTeacherRooms(p.uid,state.students)
+      : await DB.listClasses(p.uid);
     state.classes.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
     if(!state.classes.some(c=>c.id===state.selected))state.selected=state.classes[0]?.id||null;
     await loadProgress();renderClasses();selectClass(state.selected);
   }
   el('studentSearch').oninput=renderStudents;
-  el('newClassForm').onsubmit=async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;try{await DB.createClass(p.uid,el('className').value);el('className').value='';message('Sala criada com sucesso!');await refresh();}catch(err){message(err.message,true);}finally{btn.disabled=false;}};
-  try{await refresh();}catch(e){message('Não foi possível carregar as turmas. Confirme as regras e o acesso docente no Firestore: '+e.message,true);}
+  el('newClassForm').onsubmit=async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;try{await DB.createClass(p.uid,el('className').value);el('className').value='';message('Sala criada com sucesso!');await refresh(false);}catch(err){message(err.message,true);}finally{btn.disabled=false;}};
+  try{await refresh(true);}catch(e){message('Não foi possível carregar as turmas. Confirme as regras e o acesso docente no Firestore: '+e.message,true);}
 })();

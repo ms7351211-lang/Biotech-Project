@@ -213,3 +213,12 @@ html[data-theme="dark"] #feedback{color:#8be0a4}
   .columns,.stats{grid-template-columns:1fr}
   .prof-main{padding-top:86px}
 }
+
+.btn-secondary-shortcut{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 18px;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);
+  color:#ffffff;font-weight:700;font-size:13.5px;
+  text-decoration:none;transition:background .2s ease,transform .2s ease;
+}
+.btn-secondary-shortcut:hover{background:rgba(255,255,255,0.22);transform:translateY(-2px)}

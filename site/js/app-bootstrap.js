@@ -94,33 +94,44 @@ try{
   };
   for(const [id,value] of Object.entries(fields)){const node=document.getElementById(id);if(node)node.textContent=value;}
 
-  // Adiciona o link "Minhas Salas" na barra de navegação quando o usuário for professor
+  // Para professores: remove "Sobre" e "Apostila", adiciona "Alunos" e "Minhas Salas"
   if(isTeacher){
     const navList=document.getElementById('menu-principal');
-    if(navList && !navList.querySelector('a[href="professor.html"]')){
-      const li=document.createElement('li');
-      const a=document.createElement('a');
-      a.href='professor.html';
-      a.textContent='Minhas Salas';
-      if(page==='professor.html')a.classList.add('active');
-      const mobileEntry=navList.querySelector('.mobile-settings-entry');
-      li.appendChild(a);
-      if(mobileEntry)navList.insertBefore(li,mobileEntry);
-      else navList.appendChild(li);
+    if(navList){
+      navList.querySelectorAll('a[href="sobre.html"],a[href="apostila.html"]').forEach(a=>a.parentElement?.remove());
+      if(!navList.querySelector('a[href="alunos.html"]')){
+        const liAlunos=document.createElement('li');
+        const aAlunos=document.createElement('a');
+        aAlunos.href='alunos.html';
+        aAlunos.textContent='Alunos';
+        if(page==='alunos.html')aAlunos.classList.add('active');
+        const blogItem=navList.querySelector('a[href="blog.html"]')?.parentElement;
+        if(blogItem)navList.insertBefore(liAlunos,blogItem);
+        else navList.appendChild(liAlunos);
+        liAlunos.appendChild(aAlunos);
+      }
+      if(!navList.querySelector('a[href="professor.html"]')){
+        const liSalas=document.createElement('li');
+        const aSalas=document.createElement('a');
+        aSalas.href='professor.html';
+        aSalas.textContent='Minhas Salas';
+        if(page==='professor.html')aSalas.classList.add('active');
+        const mobileEntry=navList.querySelector('.mobile-settings-entry');
+        liSalas.appendChild(aSalas);
+        if(mobileEntry)navList.insertBefore(liSalas,mobileEntry);
+        else navList.appendChild(liSalas);
+      }
     }
   }
 
-  // Link de configuração / painel compartilhado no card do perfil
+  // No card de perfil: botão de configurações de perfil
   const footer=document.querySelector('#userCard .user-card-footer');
   if(footer&&!footer.querySelector('.account-settings-link')){
     const link=document.createElement('a');link.className='account-settings-link';
-    if(isTeacher){
-      link.href='professor.html';
-      link.innerHTML='<span aria-hidden="true">🏫</span> <span>Gerenciar Minhas Salas</span>';
-    } else {
-      link.href='configuracoes.html';
-      link.innerHTML='<span aria-hidden="true">⚙</span> <span>Configurações da conta</span>';
-    }
+    link.href='configuracoes.html';
+    link.innerHTML=isTeacher
+      ? '<span aria-hidden="true">⚙</span> <span>Configurações de perfil</span>'
+      : '<span aria-hidden="true">⚙</span> <span>Configurações da conta</span>';
     footer.prepend(link);
   }
  }

@@ -62,7 +62,12 @@ export async function changeName(newName){
   const user=signedUser();if(!user)throw Error('Entre na sua conta novamente.');
   const name=String(newName||'').trim();
   if(name.length<2||name.length>200)throw Error('Informe um nome de 2 a 200 caracteres.');
-  // Salvar primeiro no Firestore, depois sincronizar com o Auth.
+  const tPerm=await getDoc(doc(db,'teacherAccess',user.uid));
+  if(tPerm.exists() && tPerm.data()?.active===true){
+    await updateDoc(doc(db,'teacherAccess',user.uid),{name});
+    await updateProfile(user,{displayName:name});
+    return name;
+  }
   await updateDoc(doc(db,'users',user.uid),{name});
   await updateProfile(user,{displayName:name});
   return name;
@@ -96,7 +101,35 @@ export async function listStudents(){
 }
 export async function createClass(teacherId,name){
   const label=name.trim();if(!label||label.length>80)throw Error('Use um nome de sala entre 1 e 80 caracteres.');
-  await addDoc(collection(db,'classes'),{name:label,teacherId,createdAt:serverTimestamp()});
+  const ref=await addDoc(collection(db,'classes'),{name:label,teacherId,createdAt:serverTimestamp()});
+  return ref.id;
+}
+
+export async function ensureInitialTeacherRooms(teacherId, studentsList=[]){
+  const existing=await listClasses(teacherId);
+  if(existing.length>=2)return existing;
+  const presetNames=['Sala 1 — Biotecnologia A','Sala 2 — Biotecnologia B'];
+  const created=[];
+  for(const n of presetNames){
+    if(!existing.some(c=>c.name.toLowerCase()===n.toLowerCase())){
+      try{
+        const id=await createClass(teacherId,n);
+        created.push({id,name:n,teacherId});
+      }catch(e){console.warn('[BioTech] Não foi possível criar sala inicial:',n,e);}
+    }
+  }
+  const allRooms=[...existing,...created];
+  const sala1=allRooms.find(c=>c.name.includes('Sala 1'))||allRooms[0];
+  if(sala1 && Array.isArray(studentsList) && studentsList.length>0){
+    const unassigned=studentsList.filter(s=>!s.classId);
+    for(const st of unassigned.slice(0,2)){
+      try{
+        await assignStudent(st.uid,sala1.id);
+        st.classId=sala1.id;
+      }catch(e){console.warn('[BioTech] Vinculação inicial pendente para:',st.uid,e);}
+    }
+  }
+  return await listClasses(teacherId);
 }
 export async function assignStudent(studentUid,classId){
   const ref=doc(db,'users',studentUid);
