@@ -18,16 +18,19 @@ try{
  DB.init();
  if(page!=='login.html'){
   const user=await DB.session();if(!user){location.replace('login.html');throw Error('REDIRECT');}
-  const p=await DB.profile(user);window.BioProfile=p;
-  // Professores acessam o mesmo portal dos alunos (Sobre, Apostila, Blog, Dimensão 360) + aba Minhas Salas (professor.html).
-  if(p.role!=='teacher' && page==='professor.html'){location.replace('sobre.html');throw Error('REDIRECT');}
-  if(p.role!=='teacher'){
+  const isLikelyTeacher=user.email?.toLowerCase().endsWith('@biotech.docente.com');
+  let hydratePromise=Promise.resolve();
+  if(!isLikelyTeacher){
    if(localStorage.getItem('biotech_progress_owner_uid')!==user.uid){
     DB.clearLocalProgress?.();
     localStorage.setItem('biotech_progress_owner_uid',user.uid);
    }
-   try { await DB.hydrate(user.uid); } catch (err) { console.warn('[BioTech] Progresso isolado para esta conta; sincronização remota indisponível:',err); }
+   hydratePromise=DB.hydrate(user.uid).catch(err=>{console.warn('[BioTech] Progresso isolado para esta conta; sincronização remota indisponível:',err);});
   }
+  const [p]=await Promise.all([DB.profile(user),hydratePromise]);
+  window.BioProfile=p;
+  if(p.role!=='teacher' && (page==='professor.html' || page==='alunos.html')){location.replace('sobre.html');throw Error('REDIRECT');}
+  if(p.role==='teacher'){DB.clearLocalProgress?.();}
   localStorage.removeItem('users');
   const memberSince=p.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado';
   if(p.role!=='teacher')localStorage.setItem('userLoggedIn',JSON.stringify({...p,id:'001',course:'Biotecnologia',since:memberSince}));

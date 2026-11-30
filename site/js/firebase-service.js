@@ -107,29 +107,47 @@ export async function createClass(teacherId,name){
 
 export async function ensureInitialTeacherRooms(teacherId, studentsList=[]){
   const existing=await listClasses(teacherId);
-  if(existing.length>=2)return existing;
   const presetNames=['Sala 1 — Biotecnologia A','Sala 2 — Biotecnologia B'];
   const created=[];
-  for(const n of presetNames){
-    if(!existing.some(c=>c.name.toLowerCase()===n.toLowerCase())){
-      try{
-        const id=await createClass(teacherId,n);
-        created.push({id,name:n,teacherId});
-      }catch(e){console.warn('[BioTech] Não foi possível criar sala inicial:',n,e);}
+  if(existing.length<2){
+    for(const n of presetNames){
+      if(!existing.some(c=>c.name.toLowerCase()===n.toLowerCase())){
+        try{
+          const id=await createClass(teacherId,n);
+          created.push({id,name:n,teacherId});
+        }catch(e){console.warn('[BioTech] Não foi possível criar sala inicial:',n,e);}
+      }
     }
   }
-  const allRooms=[...existing,...created];
+  const allRooms=await listClasses(teacherId);
+  allRooms.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
   const sala1=allRooms.find(c=>c.name.includes('Sala 1'))||allRooms[0];
-  if(sala1 && Array.isArray(studentsList) && studentsList.length>0){
-    const unassigned=studentsList.filter(s=>!s.classId);
-    for(const st of unassigned.slice(0,2)){
-      try{
-        await assignStudent(st.uid,sala1.id);
-        st.classId=sala1.id;
-      }catch(e){console.warn('[BioTech] Vinculação inicial pendente para:',st.uid,e);}
+  const sala2=allRooms.find(c=>c.name.includes('Sala 2'))||allRooms[1];
+
+  // Distribui os alunos já cadastrados sem sala: metade na Sala 1 e a outra metade na Sala 2
+  if(sala1 && sala2 && Array.isArray(studentsList) && studentsList.length>0){
+    const validRoomIds=new Set(allRooms.map(r=>r.id));
+    const unassigned=studentsList.filter(s=>!s.classId || !validRoomIds.has(s.classId));
+    if(unassigned.length>0){
+      unassigned.sort((a,b)=>String(a.name||a.email||a.uid).localeCompare(String(b.name||b.email||b.uid),'pt-BR'));
+      const half=Math.ceil(unassigned.length/2);
+      const firstHalf=unassigned.slice(0,half);
+      const secondHalf=unassigned.slice(half);
+      for(const st of firstHalf){
+        try{
+          await assignStudent(st.uid,sala1.id);
+          st.classId=sala1.id;
+        }catch(e){console.warn('[BioTech] Vinculação Sala 1 pendente para:',st.uid,e);}
+      }
+      for(const st of secondHalf){
+        try{
+          await assignStudent(st.uid,sala2.id);
+          st.classId=sala2.id;
+        }catch(e){console.warn('[BioTech] Vinculação Sala 2 pendente para:',st.uid,e);}
+      }
     }
   }
-  return await listClasses(teacherId);
+  return allRooms;
 }
 export async function assignStudent(studentUid,classId){
   const ref=doc(db,'users',studentUid);

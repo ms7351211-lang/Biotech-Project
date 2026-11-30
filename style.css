@@ -52,8 +52,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   top: 0;
   z-index: 20;
   background: rgba(251, 252, 250, .88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -371,4 +371,34 @@ textarea { height: 96px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* Sincronização visual do header da landing page com o portal */
+.header {
+  background: rgba(13, 43, 20, 0.88) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border-bottom: 1px solid rgba(154, 206, 156, 0.2) !important;
+  color: #f8fff8 !important;
+}
+.header .brand-text strong {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  color: #f8fff8 !important;
+}
+.header .brand-text small {
+  color: #9ace9c !important;
+}
+.header .nav a {
+  color: rgba(248, 255, 248, 0.88) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 0.86rem;
+}
+.header .nav a:hover {
+  color: #9ace9c !important;
+}
+.header .header-cta {
+  background: #247a4b !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(154, 206, 156, 0.35) !important;
 }

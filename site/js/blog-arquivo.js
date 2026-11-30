@@ -333,17 +333,28 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
   const DB = window.BioDB;
   if (!profile) return;
 
-  const canWrite = profile.role === 'teacher' || profile.blogRole === 'student_authorized' || profile.blogRole === 'gremio';
-  const authorRole = profile.role === 'teacher' ? 'professor' : (profile.blogRole || '');
+  const isTeacher = profile.role === 'teacher';
+  const canWrite = isTeacher || profile.blogRole === 'student_authorized' || profile.blogRole === 'gremio';
+  const authorRole = isTeacher ? 'professor' : (profile.blogRole || '');
+
+  // Os botões de navegação entre salas (Sala 1 / 2 / 3) ficam visíveis APENAS para o professor
+  const bar = document.getElementById('roomFilterBar');
+  if (bar) {
+    bar.style.display = isTeacher ? 'flex' : 'none';
+  }
+
+  // Se for aluno matriculado em uma sala, filtra automaticamente os avisos da sala dele + Geral
+  if (!isTeacher && profile.classId) {
+    activeRoom = profile.classId;
+  }
 
   // Sincroniza salas reais do Firestore se disponíveis
   if (DB?.listStudentClasses) {
     try {
       const rooms = await DB.listStudentClasses();
       if (rooms.length) {
-        const bar = document.getElementById('roomFilterBar');
         const select = document.getElementById('postRoom');
-        if (bar) {
+        if (bar && isTeacher) {
           bar.innerHTML = `<span class="room-filter-label">Sala:</span>
             <button type="button" class="room-pill active" data-room="todas">Todas as salas</button>
             <button type="button" class="room-pill" data-room="geral">Geral</button>` +
