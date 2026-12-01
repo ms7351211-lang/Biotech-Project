@@ -3,68 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BioTech University — ecossistema educacional em biotecnologia, ciência e inovação.">
+  <meta name="description" content="BioTech University — ciência, pesquisa e inovação para transformar vidas.">
   <title>BioTech University</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261201-biotech-about">
-  <link rel="stylesheet" href="mobile-home.css?v=20261201-biotech-about">
-  <link rel="stylesheet" href="marketing-responsive.css?v=20261201-biotech-about">
-  <link rel="stylesheet" href="biotech-about-home.css?v=20261201-biotech-about">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261201-iotnav">
+<link rel="stylesheet" href="mobile-home.css?v=20261124-2"/>
+  <link rel="stylesheet" href="marketing-responsive.css?v=20261201-buttonfix">
   <script src="site/js/theme.js"></script>
 </head>
-<body class="biotech-about-home">
+<body>
   <header class="header" id="topo">
     <a class="brand" href="#topo" aria-label="BioTech University - início">
-      <span class="brand-mark" aria-hidden="true">✦</span>
       <span class="brand-text"><strong>BioTech</strong><small>University</small></span>
     </a>
     <nav class="nav" id="marketingNav" aria-label="Navegação principal">
-      <a class="active" href="#sobre">Sobre</a>
-      <a href="site/apostila.html">Apostila</a>
-      <a href="site/blog.html">Blog</a>
-      <a href="site/dimensao.html">Dimensão 360</a>
-      <a class="nav-mobile-cta" href="site/login.html">Acessar plataforma</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#campus">Plataforma</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a class="nav-mobile-cta" href="site/login.html">Primeiro acesso / Entrar</a>
     </nav>
     <div class="marketing-header-actions">
       <button class="marketing-theme-toggle" type="button" aria-label="Mudar tema" title="Alternar tema">☀</button>
-      <a class="header-cta biotech-login-cta" href="site/login.html"><span class="login-dot">B</span><span>Acessar</span><span aria-hidden="true">⌄</span></a>
+      <a class="header-cta" href="site/login.html">Primeiro acesso</a>
     </div>
     <button class="menu-btn" aria-label="Abrir menu" aria-controls="marketingNav" aria-expanded="false">☰</button>
   </header>
 
   <main>
-    <section class="hero biotech-about-hero" id="sobre">
-      <div class="hero-bg"><img src="assets/hero-laboratorio.jpg" alt="Pesquisadora trabalhando em um laboratório de biotecnologia"></div>
-      <div class="biotech-about-content">
-        <div class="eyebrow"><i class="dot" aria-hidden="true"></i>Bem-vindo(a) à BioTech</div>
-        <h1>Acelere sua<br>Carreira na<br><em>Biotecnologia</em></h1>
-        <p>Explore um ecossistema educacional completo projetado para impulsionar o seu<br class="desktop-break"> conhecimento e experiência prática.</p>
-        <div class="biotech-feature-grid">
-          <a class="biotech-feature-card" href="site/apostila.html">
-            <span class="feature-kicker">Conteúdo prático</span>
-            <strong>Apostila</strong>
-            <span>Acesse materiais exclusivos, resumos técnicos e conteúdos completos de estudo.</span>
-          </a>
-          <a class="biotech-feature-card" href="site/blog.html">
-            <span class="feature-kicker">Atualizações</span>
-            <strong>Blog</strong>
-            <span>Acompanhe novidades, artigos científicos e tendências do mercado biotecnológico.</span>
-          </a>
-          <a class="biotech-feature-card" href="site/dimensao.html">
-            <span class="feature-kicker">Imersão 3D</span>
-            <strong>Dimensão 360</strong>
-            <span>Explore simulações interativas e experiências imersivas em laboratório virtual.</span>
-          </a>
+    <section class="hero" id="inicio">
+      <div class="hero-bg"><img src="assets/hero-laboratorio.jpg" alt="Bancada de laboratório com placas de petri e mudas em cultivo"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><i class="dot" aria-hidden="true"></i>Inscrições abertas para 2026</div>
+        <h1>A ciência que transforma a vida começa aqui</h1>
+        <p>Graduações em biotecnologia, genética e bioinformática com laboratórios de ponta, professores pesquisadores e estágio garantido em parceiros do setor de saúde e agro.</p>
+        <div class="hero-actions">
+          <div class="hero-primary-actions">
+            <a class="btn btn-first-access" href="site/login.html">Primeiro acesso / Entrar</a>
+            <a class="btn btn-light" href="#contato">Falar com um representante</a>
+          </div>
+          <div class="hero-secondary-actions">
+            <a class="btn btn-outline" href="#cursos">Ver cursos</a>
+            <a class="btn btn-iot-hero" href="iot.html" aria-label="Conheça a empresa parceira IoT">IoT <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <a class="biotech-about-link" href="site/login.html"><span class="about-link-circle">↗</span> Conheça a BioTech</a>
+        <div class="stats">
+          <div><strong>15 anos</strong><span>de pesquisa</span></div>
+          <div><strong>92%</strong><span>de empregabilidade</span></div>
+          <div><strong>40+</strong><span>laboratórios</span></div>
+        </div>
       </div>
+      <div class="hero-note"><strong>Estágio garantido</strong><span>em parceiros de saúde e agro</span></div>
+    </section>
+
+    <section class="section courses" id="cursos">
+      <div class="section-heading">
+        <h2>Áreas de formação da BioTech</h2>
+        <p>Currículos construídos com o mercado, prática em laboratório toda semana e trilhas de especialização a partir do terceiro semestre.</p>
+      </div>
+      <div class="course-grid">
+        <article class="card course-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg></div><h3>Genética aplicada</h3><p>Laboratórios de CRISPR, sequenciamento e cultura de células desde o 1º semestre.</p></article>
+        <article class="card course-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 10l2 2-2 2M13 14h3"/></svg></div><h3>Bioinformática</h3><p>Programação, dados e IA aplicados à pesquisa biológica e à saúde.</p></article>
+        <article class="card course-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></div><h3>Pesquisa científica</h3><p>Iniciação científica com bolsas e publicação em revistas nacionais.</p></article>
+        <article class="card course-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11C12 6 8 4 4 4c0 4 2 7 8 7ZM12 14c0-4 3-6 8-6 0 4-3 7-8 7"/></svg></div><h3>Biotecnologia vegetal</h3><p>Projetos com agricultura sustentável, bioinsumos e melhoramento genético.</p></article>
+      </div>
+    </section>
+
+    <section class="section offers-wrap" id="ofertas">
+      <div class="offers">
+        <h2>Vantagens para começar agora</h2>
+        <p class="offers-sub">Ofertas válidas para quem entra neste semestre.</p>
+        <div class="offer-grid">
+          <article class="card offer-card"><div class="offer-tag">Até 40%</div><h3>Bolsa BioTech</h3><p>Ganhe até <b>40% de desconto</b> nas mensalidades para novos alunos.</p><button class="small-btn" data-action="bolsa">Quero minha bolsa</button></article>
+          <article class="card offer-card"><div class="offer-tag">20% off</div><h3>Indicou, ganhou!</h3><p>Indique um amigo para estudar na BioTech e ganhe <b>20% de desconto</b> na próxima mensalidade.</p><ul class="checks"><li>Você indica</li><li>Seu amigo se matricula</li><li>Os dois ganham benefício</li></ul><button class="small-btn pale" data-action="indicar">Indicar um amigo</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="campus" id="campus">
+      <div class="campus-copy">
+        <h2>Uma plataforma feita para quem pesquisa</h2>
+        <p>Da morfologia humana à bioética, cada disciplina tem laboratório, monitoria e material digital. Você aprende ciência fazendo ciência.</p>
+        <ul class="checks big"><li>Bolsas de até 70% para novos alunos</li><li>Aulas práticas em laboratórios de biossegurança NB2</li><li>Intercâmbio de pesquisa com universidades parceiras</li><li>Programa de iniciação científica remunerada</li></ul>
+      </div>
+      <article class="testimonial card"><div class="testimonial-icon" aria-hidden="true">“</div><blockquote>No segundo ano eu já estava em um projeto de CRISPR com bolsa. A BioTech me colocou dentro do laboratório antes de qualquer entrevista.</blockquote><cite>Marina Alves — Biotecnologia, turma de 2024</cite></article>
+    </section>
+
+
+    <section class="section about-biotech" id="sobre">
+      <div class="section-heading">
+        <span class="eyebrow"><i class="dot" aria-hidden="true"></i>Conheça a BioTech</span>
+        <h2>Biotecnologia com propósito</h2>
+        <p>A BioTech University conecta ciência, educação e inovação. Nossa proposta é desenvolver conhecimento e experiência prática em biotecnologia, genética e pesquisa científica, aproximando estudantes dos desafios reais da área.</p>
+      </div>
+      <div class="course-grid">
+        <article class="card course-card"><h3>Aprendizado aplicado</h3><p>Conteúdos acadêmicos aliados a atividades práticas e experiências de laboratório.</p></article>
+        <article class="card course-card"><h3>Pesquisa e inovação</h3><p>Estímulo à investigação científica e ao desenvolvimento de soluções biológicas.</p></article>
+        <article class="card course-card"><h3>Ciência com propósito</h3><p>Formação voltada a soluções que contribuam com a saúde, a agricultura e o meio ambiente.</p></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="contact-copy">
+        <h2>Quero estudar na BioTech</h2>
+        <p>Deixe seus dados e um representante da faculdade entra em contato pelo WhatsApp com valores, bolsas e as próximas datas do processo seletivo.</p>
+        <ul class="contact-info"><li><span>Atendimento de segunda a sábado, 8h às 20h</span></li><li><span>Visita ao laboratório agendada na hora</span></li></ul>
+      </div>
+      <form class="lead-form" id="leadForm">
+        <label>Nome completo<input id="nome" name="nome" type="text" placeholder="Seu nome completo" required></label>
+        <div class="form-row"><label>E-mail<input id="email" name="email" type="email" placeholder="voce@email.com" required></label><label>WhatsApp<input id="whatsapp" name="whatsapp" type="tel" placeholder="(11) 91234-5678" required></label></div>
+        <label>Curso de interesse<select id="curso" name="curso" required><option value="">Escolha um curso</option><option>Biotecnologia</option><option>Genética</option><option>Bioinformática</option><option>Pesquisa Científica</option></select></label>
+        <label>Mensagem (opcional)<textarea id="mensagem" name="mensagem" placeholder="Quero saber sobre bolsas e horários das aulas">Quero saber sobre bolsas e horários das aulas</textarea></label>
+        <button class="submit-btn" type="submit">Enviar e falar no WhatsApp</button>
+        <small>Ao enviar, você autoriza o contato da BioTech University pelos dados informados.</small>
+      </form>
     </section>
   </main>
 
-  <footer class="footer biotech-about-footer"><div class="footer-brand">BioTech University</div><p>© 2026 BioTech University — Ciência, educação e inovação.</p></footer>
+  <footer class="footer"><div class="footer-brand">BioTech University</div><p>© 2026 BioTech University — Inovação em genética e biotecnologia.</p></footer>
+  <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
-  <script src="marketing-theme.js?v=20261201-biotech-about"></script>
+  <script src="marketing-theme.js?v=20261124-2"></script>
 </body>
 </html>
