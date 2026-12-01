@@ -29,7 +29,7 @@ try{
   }
   const [p]=await Promise.all([DB.profile(user),hydratePromise]);
   window.BioProfile=p;
-  if(p.role!=='teacher' && (page==='professor.html' || page==='alunos.html')){location.replace('sobre.html');throw Error('REDIRECT');}
+  if(p.role!=='teacher' && (page==='professor.html' || page==='alunos.html')){location.replace('apostila.html');throw Error('REDIRECT');}
   if(p.role==='teacher'){DB.clearLocalProgress?.();}
   localStorage.removeItem('users');
   const memberSince=p.firstLoginAt?.toDate?.()?.toLocaleDateString('pt-BR')||'Não registrado';
@@ -116,7 +116,7 @@ try{
   if(isTeacher){
     const navList=document.getElementById('menu-principal');
     if(navList){
-      navList.querySelectorAll('a[href="sobre.html"],a[href="apostila.html"],a[href="dimensao.html"]').forEach(a=>a.parentElement?.remove());
+      navList.querySelectorAll('a[href="apostila.html"],a[href="apostila.html"],a[href="dimensao.html"]').forEach(a=>a.parentElement?.remove());
       if(!navList.querySelector('a[href="alunos.html"]')){
         const liAlunos=document.createElement('li');
         const aAlunos=document.createElement('a');
