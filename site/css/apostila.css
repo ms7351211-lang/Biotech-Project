@@ -1804,3 +1804,42 @@ body.page-apostila .questionario-card.locked { opacity:.47; filter:grayscale(.45
 body.page-apostila .questionario-card.locked .qc-status { color:#808b88; }
 @media(max-width:900px) { body.page-apostila .content-grid { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:600px) { body.page-apostila .questionario-card { padding:16px 13px; min-height:108px; } body.page-apostila .article-card { padding:16px; } }
+
+
+/* Seletor de módulos: opções em lista suspensa. */
+body.page-apostila .aula-card-dinamica.bloqueada { position: relative; opacity: .48; filter: grayscale(.35); cursor: not-allowed; }
+body.page-apostila .aula-card-dinamica.bloqueada::after {
+  content: '🔒'; display: block; position: absolute; top: 12px; right: 14px;
+  font-size: 1.05rem; opacity: .9;
+}
+@media (max-width: 600px) {
+  body.page-apostila .filtro-modulos-area { align-items: flex-start; }
+  body.page-apostila .filtro-modulos-area .custom-select { flex-basis: 100%; }
+}
+
+
+/* Módulos da apostila em pílulas, com o mesmo padrão visual dos filtros do Blog. */
+body.page-apostila .filtro-modulos-area { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:12px 0 18px; }
+body.page-apostila .filtro-modulos-area .custom-select { flex:1 1 100%; min-width:0; }
+body.page-apostila .filtro-modulos-area .select-button { display:flex; width:100%; justify-content:space-between; align-items:center; border:1px solid #d8dfda; border-radius:12px; padding:12px 15px; background:#fff; }
+body.page-apostila .filtro-modulos-area .select-options {
+  display:none; position:static; flex-direction:row; flex-wrap:wrap; gap:8px;
+  width:auto; max-width:100%; max-height:none; overflow:visible;
+  padding:0; background:transparent; border:0; border-radius:0; box-shadow:none;
+}
+body.page-apostila .filtro-modulos-area .option {
+  border:1px solid #d8dfda; background:#fff; color:#315b48;
+  border-radius:999px; padding:8px 16px; min-height:36px; font-size:13px; font-weight:600;
+  text-align:center; white-space:nowrap; transition:background .2s,color .2s,border-color .2s;
+}
+body.page-apostila .filtro-modulos-area .option:hover { background:#eaf5ee; border-color:#b9d8c5; color:#168b67; }
+body.page-apostila .filtro-modulos-area .option.active { background:#269b62; border-color:#269b62; color:#fff; }
+body.page-apostila .filtro-modulos-area .option.modulo-bloqueado { opacity:.55; cursor:not-allowed; }
+@media (max-width:600px) {
+  body.page-apostila .filtro-modulos-area { align-items:flex-start; }
+  body.page-apostila .filtro-modulos-area .option { padding:8px 12px; font-size:12px; }
+}
+
+/* Seletor de módulos em acordeão, com opções sequenciais bloqueadas. */
+body.page-apostila .filtro-modulos-area .custom-select.open .select-options { display:flex; }
+body.page-apostila .filtro-modulos-area .option.modulo-bloqueado, body.page-apostila .filtro-modulos-area .option:disabled { opacity:.48; cursor:not-allowed; filter:grayscale(.25); }

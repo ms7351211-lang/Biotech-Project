@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setText('userCardEmail', p.email || '');
       setText('userCardCourse', p.role === 'teacher' ? 'Docente · Biotecnologia' : 'Biotecnologia');
       setText('userCardId', p.role === 'teacher' ? 'DOCENTE' : '001');
+      if (p.role !== 'teacher') setText('userCardRoom', p.className || p.classId || 'Sem sala vinculada');
       return;
     }
     const sessionData = localStorage.getItem('userLoggedIn');
@@ -63,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setText('userCardEmail', email);
     setText('userCardCourse', course);
     setText('userCardId', id);
+    setText('userCardRoom', user.room || 'Sem sala vinculada');
     setText('userCardSince', since);
   }
 

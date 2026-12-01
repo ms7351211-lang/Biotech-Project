@@ -17,8 +17,8 @@ body.page-professor #navbar{
   padding:0 clamp(1.5rem,4vw,4rem);
   display:flex;align-items:center;justify-content:space-between;
   background:rgba(13,43,20,0.88);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom:1px solid rgba(154,206,156,0.18);
   color:#fff;
 }
@@ -30,26 +30,6 @@ body.page-professor #navbar .nav-links{display:flex;align-items:center;gap:24px;
 body.page-professor #navbar .nav-links a{color:#e7f5e8;text-decoration:none;font-size:0.9rem;font-weight:500;padding:6px 2px;transition:color .2s ease}
 body.page-professor #navbar .nav-links a:hover,
 body.page-professor #navbar .nav-links a.active{color:#9ace9c;font-weight:700}
-
-/* Perfil dropdown na navbar */
-body.page-professor .user-profile{position:relative}
-body.page-professor .user-trigger{display:flex;align-items:center;gap:9px;cursor:pointer;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.1);color:#fff;font-size:13.5px;font-weight:600}
-body.page-professor .user-avatar{width:30px;height:30px;border-radius:50%;background:#2e8b57;color:#fff;display:grid;place-items:center;font-weight:700}
-body.page-professor .user-card{display:none;position:absolute;right:0;top:calc(100% + 10px);width:280px;background:#fff;color:#143322;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,0.22);overflow:hidden;border:1px solid #d5e6d8;z-index:10010}
-body.page-professor .user-profile.open .user-card{display:block}
-html[data-theme="dark"] body.page-professor .user-card{background:#11291c;color:#edf6eb;border-color:#2b4f39}
-body.page-professor .user-card-header{padding:18px;text-align:center;background:linear-gradient(135deg,#16492f,#246b46);color:#fff}
-body.page-professor .user-card-avatar{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.2);display:grid;place-items:center;margin:0 auto 8px;font:700 22px 'Playfair Display',serif}
-body.page-professor .user-card-name{font-weight:700;font-size:16px}
-body.page-professor .user-card-email{font-size:12px;opacity:.85;margin-top:2px;word-break:break-all}
-body.page-professor .user-card-body{padding:14px 18px}
-body.page-professor .user-card-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(112,174,132,0.18);font-size:12.5px}
-body.page-professor .user-card-row:last-child{border-bottom:none}
-body.page-professor .user-card-label{opacity:.75}
-body.page-professor .user-card-value{font-weight:700}
-body.page-professor .user-card-footer{padding:12px 18px 16px}
-body.page-professor .logout-btn{width:100%;padding:10px;border-radius:11px;border:1px solid #2e8b57;background:transparent;color:inherit;font-weight:700;cursor:pointer}
-body.page-professor .logout-btn:hover{background:#2e8b57;color:#fff}
 
 /* Conteúdo Principal */
 .prof-main{max-width:1200px;margin:0 auto;padding:96px 22px 84px}
@@ -201,6 +181,16 @@ html[data-theme="dark"] .metrics span{background:#183d2a;color:#9ee3af}
 .all-students{margin-top:20px}
 .all-students label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
 .students-list{max-height:380px;overflow:auto;margin-top:12px}
+
+.bulk-enroll-controls{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.bulk-enroll-controls button{padding:10px 14px;border-radius:11px;border:1px solid #247a4b;background:#247a4b;color:#fff;font-weight:700;cursor:pointer}
+.bulk-enroll-controls button.bulk-secondary{background:transparent;color:#247a4b}
+.bulk-enroll-controls button:disabled{opacity:.45;cursor:not-allowed}
+html[data-theme="dark"] .bulk-enroll-controls button.bulk-secondary{color:#a7e4b6;border-color:#4d9164}
+.student-import-check{display:flex!important;align-items:center;gap:9px;margin:0!important;font-size:13px!important;font-weight:500!important}
+.student-import-check input{flex:0 0 auto!important;width:17px;height:17px;accent-color:#247a4b}
+.student-import-check input:disabled{opacity:.4}
+
 .empty{
   padding:24px;text-align:center;border-radius:14px;
   border:1px dashed rgba(112,174,132,0.45);opacity:.8;font-size:13.5px;
@@ -222,3 +212,179 @@ html[data-theme="dark"] #feedback{color:#8be0a4}
   text-decoration:none;transition:background .2s ease,transform .2s ease;
 }
 .btn-secondary-shortcut:hover{background:rgba(255,255,255,0.22);transform:translateY(-2px)}
+
+/* Refinamento visual: lista de alunos e botões de matrícula */
+.all-students .bulk-enroll-controls button,
+.student-row button,
+.create button,
+.btn-blog-shortcut,
+.btn-secondary-shortcut {
+  border-radius:999px;
+  min-height:40px;
+  padding:10px 17px;
+  font-weight:700;
+  letter-spacing:.01em;
+  transition:background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.all-students .bulk-enroll-controls button:not(:disabled),
+.student-row button:not(:disabled) {
+  background:linear-gradient(135deg,#267a4c,#329261);
+  border:1px solid #2b8656;
+  color:#fff;
+  box-shadow:0 3px 9px rgba(30,105,64,.12);
+}
+.all-students .bulk-enroll-controls button.bulk-secondary:not(:disabled) {
+  background:#f5fbf6; color:#236b43; border:1px solid #b7d9c0;
+  box-shadow:none;
+}
+.all-students .bulk-enroll-controls button:hover:not(:disabled),
+.student-row button:hover:not(:disabled) {
+  transform:translateY(-1px); box-shadow:0 6px 14px rgba(30,105,64,.18); filter:brightness(1.02);
+}
+.all-students .bulk-enroll-controls button:focus-visible,
+.student-row button:focus-visible,
+.student-import-check input:focus-visible {
+  outline:3px solid rgba(112,174,132,.45); outline-offset:2px;
+}
+.all-students .bulk-enroll-controls button:disabled,
+.student-row button:disabled {
+  border:1px solid #d5e6d9; background:#e8f1ea; color:#789481;
+  box-shadow:none; opacity:.72;
+}
+html[data-theme="dark"] .all-students .bulk-enroll-controls button.bulk-secondary:not(:disabled) {
+  background:#10281a;color:#a9e1b6;border-color:#477b57;
+}
+html[data-theme="dark"] .all-students .bulk-enroll-controls button:disabled,
+html[data-theme="dark"] .student-row button:disabled {
+  background:#1a3022;color:#6e9578;border-color:#2b4a34;
+}
+.students-list {
+  max-height:420px; overflow:auto; margin-top:14px; padding:0 5px 0 0;
+  border-radius:12px;
+}
+.students-list .student-row {
+  position:relative; padding:17px 12px; margin:0; border-bottom:1px solid #cfe5d4;
+  border-radius:0; background:transparent; align-items:center;
+}
+.students-list .student-row:last-child {border-bottom:0}
+.students-list .student-row:hover {background:rgba(221,241,226,.24)}
+.students-list .student-row > div:first-child {min-width:220px; flex:1 1 280px}
+.students-list .student-row strong {font-size:15px;letter-spacing:.005em;color:#1a4930}
+.students-list .student-row small {line-height:1.45}
+.students-list .student-row button {min-width:154px}
+.students-list .student-import-check {display:flex!important;gap:8px;align-items:center;margin-top:8px!important;color:#285c3c}
+.students-list .student-import-check input {width:17px;height:17px;accent-color:#2a8151}
+html[data-theme="dark"] .students-list .student-row {border-bottom-color:#2e5a3c}
+html[data-theme="dark"] .students-list .student-row:hover {background:rgba(42,91,58,.18)}
+html[data-theme="dark"] .students-list .student-row strong,
+html[data-theme="dark"] .students-list .student-import-check {color:#c2e9cb}
+@media(max-width:600px){
+  .students-list .student-row {padding:15px 8px;gap:10px}
+  .students-list .student-row button {width:100%;min-width:0}
+  .all-students .bulk-enroll-controls button {flex:1 1 100%;white-space:normal}
+}
+
+
+/* Botões de ações em lote e matrícula: aparência consistente com o painel. */
+body.page-professor .all-students .bulk-enroll-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+body.page-professor .all-students .bulk-enroll-controls button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid #247a4b;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #267a4c, #329261);
+  color: #fff;
+  font: 700 12.5px/1.25 'DM Sans', sans-serif;
+  letter-spacing: .01em;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(30, 105, 64, .13);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+body.page-professor .all-students .bulk-enroll-controls button.bulk-secondary {
+  background: #f1f8f3;
+  color: #236b43;
+  border-color: #b9d8c2;
+  box-shadow: none;
+}
+body.page-professor .all-students .bulk-enroll-controls button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 17px rgba(30, 105, 64, .18);
+}
+body.page-professor .all-students .bulk-enroll-controls button:focus-visible {
+  outline: 3px solid rgba(52, 153, 104, .28);
+  outline-offset: 3px;
+}
+body.page-professor .all-students .bulk-enroll-controls button:disabled {
+  background: #e8efea;
+  color: #87988c;
+  border-color: #d3ded6;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: .8;
+  transform: none;
+}
+html[data-theme="dark"] body.page-professor .all-students .bulk-enroll-controls button.bulk-secondary {
+  background: #142d20;
+  color: #c4ebcf;
+  border-color: #426b50;
+}
+html[data-theme="dark"] body.page-professor .all-students .bulk-enroll-controls button:disabled {
+  background: #1a2c21;
+  color: #819989;
+  border-color: #344c3b;
+}
+html[data-theme="dark"] body.page-professor .all-students .bulk-enroll-controls button:not(.bulk-secondary):not(:disabled) {
+  background: linear-gradient(135deg, #236b46, #2d8056);
+  color: #f4fff7;
+  border-color: #397d58;
+}
+@media (max-width: 600px) {
+  body.page-professor .all-students .bulk-enroll-controls button {
+    width: 100%;
+  }
+}
+
+
+/* Painel de progresso no mesmo padrão de cartões recolhíveis do Blog */
+body.page-professor .roster-panel-title{display:block;padding:0 0 13px;border-bottom:1px solid rgba(112,174,132,.2)}
+body.page-professor .roster-heading-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;
+  padding:4px 2px;background:transparent;border:0;border-radius:12px;color:inherit;
+  text-align:left;cursor:pointer;transition:background .18s ease,padding .18s ease;
+}
+body.page-professor .roster-heading-toggle:hover{background:rgba(45,122,75,.055);padding:9px 10px}
+body.page-professor .roster-heading-toggle:focus-visible{outline:3px solid #8fbea0;outline-offset:3px}
+body.page-professor .roster-heading-copy{min-width:0;flex:1}
+body.page-professor .roster-heading-copy h2{margin:0 0 4px}
+body.page-professor .roster-heading-copy p{margin:0}
+body.page-professor .roster-heading-action{
+  flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 13px;
+  border:1px solid #c5dfcc;border-radius:999px;background:#f3faf5;color:#236b43;
+  font:700 12px 'DM Sans',sans-serif;white-space:nowrap;transition:all .18s ease;
+}
+body.page-professor .roster-heading-toggle:hover .roster-heading-action{background:#e5f4e9;border-color:#8fbea0}
+body.page-professor .roster-heading-action i{font-size:16px;transition:transform .2s ease}
+body.page-professor .roster-heading-toggle[aria-expanded="true"] .roster-heading-action i{transform:rotate(180deg)}
+body.page-professor #roster[hidden]{display:none!important}
+html[data-theme="dark"] body.page-professor .roster-heading-action{background:#143323;color:#b9e8c5;border-color:#355f43}
+html[data-theme="dark"] body.page-professor .roster-heading-toggle:hover{background:rgba(120,190,140,.08)}
+body.page-professor .columns{align-items:start;gap:18px}
+body.page-professor .panel{padding:22px}
+body.page-professor .student-row{padding:16px 2px}
+@media(max-width:600px){
+  body.page-professor .roster-heading-toggle{align-items:flex-start;flex-direction:column}
+  body.page-professor .roster-heading-action{align-self:flex-start}
+  body.page-professor .panel{padding:17px}
+}

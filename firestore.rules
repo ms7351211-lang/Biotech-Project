@@ -48,6 +48,15 @@ service cloud.firestore {
           || (!('firstLoginAt' in resource.data)
               && request.resource.data.firstLoginAt == request.time)
         );
+      // Matrícula automática em sala de apresentação: o aluno só pode se vincular
+      // uma única vez a uma sala que esteja explicitamente aberta para matrícula.
+      allow update: if student() && request.auth.uid == uid
+        && resource.data.role == 'student'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['classId'])
+        && (!('classId' in resource.data) || resource.data.classId == '')
+        && request.resource.data.classId is string
+        && exists(/databases/$(database)/documents/classes/$(request.resource.data.classId))
+        && get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.enrollmentOpen == true;
       // Professor responsável pode matricular alunos existentes em sua sala,
       // mas não editar nome/email/role nem transferir turma de outro docente.
       allow update: if teacher()
@@ -59,7 +68,8 @@ service cloud.firestore {
       allow delete: if false;
     }
     match /classes/{cid} {
-      allow get, list: if teacher() && resource.data.teacherId == request.auth.uid;
+      allow get: if signedIn();
+      allow list: if teacher() && resource.data.teacherId == request.auth.uid;
       allow create: if teacher()
         && request.resource.data.keys().hasOnly(['name','teacherId','createdAt'])
         && request.resource.data.teacherId == request.auth.uid
@@ -86,6 +96,26 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/users/$(request.auth.uid))
           && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('blogRole','') in ['student_authorized','gremio']);
     }
+
+    match /blogQuestions/{questionId} {
+      allow get, list: if signedIn();
+      allow create: if student()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.body is string
+        && request.resource.data.body.size() <= 3000
+        && request.resource.data.answer == '';
+      allow update: if teacher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer','answerBy','answeredAt','answerUid'])
+        && request.resource.data.answer is string
+        && request.resource.data.answer.size() >= 2
+        && request.resource.data.answer.size() <= 3000
+        && request.resource.data.answerUid == request.auth.uid;
+      allow delete: if teacher();
+    }
+
     match /blogPosts/{postId} {
       allow get, list: if signedIn();
       allow create: if canPublishBlog()

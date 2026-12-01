@@ -1,0 +1,13 @@
+/* Cabeçalho translúcido da página Sobre; fica mais sólido ao rolar. */
+body.page-home #navbar {
+  background: rgba(13, 43, 20, 0.24) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+body.page-home #navbar.scrolled {
+  background: rgba(13, 43, 20, 0.82) !important;
+  border-bottom-color: rgba(154, 206, 156, 0.18);
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.18);
+}

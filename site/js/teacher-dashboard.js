@@ -5,7 +5,7 @@
   const tName=document.getElementById('teacherName');
   if(tName)tName.textContent=p.name;
   const el=id=>document.getElementById(id);
-  const state={classes:[],students:[],selected:null,progress:{}};
+  const state={classes:[],students:[],selected:null,progress:{},importSelection:new Set()};
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function message(s,error=false){
     const fb=el('feedback');
@@ -44,7 +44,7 @@
           <span>${esc(c.name)}</span>
           <span class="pill-count">${count}</span>
         </button>`;
-      }).join(''):'<span style="font-size:13px;opacity:.75;">Crie uma sala abaixo para alternar entre turmas.</span>';
+      }).join(''):'<span style="font-size:13px;opacity:.75;">Cadastre as salas no Firestore para que apareçam aqui.</span>';
       pills.querySelectorAll('[data-switch-room]').forEach(b=>b.onclick=()=>selectClass(b.dataset.switchRoom));
     }
   }
@@ -68,7 +68,8 @@
   function selectClass(id){
     state.selected=id;
     const c=state.classes.find(c=>c.id===id);
-    el('classTitle').textContent=c?`${c.name} · Progresso dos alunos`:'Selecione uma sala';
+    const roomName=c?(c.name||c.nome||c.title||'Sala selecionada'):'';
+    el('classTitle').textContent=c?`${roomName} · Progresso dos alunos`:'Selecione uma sala';
     el('classDescription').textContent=c?'Aulas concluídas, média nos questionários e permissão no Blog dos alunos desta sala.':'Escolha uma sala para ver e matricular alunos.';
     renderClasses();
     updateSelectedRoomStats();
@@ -96,26 +97,74 @@
   function renderStudents(){
     const q=el('studentSearch').value.toLocaleLowerCase('pt-BR');
     const available=state.students.filter(s=>(s.name+' '+s.email).toLocaleLowerCase('pt-BR').includes(q));
+    const selectedCount=state.importSelection.size;
+    const bulkBtn=el('bulkEnrollStudents');
+    const bulkCount=el('bulkEnrollCount');
+    if(bulkCount)bulkCount.textContent=`(${selectedCount})`;
+    if(bulkBtn)bulkBtn.disabled=!state.selected||selectedCount===0;
     el('studentsList').innerHTML=available.length?available.map(s=>{
       const room=state.classes.find(c=>c.id===s.classId);
       const assigned=room?.name;
       const locked=!!s.classId&&!room;
-      return `<div class="student-row"><div><strong>${esc(s.name||'Aluno')}</strong><small>${esc(s.email||'')}</small><small>${esc(assigned||(locked?'Vinculado a outra sala':'Sem sala'))}</small></div><button data-uid="${esc(s.uid)}" ${(!state.selected||locked||s.classId===state.selected)?'disabled':''}>${s.classId===state.selected?'Matriculado':'Matricular na sala ativa'}</button></div>`;
+      const alreadyInSelected=s.classId===state.selected;
+      const eligible=!s.classId;
+      const checked=state.importSelection.has(s.uid);
+      return `<div class="student-row"><div><strong>${esc(s.name||'Aluno')}</strong><small>${esc(s.email||'')}</small><small>${esc(assigned||(locked?'Vinculado a outra sala':'Sem sala'))}</small><label class="student-import-check"><input type="checkbox" data-import-uid="${esc(s.uid)}" ${checked?'checked':''} ${(!state.selected||!eligible||locked||alreadyInSelected)?'disabled':''}>Selecionar para matrícula</label></div><button data-uid="${esc(s.uid)}" ${(!state.selected||locked||alreadyInSelected)?'disabled':''}>${alreadyInSelected?'Matriculado':eligible?'Matricular na sala ativa':'Transferir para sala ativa'}</button></div>`;
     }).join(''):'<div class="empty">Nenhum usuário cadastrado corresponde à busca.</div>';
+    el('studentsList').querySelectorAll('input[data-import-uid]').forEach(chk=>chk.onchange=()=>{
+      if(chk.checked)state.importSelection.add(chk.dataset.importUid);
+      else state.importSelection.delete(chk.dataset.importUid);
+      renderStudents();
+    });
     el('studentsList').querySelectorAll('button[data-uid]').forEach(btn=>btn.onclick=async()=>{
-      btn.disabled=true;try{await DB.assignStudent(btn.dataset.uid,state.selected);message('Aluno vinculado à sala com sucesso.');await refresh();}catch(e){message('Não foi possível matricular: '+e.message,true);btn.disabled=false;}
+      btn.disabled=true;try{await DB.assignStudent(btn.dataset.uid,state.selected);state.importSelection.delete(btn.dataset.uid);message('Aluno vinculado à sala com sucesso.');await refresh();}catch(e){message('Não foi possível matricular: '+e.message,true);btn.disabled=false;}
     });
   }
-  async function refresh(seedRooms=false){
+  el('selectUnassignedStudents').onclick=()=>{
+    if(!state.selected){message('Selecione uma sala antes de selecionar alunos.',true);return;}
+    state.students.filter(s=>!s.classId).forEach(s=>state.importSelection.add(s.uid));
+    renderStudents();
+    message(`${state.importSelection.size} aluno(s) selecionado(s) para matrícula.`);
+  };
+  el('bulkEnrollStudents').onclick=async()=>{
+    if(!state.selected||!state.importSelection.size)return;
+    const ids=[...state.importSelection].filter(uid=>state.students.some(s=>s.uid===uid&&!s.classId));
+    if(!ids.length){state.importSelection.clear();renderStudents();message('Não há alunos sem sala entre os selecionados.');return;}
+    const btn=el('bulkEnrollStudents');btn.disabled=true;
+    let success=0,failed=0;
+    for(const uid of ids){
+      try{await DB.assignStudent(uid,state.selected);state.importSelection.delete(uid);success++;}
+      catch(err){failed++;console.warn('[BioTech] Falha na matrícula em lote:',uid,err);}
+    }
+    message(`Matrícula em lote concluída: ${success} aluno(s) vinculado(s)${failed?`, ${failed} falha(s) — veja o Console`:''}.` ,failed>0);
+    await refresh();
+  };
+  async function refresh(){
     state.students=await DB.listStudents();
-    state.classes=seedRooms && typeof DB.ensureInitialTeacherRooms==='function'
-      ? await DB.ensureInitialTeacherRooms(p.uid,state.students)
-      : await DB.listClasses(p.uid);
+    state.importSelection=new Set([...state.importSelection].filter(uid=>state.students.some(s=>s.uid===uid&&!s.classId)));
+    state.classes=await DB.listClasses(p.uid);
     state.classes.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
     if(!state.classes.some(c=>c.id===state.selected))state.selected=state.classes[0]?.id||null;
     await loadProgress();renderClasses();selectClass(state.selected);
   }
+  const rosterToggle=el('rosterToggle');
+  const roster=el('roster');
+  const toggleRoster=()=>{
+    if(!rosterToggle||!roster)return;
+    const expanded=rosterToggle.getAttribute('aria-expanded')==='true';
+    const nextExpanded=!expanded;
+    rosterToggle.setAttribute('aria-expanded',String(nextExpanded));
+    rosterToggle.setAttribute('aria-label',nextExpanded?'Recolher lista de alunos':'Expandir lista de alunos');
+    roster.hidden=!nextExpanded;
+    const label=el('rosterToggleLabel');
+    if(label)label.textContent=nextExpanded?'Ocultar alunos':'Ver alunos';
+    const icon=rosterToggle.querySelector('i');
+    if(icon)icon.className=nextExpanded?'ti ti-chevron-up':'ti ti-chevron-down';
+  };
+  rosterToggle?.addEventListener('click',toggleRoster);
+  rosterToggle?.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRoster();}
+  });
   el('studentSearch').oninput=renderStudents;
-  el('newClassForm').onsubmit=async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;try{await DB.createClass(p.uid,el('className').value);el('className').value='';message('Sala criada com sucesso!');await refresh(false);}catch(err){message(err.message,true);}finally{btn.disabled=false;}};
-  try{await refresh(true);}catch(e){message('Não foi possível carregar as turmas. Confirme as regras e o acesso docente no Firestore: '+e.message,true);}
+  try{await refresh();}catch(e){message('Não foi possível carregar as turmas. Confirme as regras e o acesso docente no Firestore: '+e.message,true);}
 })();
