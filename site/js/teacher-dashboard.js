@@ -68,7 +68,8 @@
   function selectClass(id){
     state.selected=id;
     const c=state.classes.find(c=>c.id===id);
-    el('classTitle').textContent=c?`${c.name} · Progresso dos alunos`:'Selecione uma sala';
+    const roomName=c?(c.name||c.nome||c.title||'Sala selecionada'):'';
+    el('classTitle').textContent=c?`${roomName} · Progresso dos alunos`:'Selecione uma sala';
     el('classDescription').textContent=c?'Aulas concluídas, média nos questionários e permissão no Blog dos alunos desta sala.':'Escolha uma sala para ver e matricular alunos.';
     renderClasses();
     updateSelectedRoomStats();

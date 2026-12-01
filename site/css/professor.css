@@ -283,3 +283,75 @@ html[data-theme="dark"] .students-list .student-import-check {color:#c2e9cb}
   .students-list .student-row button {width:100%;min-width:0}
   .all-students .bulk-enroll-controls button {flex:1 1 100%;white-space:normal}
 }
+
+
+/* Botões de ações em lote e matrícula: aparência consistente com o painel. */
+body.page-professor .all-students .bulk-enroll-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+body.page-professor .all-students .bulk-enroll-controls button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid #247a4b;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #267a4c, #329261);
+  color: #fff;
+  font: 700 12.5px/1.25 'DM Sans', sans-serif;
+  letter-spacing: .01em;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(30, 105, 64, .13);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+body.page-professor .all-students .bulk-enroll-controls button.bulk-secondary {
+  background: #f1f8f3;
+  color: #236b43;
+  border-color: #b9d8c2;
+  box-shadow: none;
+}
+body.page-professor .all-students .bulk-enroll-controls button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 17px rgba(30, 105, 64, .18);
+}
+body.page-professor .all-students .bulk-enroll-controls button:focus-visible {
+  outline: 3px solid rgba(52, 153, 104, .28);
+  outline-offset: 3px;
+}
+body.page-professor .all-students .bulk-enroll-controls button:disabled {
+  background: #e8efea;
+  color: #87988c;
+  border-color: #d3ded6;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: .8;
+  transform: none;
+}
+html[data-theme="dark"] body.page-professor .all-students .bulk-enroll-controls button.bulk-secondary {
+  background: #142d20;
+  color: #c4ebcf;
+  border-color: #426b50;
+}
+html[data-theme="dark"] body.page-professor .all-students .bulk-enroll-controls button:disabled {
+  background: #1a2c21;
+  color: #819989;
+  border-color: #344c3b;
+}
+html[data-theme="dark"] body.page-professor .all-students .bulk-enroll-controls button:not(.bulk-secondary):not(:disabled) {
+  background: linear-gradient(135deg, #236b46, #2d8056);
+  color: #f4fff7;
+  border-color: #397d58;
+}
+@media (max-width: 600px) {
+  body.page-professor .all-students .bulk-enroll-controls button {
+    width: 100%;
+  }
+}

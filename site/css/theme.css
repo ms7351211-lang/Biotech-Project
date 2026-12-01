@@ -912,3 +912,165 @@ html[data-theme="dark"] #userCard .account-settings-link {
   color: #f3fbf4 !important;
   border-color: #66b884 !important;
 }
+
+
+/* =========================================================
+   BIO TECH — REFINAMENTO GLOBAL DO TEMA ESCURO
+   Harmoniza superfícies, formulários, tabelas e estados de
+   interação. A identidade verde da universidade é preservada;
+   a página parceira IoT mantém sua paleta azul em iot-theme.css?v=20261130-blue-dark.
+   ========================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bt-dark-bg: #0b1511;
+  --bt-dark-surface: #13231a;
+  --bt-dark-surface-raised: #192d21;
+  --bt-dark-border: #304a39;
+  --bt-dark-text: #edf5ee;
+  --bt-dark-muted: #b1c4b5;
+  --bt-dark-accent: #8ed5a2;
+  --bt-dark-accent-strong: #43a96d;
+}
+
+/* Campos de formulário: contraste consistente em todas as áreas. */
+html[data-theme="dark"] body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) {
+  background-color: #101f17;
+  color: var(--bt-dark-text);
+  border-color: #3a5944;
+  caret-color: var(--bt-dark-accent);
+}
+html[data-theme="dark"] body :is(input, textarea)::placeholder {
+  color: #91a99a;
+  opacity: 1;
+}
+html[data-theme="dark"] body :is(input, select, textarea):focus {
+  border-color: #75c78e;
+  outline-color: rgba(117, 199, 142, .22);
+  box-shadow: 0 0 0 3px rgba(117, 199, 142, .13);
+}
+html[data-theme="dark"] body select option {
+  background: #13231a;
+  color: #edf5ee;
+}
+html[data-theme="dark"] body input[type="checkbox"],
+html[data-theme="dark"] body input[type="radio"] {
+  accent-color: #65bd80;
+}
+
+/* Superfícies genéricas que não devem permanecer brancas no escuro. */
+html[data-theme="dark"] body :is(.modal-content, .modal-dialog, .dropdown-menu, .popover,
+  .tooltip-inner, .search-panel, .filter-panel, .empty-state, .empty,
+  .accordion-item, .accordion-content, .faq-item, .faq-answer,
+  .settings-card, .setting-card, .profile-card, .notification-card) {
+  background-color: var(--bt-dark-surface);
+  color: var(--bt-dark-text);
+  border-color: var(--bt-dark-border);
+}
+html[data-theme="dark"] body :is(.modal-header, .modal-footer, .dropdown-header,
+  .accordion-header, .faq-question) {
+  border-color: var(--bt-dark-border);
+}
+html[data-theme="dark"] body :is(.modal-content, .modal-dialog, .dropdown-menu,
+  .settings-card, .setting-card, .profile-card) {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .34);
+}
+
+/* Tabelas e blocos de conteúdo. */
+html[data-theme="dark"] body :is(table, .table, .data-table) {
+  color: var(--bt-dark-text);
+  border-color: var(--bt-dark-border);
+}
+html[data-theme="dark"] body :is(th, thead) {
+  background: #1b3023;
+  color: #eaf5ec;
+}
+html[data-theme="dark"] body :is(td, th) {
+  border-color: var(--bt-dark-border);
+}
+html[data-theme="dark"] body :is(tbody tr:nth-child(even), .table-striped tbody tr:nth-child(even)) {
+  background: rgba(255, 255, 255, .025);
+}
+html[data-theme="dark"] body :is(pre, code:not([class*="language-"]), .code-block) {
+  background: #0c1912;
+  color: #d9eadc;
+  border-color: #2b4433;
+}
+html[data-theme="dark"] body blockquote {
+  background: #172a1e;
+  border-left-color: #69bd82;
+  color: #d4e5d8;
+}
+html[data-theme="dark"] body hr {
+  border-color: var(--bt-dark-border);
+}
+
+/* Links, texto secundário e estados de interação com leitura confortável. */
+html[data-theme="dark"] body :is(.muted, .text-muted, .help-text, .form-text, .description, .subtitle) {
+  color: var(--bt-dark-muted);
+}
+html[data-theme="dark"] body a:not(.btn):not([class*="button"]) {
+  text-decoration-color: rgba(142, 213, 162, .38);
+}
+html[data-theme="dark"] body :is(button, .btn, [role="button"]):focus-visible,
+html[data-theme="dark"] body a:focus-visible {
+  outline: 3px solid rgba(142, 213, 162, .72);
+  outline-offset: 3px;
+}
+html[data-theme="dark"] body :is(button, .btn):disabled,
+html[data-theme="dark"] body [aria-disabled="true"] {
+  opacity: .58;
+  filter: saturate(.65);
+  cursor: not-allowed;
+}
+
+/* Conteúdo de aulas/artigos: evita cartões claros isolados no tema escuro. */
+html[data-theme="dark"] body.page-artigo :is(.article-section, .content-section,
+  .info-card, .note-card, .definition-card, .summary-card, .reference-card,
+  .example-card, .step-card, .topic-card, .quiz-box, .quiz-question,
+  .question-card, .answer-card) {
+  background-color: #14251b;
+  color: #dce9df;
+  border-color: #304a39;
+}
+html[data-theme="dark"] body.page-artigo :is(.article-section, .content-section,
+  .info-card, .note-card, .definition-card, .summary-card, .reference-card,
+  .example-card, .step-card, .topic-card, .quiz-box, .quiz-question,
+  .question-card, .answer-card) :is(h2, h3, h4, strong, b) {
+  color: #eff7f0;
+}
+html[data-theme="dark"] body.page-artigo :is(.article-section, .content-section,
+  .info-card, .note-card, .definition-card, .summary-card, .reference-card,
+  .example-card, .step-card, .topic-card, .quiz-box, .quiz-question,
+  .question-card, .answer-card) :is(p, li, small) {
+  color: #c1d2c5;
+}
+
+/* Blog: painel de publicação e controles com hierarquia clara. */
+html[data-theme="dark"] body.page-blog :is(.teacher-sidebar-publisher, .sidebar-publisher-form,
+  .faq-question-form, .notice-card, .notice-detail, .notice-expanded) {
+  background-color: #13231a;
+  color: #edf5ee;
+  border-color: #304a39;
+}
+html[data-theme="dark"] body.page-blog .btn-sidebar-post-toggle {
+  background: #172b20 !important;
+  color: #e8f4ea !important;
+  border-color: #3a5944 !important;
+}
+html[data-theme="dark"] body.page-blog .btn-sidebar-post-toggle:hover {
+  background: #203a2a !important;
+  border-color: #69bd82 !important;
+}
+
+/* Preferência de movimento e seleção de texto. */
+html[data-theme="dark"] body ::selection {
+  background: rgba(105, 189, 130, .34);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] body * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

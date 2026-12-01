@@ -41,3 +41,136 @@ html[data-theme="dark"] .iot-page .hero .btn-first-access { background:#9ce4ff; 
 .iot-page .btn-iot-hero { background:#d6efff; border:1px solid #d6efff; color:#104775; }
 .iot-page .btn-iot-hero:hover { background:#b9e4ff; }
 html[data-theme="dark"] .iot-page .header { background:rgba(7,22,36,.97) !important; }
+
+
+/* =========================================================
+   IoT — REFINAMENTO DO TEMA ESCURO AZUL
+   Não herda acentos verdes da BioTech: toda a interface desta
+   página parceira usa azul/ciano também no modo escuro.
+   ========================================================= */
+html[data-theme="dark"] .iot-page,
+html[data-theme="dark"] body.iot-page {
+  --paper: #071624;
+  --mist: #102b43;
+  --mist-2: #183a58;
+  --ink: #eaf5ff;
+  --ink-soft: #bfd7eb;
+  --line: #2b4c68;
+  --forest: #9bd8ff;
+  --forest-2: #78c2f2;
+  --moss: #65b7eb;
+  --leaf: #9ce4ff;
+  color: #eaf5ff;
+  background: #071624;
+}
+html[data-theme="dark"] .iot-page .header,
+html[data-theme="dark"] .iot-page .header.scrolled {
+  background: rgba(5, 20, 35, .97) !important;
+  border-bottom-color: rgba(117, 190, 235, .25) !important;
+}
+html[data-theme="dark"] .iot-page .marketing-theme-toggle,
+html[data-theme="dark"] .iot-page .theme-toggle {
+  color: #dff4ff !important;
+  background: #123653 !important;
+  border-color: #39739a !important;
+}
+html[data-theme="dark"] .iot-page .marketing-theme-toggle:hover,
+html[data-theme="dark"] .iot-page .theme-toggle:hover {
+  background: #1b4a70 !important;
+}
+html[data-theme="dark"] .iot-page .nav a,
+html[data-theme="dark"] .iot-page .nav a.active {
+  color: #d8efff !important;
+}
+html[data-theme="dark"] .iot-page .nav a:hover {
+  color: #fff !important;
+  background: rgba(95, 177, 231, .16) !important;
+}
+html[data-theme="dark"] .iot-page .header-cta,
+html[data-theme="dark"] .iot-page .small-btn,
+html[data-theme="dark"] .iot-page .submit-btn {
+  background: #17699f !important;
+  border-color: #398dc1 !important;
+  color: #f4fbff !important;
+}
+html[data-theme="dark"] .iot-page .hero {
+  background: linear-gradient(125deg, #082746 0%, #0d4777 56%, #126b9f 100%) !important;
+}
+html[data-theme="dark"] .iot-page .hero::after {
+  background: linear-gradient(125deg, rgba(3, 20, 39, .12), rgba(6, 45, 78, .16)) !important;
+}
+html[data-theme="dark"] .iot-page .hero .eyebrow {
+  color: #e4f5ff !important;
+  background: rgba(137, 205, 245, .13) !important;
+  border-color: rgba(137, 205, 245, .35) !important;
+}
+html[data-theme="dark"] .iot-page .hero .eyebrow::before,
+html[data-theme="dark"] .iot-page .hero .eyebrow i {
+  color: #9ce4ff !important;
+}
+html[data-theme="dark"] .iot-page .hero :is(h1, h2, p, .stats strong, .stats span) {
+  color: #f4faff;
+}
+html[data-theme="dark"] .iot-page .hero .hero-actions :is(.btn-first-access, .btn-light, .btn-primary) {
+  background: #9ce4ff !important;
+  border-color: #9ce4ff !important;
+  color: #08365b !important;
+  box-shadow: 0 8px 22px rgba(0, 17, 35, .18);
+}
+html[data-theme="dark"] .iot-page .hero .hero-actions :is(.btn-first-access, .btn-light, .btn-primary):hover {
+  background: #c0edff !important;
+  border-color: #c0edff !important;
+  color: #062b49 !important;
+}
+html[data-theme="dark"] .iot-page .hero .btn-outline {
+  background: rgba(8, 38, 65, .2) !important;
+  border-color: #9bd8ff !important;
+  color: #eaf7ff !important;
+}
+html[data-theme="dark"] .iot-page .hero .btn-outline:hover {
+  background: rgba(124, 199, 242, .16) !important;
+}
+html[data-theme="dark"] .iot-page .hero .hero-note {
+  background: #dff3ff !important;
+  color: #103e63 !important;
+  border: 1px solid rgba(151, 215, 249, .75) !important;
+  box-shadow: 0 14px 34px rgba(0, 13, 28, .3) !important;
+}
+html[data-theme="dark"] .iot-page .hero .hero-note strong {
+  color: #0b4e7d !important;
+}
+html[data-theme="dark"] .iot-page .hero .hero-note span {
+  color: #315c78 !important;
+}
+html[data-theme="dark"] .iot-page :is(.icon, .section-intro .eyebrow, .offer-tag, .course-card a, .offer-card a) {
+  color: #8bd2ff !important;
+}
+html[data-theme="dark"] .iot-page .offer-tag {
+  background: #153d5d !important;
+}
+html[data-theme="dark"] .iot-page :is(.course-card, .offer-card, .testimonial, .lead-form, .card) {
+  background: #102a40 !important;
+  border-color: #2a4d6a !important;
+  color: #eaf5ff !important;
+}
+html[data-theme="dark"] .iot-page :is(.course-card h3, .offer-card h3, .card h3, .section h2, .offers h2, .campus h2, .contact h2) {
+  color: #eff8ff !important;
+}
+html[data-theme="dark"] .iot-page :is(.course-card p, .offer-card p, .campus-copy > p, .contact-copy > p, .offers-sub) {
+  color: #c0d8ec !important;
+}
+html[data-theme="dark"] .iot-page :is(input, select, textarea) {
+  background: #0b2033 !important;
+  color: #eaf5ff !important;
+  border-color: #38617f !important;
+}
+html[data-theme="dark"] .iot-page :is(input, select, textarea)::placeholder {
+  color: #9dbbd2 !important;
+}
+html[data-theme="dark"] .iot-page :is(input, select, textarea):focus {
+  border-color: #80cfff !important;
+  box-shadow: 0 0 0 3px rgba(128, 207, 255, .16) !important;
+}
+html[data-theme="dark"] .iot-page :is(a, button):focus-visible {
+  outline-color: #8bd2ff !important;
+}

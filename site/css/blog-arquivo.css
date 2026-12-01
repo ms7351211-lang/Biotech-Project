@@ -389,3 +389,144 @@ html[data-theme="dark"] .teacher-sidebar-publisher { border-color: var(--border,
   }
   .blog-archive .sidebar-publisher-form textarea { min-height: 116px; }
 }
+
+
+/* Ajustes finais do painel de comunicados: mais largura e respiro lateral. */
+@media (min-width: 1100px) {
+  .blog-archive .layout {
+    width: min(100% - 64px, 1480px);
+    max-width: 1480px;
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 440px) !important;
+    column-gap: clamp(30px, 3vw, 48px) !important;
+  }
+  .blog-archive .sidebar {
+    min-width: 0;
+  }
+  .blog-archive .teacher-sidebar-publisher {
+    width: 100%;
+    padding: 22px 24px !important;
+    border-radius: 18px;
+  }
+}
+.blog-archive .teacher-sidebar-publisher {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.blog-archive .sidebar-pub-head {
+  margin-bottom: 0;
+}
+.blog-archive .btn-sidebar-post-toggle {
+  width: 100%;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font: 700 13.5px/1.2 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+.blog-archive .btn-sidebar-post-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(18, 74, 49, .10);
+}
+.blog-archive .sidebar-publisher-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 18px;
+  border-top: 1px solid var(--blog-border, #d9e5dc);
+}
+.blog-archive .sidebar-publisher-form label {
+  display: block;
+  margin: 2px 0 -4px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.blog-archive .sidebar-publisher-form input,
+.blog-archive .sidebar-publisher-form select,
+.blog-archive .sidebar-publisher-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid #cbd9d0;
+  border-radius: 11px;
+  background: #fff;
+  color: #20392c;
+  font: 400 13.5px/1.45 'DM Sans', sans-serif;
+  box-shadow: none;
+}
+.blog-archive .sidebar-publisher-form textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+.blog-archive .sidebar-publisher-form input:focus,
+.blog-archive .sidebar-publisher-form select:focus,
+.blog-archive .sidebar-publisher-form textarea:focus {
+  outline: 3px solid rgba(48, 151, 111, .15);
+  border-color: #329777;
+}
+.blog-archive .sidebar-publisher-form .publisher-author-info {
+  display: block;
+  margin: 1px 0 2px;
+  color: #68786e;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.blog-archive .sidebar-publisher-form .btn-publish-post {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 2px;
+  border: 1px solid #15543e;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #15543e, #207653);
+  color: #fff;
+  font: 700 13.5px/1.2 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.blog-archive .sidebar-publisher-form .btn-publish-post:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(21, 84, 62, .18);
+  filter: brightness(1.04);
+}
+.blog-archive .sidebar-publisher-form .btn-publish-post:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+html[data-theme="dark"] .blog-archive .sidebar-publisher-form {
+  border-top-color: #294536;
+}
+html[data-theme="dark"] .blog-archive .sidebar-publisher-form input,
+html[data-theme="dark"] .blog-archive .sidebar-publisher-form select,
+html[data-theme="dark"] .blog-archive .sidebar-publisher-form textarea {
+  background: #10251b;
+  border-color: #365743;
+  color: #e8f3eb;
+}
+html[data-theme="dark"] .blog-archive .sidebar-publisher-form input::placeholder,
+html[data-theme="dark"] .blog-archive .sidebar-publisher-form textarea::placeholder {
+  color: #a2b7a8;
+}
+html[data-theme="dark"] .blog-archive .sidebar-publisher-form .publisher-author-info {
+  color: #b1c4b6;
+}
+@media (min-width: 821px) and (max-width: 1099px) {
+  .blog-archive .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 390px) !important;
+    gap: 24px !important;
+  }
+}
+@media (max-width: 820px) {
+  .blog-archive .layout { width: min(100% - 32px, 720px); }
+  .blog-archive .teacher-sidebar-publisher { padding: 18px !important; }
+  .blog-archive .sidebar-publisher-form textarea { min-height: 120px; }
+}
