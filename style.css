@@ -425,3 +425,38 @@ textarea { height: 96px; resize: vertical; }
   transition:background .2s, border-color .2s, transform .2s;
 }
 .btn-iot-hero:hover { background:rgba(31,143,207,.38); border-color:#a5e2ff; transform:translateY(-1px); }
+
+
+/* Ajuste de layout: IoT permanece como acesso azul à página parceira,
+   ao lado de "Ver cursos" e fora do menu superior. */
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hero-primary-actions,
+.hero-secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.hero-primary-actions { width: 100%; }
+.hero-secondary-actions { width: 100%; }
+.hero-secondary-actions .btn { width: auto; }
+.btn-iot-hero {
+  min-height: 48px;
+  padding: 12px 22px;
+  border-color: rgba(118, 202, 244, .72);
+  background: rgba(23, 115, 174, .24);
+  color: #d8f1ff;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .hero-actions { width: 100%; gap: 12px; }
+  .hero-primary-actions { flex-direction: column; align-items: stretch; }
+  .hero-primary-actions .btn { width: 100%; }
+  .hero-secondary-actions { flex-direction: row; align-items: stretch; }
+  .hero-secondary-actions .btn { width: auto; }
+}

@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261201-iotnav">
 <link rel="stylesheet" href="mobile-home.css?v=20261124-2"/>
-  <link rel="stylesheet" href="marketing-responsive.css?v=20261124-contrast4">
+  <link rel="stylesheet" href="marketing-responsive.css?v=20261130-layout1">
   <script src="site/js/theme.js"></script>
 </head>
 <body>
@@ -20,7 +20,6 @@
     </a>
     <nav class="nav" id="marketingNav" aria-label="Navegação principal">
       <a href="#cursos">Cursos</a>
-      <a href="iot.html" class="nav-iot">IoT</a>
       <a href="#ofertas">Ofertas</a>
       <a href="#campus">Plataforma</a>
       <a href="#contato">Contato</a>
@@ -41,10 +40,14 @@
         <h1>A ciência que transforma a vida começa aqui</h1>
         <p>Graduações em biotecnologia, genética e bioinformática com laboratórios de ponta, professores pesquisadores e estágio garantido em parceiros do setor de saúde e agro.</p>
         <div class="hero-actions">
-          <a class="btn btn-first-access" href="site/login.html">Primeiro acesso / Entrar</a>
-          <a class="btn btn-light" href="#contato">Falar com um representante</a>
-          <a class="btn btn-outline" href="#cursos">Ver cursos</a>
-          <a class="btn btn-iot-hero" href="iot.html">IoT <span aria-hidden="true">↗</span></a>
+          <div class="hero-primary-actions">
+            <a class="btn btn-first-access" href="site/login.html">Primeiro acesso / Entrar</a>
+            <a class="btn btn-light" href="#contato">Falar com um representante</a>
+          </div>
+          <div class="hero-secondary-actions">
+            <a class="btn btn-outline" href="#cursos">Ver cursos</a>
+            <a class="btn btn-iot-hero" href="iot.html" aria-label="Conheça a empresa parceira IoT">IoT <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="stats">
           <div><strong>15 anos</strong><span>de pesquisa</span></div>

@@ -212,3 +212,74 @@ html[data-theme="dark"] #feedback{color:#8be0a4}
   text-decoration:none;transition:background .2s ease,transform .2s ease;
 }
 .btn-secondary-shortcut:hover{background:rgba(255,255,255,0.22);transform:translateY(-2px)}
+
+/* Refinamento visual: lista de alunos e botões de matrícula */
+.all-students .bulk-enroll-controls button,
+.student-row button,
+.create button,
+.btn-blog-shortcut,
+.btn-secondary-shortcut {
+  border-radius:999px;
+  min-height:40px;
+  padding:10px 17px;
+  font-weight:700;
+  letter-spacing:.01em;
+  transition:background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.all-students .bulk-enroll-controls button:not(:disabled),
+.student-row button:not(:disabled) {
+  background:linear-gradient(135deg,#267a4c,#329261);
+  border:1px solid #2b8656;
+  color:#fff;
+  box-shadow:0 3px 9px rgba(30,105,64,.12);
+}
+.all-students .bulk-enroll-controls button.bulk-secondary:not(:disabled) {
+  background:#f5fbf6; color:#236b43; border:1px solid #b7d9c0;
+  box-shadow:none;
+}
+.all-students .bulk-enroll-controls button:hover:not(:disabled),
+.student-row button:hover:not(:disabled) {
+  transform:translateY(-1px); box-shadow:0 6px 14px rgba(30,105,64,.18); filter:brightness(1.02);
+}
+.all-students .bulk-enroll-controls button:focus-visible,
+.student-row button:focus-visible,
+.student-import-check input:focus-visible {
+  outline:3px solid rgba(112,174,132,.45); outline-offset:2px;
+}
+.all-students .bulk-enroll-controls button:disabled,
+.student-row button:disabled {
+  border:1px solid #d5e6d9; background:#e8f1ea; color:#789481;
+  box-shadow:none; opacity:.72;
+}
+html[data-theme="dark"] .all-students .bulk-enroll-controls button.bulk-secondary:not(:disabled) {
+  background:#10281a;color:#a9e1b6;border-color:#477b57;
+}
+html[data-theme="dark"] .all-students .bulk-enroll-controls button:disabled,
+html[data-theme="dark"] .student-row button:disabled {
+  background:#1a3022;color:#6e9578;border-color:#2b4a34;
+}
+.students-list {
+  max-height:420px; overflow:auto; margin-top:14px; padding:0 5px 0 0;
+  border-radius:12px;
+}
+.students-list .student-row {
+  position:relative; padding:17px 12px; margin:0; border-bottom:1px solid #cfe5d4;
+  border-radius:0; background:transparent; align-items:center;
+}
+.students-list .student-row:last-child {border-bottom:0}
+.students-list .student-row:hover {background:rgba(221,241,226,.24)}
+.students-list .student-row > div:first-child {min-width:220px; flex:1 1 280px}
+.students-list .student-row strong {font-size:15px;letter-spacing:.005em;color:#1a4930}
+.students-list .student-row small {line-height:1.45}
+.students-list .student-row button {min-width:154px}
+.students-list .student-import-check {display:flex!important;gap:8px;align-items:center;margin-top:8px!important;color:#285c3c}
+.students-list .student-import-check input {width:17px;height:17px;accent-color:#2a8151}
+html[data-theme="dark"] .students-list .student-row {border-bottom-color:#2e5a3c}
+html[data-theme="dark"] .students-list .student-row:hover {background:rgba(42,91,58,.18)}
+html[data-theme="dark"] .students-list .student-row strong,
+html[data-theme="dark"] .students-list .student-import-check {color:#c2e9cb}
+@media(max-width:600px){
+  .students-list .student-row {padding:15px 8px;gap:10px}
+  .students-list .student-row button {width:100%;min-width:0}
+  .all-students .bulk-enroll-controls button {flex:1 1 100%;white-space:normal}
+}
