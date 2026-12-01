@@ -71,7 +71,7 @@ async function submit(kind){
   await BioDB.login(email,password);
   const user=await BioDB.session();
   const p=await BioDB.profile(user);
-  location.replace(p.role==='teacher'?'professor.html':'apostila.html');
+  location.replace(p.role==='teacher'?'professor.html':'sobre.html');
  }catch(e){error.textContent=explain(e);error.style.display='block';}finally{button.disabled=false;}
 }
 document.getElementById('loginBtn').onclick=()=>submit('login');
