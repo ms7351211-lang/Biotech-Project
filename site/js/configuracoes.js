@@ -11,7 +11,7 @@
   return err?.message||'Não foi possível salvar. Tente novamente.';
  }
  const db=window.BioDB,p=window.BioProfile;
- if(!db||!p){location.replace('sobre.html');return;}
+ if(!db||!p){location.replace('apostila.html');return;}
 if(p.role==='teacher'){
   const brandLink=get('confBrandLink');if(brandLink)brandLink.href='professor.html';
   const roleBadge=get('settingsRoleBadge');if(roleBadge)roleBadge.textContent='Docente · Biotecnologia';
