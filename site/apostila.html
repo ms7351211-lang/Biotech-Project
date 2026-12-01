@@ -18,7 +18,7 @@
 <link href="css/unificado-responsivo.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
 <link href="css/tipografia-padronizada.css" rel="stylesheet"/>
 <style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script type="module" src="js/app-bootstrap.js?v=20261130-v12"></script><link rel="stylesheet" href="css/cloud-status-fix.css?v=20261112-2"><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-2"/>
-<link rel="stylesheet" href="css/header-aluno-unificado.css?v=20261130-v12"/>
+<link rel="stylesheet" href="css/header-aluno-unificado.css?v=20261130-v17"/>
 </head>
 <body class="page-apostila">
 <!-- HEADER / NAVBAR -->
@@ -31,6 +31,7 @@
 <li><a class="active" href="apostila.html">Apostila</a></li>
 <li><a href="blog.html">Blog</a></li>
 <li><a href="dimensao.html">Dimensão 360</a></li>
+<li class="mobile-settings-entry"><a href="configuracoes.html">Configurações da conta</a></li>
 
 </ul>
 <!-- PERFIL DO USUÁRIO -->
@@ -90,16 +91,26 @@
 <!-- ===== SEÇÃO AULAS ===== -->
 <section class="aulas-section">
 <h2 class="aulas-titulo">Aulas</h2>
-<!-- FILTRO DE SALAS -->
-<div class="modulo-select-area filtro-salas-area">
-  <span class="assunto-label">Filtrar aulas</span>
+<!-- SELETOR DE MÓDULOS -->
+<div class="modulo-select-area filtro-modulos-area">
+  <span class="assunto-label">Selecionar módulo</span>
   <div class="custom-select" id="customSelect">
     <button class="select-button" id="selectButton" type="button" aria-hidden="true" tabindex="-1">
-      <span id="moduloSelecionado">Sala 1</span>
+      <span id="moduloSelecionado">Módulo 1</span>
     </button>
-    <div class="select-options filtro-salas" id="selectOptions" role="group" aria-label="Filtrar aulas por sala">
-      <button class="option active" type="button" data-modulo="1">Sala 1</button>
-      <button class="option" type="button" data-modulo="2">Sala 2</button>
+    <div class="select-options filtro-modulos" id="selectOptions" role="group" aria-label="Selecionar módulo da apostila">
+      <button class="option active" type="button" data-modulo="1">Módulo 1</button>
+      <button class="option" type="button" data-modulo="2">Módulo 2</button>
+      <button class="option" type="button" data-modulo="3">Módulo 3</button>
+      <button class="option" type="button" data-modulo="4">Módulo 4</button>
+      <button class="option" type="button" data-modulo="5">Módulo 5</button>
+      <button class="option" type="button" data-modulo="6">Módulo 6</button>
+      <button class="option" type="button" data-modulo="7">Módulo 7</button>
+      <button class="option" type="button" data-modulo="8">Módulo 8</button>
+      <button class="option" type="button" data-modulo="9">Módulo 9</button>
+      <button class="option" type="button" data-modulo="10">Módulo 10</button>
+      <button class="option" type="button" data-modulo="11">Módulo 11</button>
+      <button class="option" type="button" data-modulo="12">Módulo 12</button>
     </div>
   </div>
 </div>
@@ -137,8 +148,8 @@
 <a class="btn-download" id="btnPdfComplementar" href="pdfs/dna-rna-transcricao.pdf" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
 Baixar Material PDF
 </a>
-<button class="btn-download" type="button" onclick="baixarApostila('raciocinio-cientifico')" style="opacity:0.9;">
-Apostila Resumida
+<button class="btn-download" type="button" onclick="baixarApostila('raciocinio-cientifico')" style="opacity:0.95;">
+Baixar Apostila Completa
 </button>
 </div>
 <p class="dimensao-status" id="dimensaoStatus"></p>
