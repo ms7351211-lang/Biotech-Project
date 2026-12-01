@@ -116,6 +116,27 @@
     await loadProgress();renderClasses();selectClass(state.selected);
   }
   el('studentSearch').oninput=renderStudents;
-  el('newClassForm').onsubmit=async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;try{await DB.createClass(p.uid,el('className').value);el('className').value='';message('Sala criada com sucesso!');await refresh(false);}catch(err){message(err.message,true);}finally{btn.disabled=false;}};
+  el('newClassForm').onsubmit=async e=>{
+    e.preventDefault();
+    const btn=e.currentTarget.querySelector('button');
+    const name=el('className').value;
+    btn.disabled=true;
+    btn.textContent='Criando…';
+    message('');
+    try{
+      const createdId=await DB.createClass(p.uid,name);
+      el('className').value='';
+      await refresh(false);
+      state.selected=createdId;
+      selectClass(createdId);
+      message('Sala criada e confirmada no Firestore.');
+    }catch(err){
+      console.error('[BioTech] Erro ao criar sala:',err);
+      message(err.message||'Falha ao criar sala. Veja o console para detalhes.',true);
+    }finally{
+      btn.disabled=false;
+      btn.textContent='Criar';
+    }
+  };
   try{await refresh(true);}catch(e){message('Não foi possível carregar as turmas. Confirme as regras e o acesso docente no Firestore: '+e.message,true);}
 })();

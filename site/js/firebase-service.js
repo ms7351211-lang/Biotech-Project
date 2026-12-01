@@ -109,9 +109,24 @@ export async function listStudents(){
   return snap.docs.filter(d=>d.data()?.role==='student').map(d=>({uid:d.id,...d.data()}));
 }
 export async function createClass(teacherId,name){
-  const label=name.trim();if(!label||label.length>80)throw Error('Use um nome de sala entre 1 e 80 caracteres.');
-  const ref=await addDoc(collection(db,'classes'),{name:label,teacherId,createdAt:serverTimestamp()});
-  return ref.id;
+  const label=String(name||'').trim();
+  if(!label||label.length>80)throw Error('Use um nome de sala entre 1 e 80 caracteres.');
+  const user=signedUser();
+  if(!user)throw Error('Sua sessão expirou. Entre novamente como professor.');
+  if(user.uid!==teacherId)throw Error('A conta docente não corresponde à sessão atual.');
+  const access=await getDoc(doc(db,'teacherAccess',user.uid));
+  if(!access.exists()||access.data()?.active!==true)throw Error('Seu acesso docente não está ativo no Firestore (teacherAccess). Peça à administração para ativá-lo.');
+  try{
+    const ref=await addDoc(collection(db,'classes'),{name:label,teacherId:user.uid,createdAt:serverTimestamp()});
+    const check=await getDoc(doc(db,'classes',ref.id));
+    if(!check.exists())throw Error('O Firestore não confirmou a criação da sala.');
+    return ref.id;
+  }catch(err){
+    console.error('[BioTech] Falha ao criar sala no Firestore:',err.code||'',err.message||err);
+    if(err.code==='permission-denied')throw Error('Permissão negada pelo Firestore. Confira se as regras foram publicadas e se teacherAccess/'+user.uid+' está com active: true.');
+    if(err.code==='unavailable')throw Error('Firestore indisponível no momento. Verifique a conexão e tente novamente.');
+    throw err;
+  }
 }
 
 export async function ensureInitialTeacherRooms(teacherId){
