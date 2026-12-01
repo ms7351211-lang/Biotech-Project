@@ -9,20 +9,19 @@
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/>
-  <link href="css/theme.css" rel="stylesheet"/>
+  <link href="css/theme.css?v=20261201-buttonfix" rel="stylesheet"/>
   <link href="css/unificado-responsivo.css" rel="stylesheet"/>
-  <link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/>
   <link href="css/mobile-fix.css?v=20261124-compact3" rel="stylesheet"/>
-  <link href="css/professor.css?v=20261129-v6" rel="stylesheet"/>
+  <link href="css/professor.css?v=20261202-roster-accordion2" rel="stylesheet"/>
   <style>.auth-loading body{visibility:hidden}</style>
   <script>document.documentElement.classList.add('auth-loading')</script>
-  <script type="module" src="js/app-bootstrap.js?v=20261129-v6"></script>
+  <script type="module" src="js/app-bootstrap.js?v=20261201-bulk-enroll"></script>
+<link rel="stylesheet" href="css/header-aluno-unificado.css?v=20261130-v17"/>
 </head>
 <body class="page-professor">
 
 <nav id="navbar">
   <a class="nav-logo" href="professor.html">
-    <div class="nav-logo-icon"></div>
     <div class="nav-logo-text">BioTech <span>University</span></div>
   </a>
   <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button">
@@ -74,7 +73,7 @@
       <p>Troque entre suas salas para monitorar alunos já cadastrados, acompanhar o progresso de cada um e publicar artigos no Blog.</p>
     </div>
     <div class="prof-hero-actions">
-      <a href="blog.html" class="btn-blog-shortcut">Criar artigo no Blog</a>
+      <a href="blog.html" class="btn-secondary-shortcut">Blog &amp; Artigos</a>
       <a href="alunos.html" class="btn-secondary-shortcut">Ver Alunos da Sala</a>
     </div>
   </section>
@@ -117,24 +116,24 @@
       <div class="panel-title">
         <div>
           <h2>Suas Salas</h2>
-          <p>Duas salas iniciais são preparadas automaticamente; crie novas ou clique para alternar.</p>
+          <p>Salas cadastradas no Firestore. Clique em uma sala para alternar e gerenciar alunos.</p>
         </div>
       </div>
-      <form id="newClassForm" class="create">
-        <input id="className" placeholder="Ex.: Sala 3 — Genética" maxlength="80" required aria-label="Nome da nova sala">
-        <button type="submit">Criar</button>
-      </form>
       <div id="classesList" class="classes-list"></div>
     </section>
 
     <section class="panel">
-      <div class="panel-title">
-        <div>
-          <h2 id="classTitle">Selecione uma sala</h2>
-          <p id="classDescription">Progresso individual dos alunos cadastrados nesta sala.</p>
+      <div class="panel-title roster-panel-title">
+        <div class="roster-heading-toggle" id="rosterToggle" role="button" tabindex="0"
+             aria-controls="roster" aria-expanded="false" aria-label="Expandir lista de alunos">
+          <div class="roster-heading-copy">
+            <h2 id="classTitle">Selecione uma sala</h2>
+            <p id="classDescription">Progresso individual dos alunos cadastrados nesta sala.</p>
+          </div>
+          <span class="roster-heading-action"><span id="rosterToggleLabel">Ver alunos</span><i class="ti ti-chevron-down" aria-hidden="true"></i></span>
         </div>
       </div>
-      <div id="roster" class="roster"></div>
+      <div id="roster" class="roster" hidden></div>
     </section>
   </div>
 
@@ -145,6 +144,10 @@
         <p>Vincule contas já existentes no banco de dados à sala selecionada no momento.</p>
       </div>
     </div>
+    <div class="bulk-enroll-controls">
+      <button type="button" id="selectUnassignedStudents" class="bulk-secondary">Selecionar todos sem sala</button>
+      <button type="button" id="bulkEnrollStudents" disabled>Matricular selecionados <span id="bulkEnrollCount">(0)</span></button>
+    </div>
     <label for="studentSearch">Buscar aluno pelo nome ou e-mail</label>
     <input id="studentSearch" placeholder="Buscar aluno cadastrado…" autocomplete="off">
     <div id="studentsList" class="students-list"></div>
@@ -153,7 +156,7 @@
   <div id="feedback" role="status" aria-live="polite"></div>
 </main>
 
-<script type="biotech" src="js/teacher-dashboard.js?v=20261129-v6"></script>
+<script type="text/biotech" src="js/teacher-dashboard.js?v=20261202-roster-accordion2"></script>
 <script defer src="js/menu-responsivo.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -168,5 +171,40 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<div class="footer-logo">
+<div class="footer-logo-icon"><i class="ti ti-leaf"></i></div>
+<span class="footer-logo-text">BioTech <span>University</span></span>
+</div>
+<p class="footer-tagline">Biotecnologia com propósito. Desenvolvendo soluções biológicas que regeneram o planeta e transformam a agricultura.</p>
+</div>
+<div class="footer-col">
+<h5>Navegação</h5>
+<a href="sobre.html">Sobre</a>
+<a href="apostila.html">Apostila</a>
+<a href="blog.html">Blog</a>
+<a href="contato.html">Contato</a>
+</div>
+<div class="footer-col">
+<h5>Soluções</h5>
+<a href="#">Bioinsumos</a>
+<a href="#">Biopesticidas</a>
+<a href="#">Restauração</a>
+<a href="#">Pesquisa &amp; Dev</a>
+</div>
+<div class="footer-col">
+<h5>Contato</h5>
+<a href="tel:1198826-8746">1198826-8746</a>
+<span>Diadema, SP — Brasil</span>
+<a href="#" rel="noopener" target="_blank">Instagram</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 BioTech University. Todos os direitos reservados.</span>
+<span>Feito com <i class="ti ti-leaf"></i> no Brasil</span>
+</div>
+</footer>
 </body>
 </html>

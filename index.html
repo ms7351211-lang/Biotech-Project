@@ -7,22 +7,15 @@
   <title>BioTech University</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261201-iotnav">
 <link rel="stylesheet" href="mobile-home.css?v=20261124-2"/>
-  <link rel="stylesheet" href="marketing-responsive.css?v=20261124-contrast4">
+  <link rel="stylesheet" href="marketing-responsive.css?v=20261201-buttonfix">
   <script src="site/js/theme.js"></script>
 </head>
 <body>
   <header class="header" id="topo">
     <a class="brand" href="#topo" aria-label="BioTech University - início">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 70 48" role="img">
-          <path d="M7 34C17 26 31 22 47 23c8 1 13 3 17 7-12-1-22 1-31 7-8 5-16 5-26 1Z" fill="currentColor"/>
-          <path d="M14 30c8-10 19-15 33-17M24 27c1-9 1-15 0-21M36 24c4-9 7-13 12-17M48 24c5-6 8-8 12-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="24" cy="7" r="2" fill="currentColor"/><circle cx="48" cy="7" r="2" fill="currentColor"/><circle cx="60" cy="13" r="2" fill="currentColor"/>
-        </svg>
-      </span>
       <span class="brand-text"><strong>BioTech</strong><small>University</small></span>
     </a>
     <nav class="nav" id="marketingNav" aria-label="Navegação principal">
@@ -47,9 +40,14 @@
         <h1>A ciência que transforma a vida começa aqui</h1>
         <p>Graduações em biotecnologia, genética e bioinformática com laboratórios de ponta, professores pesquisadores e estágio garantido em parceiros do setor de saúde e agro.</p>
         <div class="hero-actions">
-          <a class="btn btn-first-access" href="site/login.html">Primeiro acesso / Entrar</a>
-          <a class="btn btn-light" href="#contato">Falar com um representante</a>
-          <a class="btn btn-outline" href="#cursos">Ver cursos</a>
+          <div class="hero-primary-actions">
+            <a class="btn btn-first-access" href="site/login.html">Primeiro acesso / Entrar</a>
+            <a class="btn btn-light" href="#contato">Falar com um representante</a>
+          </div>
+          <div class="hero-secondary-actions">
+            <a class="btn btn-outline" href="#cursos">Ver cursos</a>
+            <a class="btn btn-iot-hero" href="iot.html" aria-label="Conheça a empresa parceira IoT">IoT <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="stats">
           <div><strong>15 anos</strong><span>de pesquisa</span></div>
@@ -78,8 +76,8 @@
         <h2>Vantagens para começar agora</h2>
         <p class="offers-sub">Ofertas válidas para quem entra neste semestre.</p>
         <div class="offer-grid">
-          <article class="card offer-card"><div class="offer-tag">Até 40%</div><h3>Bolsa Bootech</h3><p>Ganhe até <b>40% de desconto</b> nas mensalidades para novos alunos.</p><button class="small-btn" data-action="bolsa">Quero minha bolsa</button></article>
-          <article class="card offer-card"><div class="offer-tag">20% off</div><h3>Indicou, ganhou!</h3><p>Indique um amigo para estudar na Bootech e ganhe <b>20% de desconto</b> na próxima mensalidade.</p><ul class="checks"><li>Você indica</li><li>Seu amigo se matricula</li><li>Os dois ganham benefício</li></ul><button class="small-btn pale" data-action="indicar">Indicar um amigo</button></article>
+          <article class="card offer-card"><div class="offer-tag">Até 40%</div><h3>Bolsa BioTech</h3><p>Ganhe até <b>40% de desconto</b> nas mensalidades para novos alunos.</p><button class="small-btn" data-action="bolsa">Quero minha bolsa</button></article>
+          <article class="card offer-card"><div class="offer-tag">20% off</div><h3>Indicou, ganhou!</h3><p>Indique um amigo para estudar na BioTech e ganhe <b>20% de desconto</b> na próxima mensalidade.</p><ul class="checks"><li>Você indica</li><li>Seu amigo se matricula</li><li>Os dois ganham benefício</li></ul><button class="small-btn pale" data-action="indicar">Indicar um amigo</button></article>
         </div>
       </div>
     </section>

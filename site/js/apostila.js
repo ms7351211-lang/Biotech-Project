@@ -1775,7 +1775,8 @@ const aulasTrack = document.getElementById("aulasTrack");
 // ==========================================
 
 selectButton.addEventListener("click", function () {
-    customSelect.classList.toggle("open");
+    const aberto = customSelect.classList.toggle("open");
+    selectButton.setAttribute("aria-expanded", String(aberto));
 });
 
 
@@ -1818,14 +1819,13 @@ document.querySelectorAll(".option").forEach(function (option) {
 
     option.addEventListener("click", function () {
 
-        const numeroModulo = this.dataset.modulo;
-        if (typeof aulaLiberada === 'function' && !aulaLiberada(numeroModulo, 0)) {
-            avisarAulaBloqueada(); return;
+        const numeroModulo = Number(this.dataset.modulo);
+        if (!moduloDaApostilaLiberado(numeroModulo)) {
+            avisarModuloApostilaBloqueado(numeroModulo); return;
         }
 
         // Atualiza texto
-        moduloSelecionado.textContent =
-            modulos[numeroModulo].nome;
+        moduloSelecionado.textContent = modulos[numeroModulo]?.nome || `Módulo ${numeroModulo}`;
 
 
         // Remove ativo dos outros
@@ -1842,6 +1842,7 @@ document.querySelectorAll(".option").forEach(function (option) {
 
         // Fecha menu
         customSelect.classList.remove("open");
+        selectButton.setAttribute("aria-expanded", "false");
 
 
         // Carrega aulas
@@ -1865,6 +1866,7 @@ document.addEventListener("click", function (event) {
     if (!customSelect.contains(event.target)) {
 
         customSelect.classList.remove("open");
+        selectButton.setAttribute("aria-expanded", "false");
 
     }
 
@@ -2127,6 +2129,55 @@ const apostilasData = {
     }
 };
 
+
+// Conteúdo ampliado para a apostila exportada: objetivos, aplicações,
+// estudo de caso, atividade orientada, glossário e síntese por disciplina.
+const complementosApostila = {
+    'raciocinio-cientifico': {
+        objetivos: ['Diferenciar observação, hipótese, experimento, resultado e conclusão.', 'Reconhecer variáveis independentes, dependentes e fatores de controle.', 'Interpretar resultados sem confundir associação com causalidade.', 'Avaliar a clareza e a possibilidade de reprodução de um procedimento.'],
+        aplicacaoTitulo: 'Exemplo aplicado: avaliação de um meio de cultura',
+        aplicacao: 'Uma equipe compara o crescimento de microrganismos em dois meios de cultura. Para que a comparação seja válida, deve manter condições equivalentes de temperatura, tempo de incubação, volume e quantidade inicial de amostra. A composição do meio é a variável modificada; o crescimento observado é a resposta medida.',
+        caso: 'Ao observar maior crescimento em um dos meios, a equipe não deve concluir imediatamente que um único componente foi responsável. É necessário conferir o desenho experimental, as repetições, possíveis fontes de erro e a variação entre amostras.',
+        atividade: ['Escreva uma pergunta de pesquisa que possa ser testada.', 'Formule uma hipótese e uma hipótese nula para essa pergunta.', 'Identifique a variável independente, a dependente e três condições que precisam ser controladas.', 'Explique que resultado faria você rever a hipótese inicial.'],
+        glossario: [['Hipótese', 'Explicação provisória que pode ser testada por observações ou experimentos.'], ['Reprodutibilidade', 'Possibilidade de obter resultados compatíveis ao repetir um estudo com procedimentos equivalentes.'], ['Amostra', 'Parte do conjunto estudado que é efetivamente analisada.'], ['Viés', 'Fator sistemático que pode distorcer a coleta, a análise ou a interpretação dos dados.']],
+        sintese: 'O raciocínio científico exige perguntas claras, métodos transparentes, controle de variáveis e interpretação cuidadosa. Uma conclusão deve ser proporcional às evidências obtidas.'
+    },
+    'producao-cientifica': {
+        objetivos: ['Reconhecer a função das seções de um artigo científico.', 'Distinguir fontes primárias, revisões e materiais de divulgação.', 'Compreender a avaliação por pares e seus limites.', 'Identificar práticas de autoria, citação e integridade acadêmica.'],
+        aplicacaoTitulo: 'Exemplo aplicado: organização de um artigo experimental',
+        aplicacao: 'Em um estudo que avalia uma enzima de interesse industrial, a introdução apresenta o problema e a justificativa; os métodos descrevem amostras, condições e análises; os resultados mostram os dados; e a discussão interpreta os achados em relação à pergunta inicial e à literatura consultada.',
+        caso: 'Imagine que um manuscrito apresente apenas os resultados mais favoráveis e omita medições que não confirmaram a hipótese. Essa seleção compromete a transparência. O relato científico deve representar os procedimentos e resultados de maneira fiel, inclusive limitações e resultados inesperados.',
+        atividade: ['Escolha um tema de biotecnologia e escreva uma pergunta de pesquisa.', 'Redija um objetivo geral que responda diretamente à pergunta.', 'Liste as informações que não poderiam faltar na seção de métodos.', 'Explique por que citar a fonte de uma ideia ou dado é indispensável.'],
+        glossario: [['IMRaD', 'Organização frequente de artigos em Introdução, Métodos, Resultados e Discussão.'], ['Revisão por pares', 'Avaliação crítica de um manuscrito por especialistas da área.'], ['Fonte primária', 'Publicação que apresenta diretamente dados ou resultados originais de pesquisa.'], ['Integridade científica', 'Compromisso com honestidade, transparência, responsabilidade e rigor na pesquisa.']],
+        sintese: 'A produção científica comunica conhecimento de forma verificável. Estrutura, referências adequadas, descrição metodológica e integridade são essenciais para que outras pessoas avaliem e compreendam uma pesquisa.'
+    },
+    'bioetica-direitos-humanos': {
+        objetivos: ['Explicar autonomia, beneficência, não maleficência e justiça.', 'Compreender a finalidade do consentimento livre e esclarecido.', 'Reconhecer a importância da privacidade e da proteção de dados.', 'Analisar dilemas éticos sem reduzir decisões complexas a respostas simples.'],
+        aplicacaoTitulo: 'Exemplo aplicado: pesquisa com amostras biológicas',
+        aplicacao: 'Uma pesquisa pode utilizar amostras biológicas humanas para investigar características celulares. Antes da participação, as pessoas devem receber informações compreensíveis sobre finalidade, procedimentos, possíveis riscos, uso futuro das amostras, confidencialidade e formas de contato com a equipe responsável.',
+        caso: 'Se uma equipe desejar reutilizar amostras para uma pergunta diferente da inicialmente apresentada, deverá verificar se essa utilização está coberta pelo consentimento e pelas aprovações éticas aplicáveis. A conveniência científica não substitui os direitos dos participantes.',
+        atividade: ['Identifique quais informações precisam ser explicadas antes de solicitar consentimento.', 'Relacione uma decisão do estudo a cada um dos quatro princípios bioéticos.', 'Aponte dois cuidados para proteger a identidade dos participantes.', 'Explique como uma equipe pode agir quando os benefícios esperados e os riscos entram em conflito.'],
+        glossario: [['Autonomia', 'Respeito à capacidade de a pessoa decidir de forma livre e informada.'], ['Beneficência', 'Dever de buscar benefícios e promover o bem-estar.'], ['Não maleficência', 'Dever de evitar ou reduzir danos injustificados.'], ['Justiça', 'Distribuição equitativa de benefícios, riscos e oportunidades.'], ['Confidencialidade', 'Proteção das informações obtidas durante a pesquisa.']],
+        sintese: 'A bioética orienta decisões responsáveis em pesquisa e assistência. O avanço científico deve respeitar dignidade, direitos, privacidade, participação voluntária e distribuição justa de riscos e benefícios.'
+    },
+    'morfologia-humana': {
+        objetivos: ['Relacionar células, tecidos, órgãos e sistemas do corpo humano.', 'Diferenciar os quatro tecidos fundamentais.', 'Utilizar planos anatômicos para descrever posições e cortes.', 'Relacionar estrutura e função na manutenção da homeostase.'],
+        aplicacaoTitulo: 'Exemplo aplicado: análise de uma amostra de tecido',
+        aplicacao: 'Na observação microscópica de uma amostra, a organização das células, a quantidade de matriz extracelular e a disposição das fibras ajudam a reconhecer características de um tecido. A interpretação deve considerar a região de origem, a preparação da lâmina e o aumento utilizado.',
+        caso: 'Ao comparar uma amostra de tecido epitelial com uma de tecido conjuntivo, observe que o epitélio apresenta células próximas e pouca matriz extracelular, enquanto o conjuntivo costuma apresentar maior quantidade de matriz e diferentes fibras. A forma acompanha a função, mas há variações entre os tipos de tecido.',
+        atividade: ['Monte uma tabela com os quatro tecidos fundamentais e suas funções gerais.', 'Descreva a diferença entre os planos sagital, frontal e transversal.', 'Explique como os sistemas nervoso e endócrino participam da homeostase.', 'Escolha um órgão e relacione pelo menos dois tecidos presentes nele.'],
+        glossario: [['Epitélio', 'Tecido que reveste superfícies e cavidades e também forma glândulas.'], ['Tecido conjuntivo', 'Grupo de tecidos com funções de sustentação, preenchimento, transporte ou defesa.'], ['Homeostase', 'Manutenção de condições internas dentro de limites compatíveis com o funcionamento do organismo.'], ['Plano anatômico', 'Referência imaginária utilizada para orientar cortes e descrever regiões do corpo.']],
+        sintese: 'A morfologia humana relaciona forma e função em diferentes níveis de organização. Compreender células, tecidos e planos anatômicos permite interpretar a estrutura dos órgãos e a integração dos sistemas.'
+    }
+};
+
+function montarSecaoLista(titulo, itens) {
+    return `<section class="pdf-section"><h2>${titulo}</h2><ol>${itens.map(item => `<li>${item}</li>`).join('')}</ol></section>`;
+}
+function montarGlossario(itens) {
+    return `<section class="pdf-section"><h2>Glossário essencial</h2><table style="width:100%;border-collapse:collapse;font-size:10.5pt;"><tbody>${itens.map(([termo, definicao]) => `<tr><th style="width:28%;text-align:left;vertical-align:top;padding:8px;border:1px solid #d7e4dc;background:#eef6f0;">${termo}</th><td style="padding:8px;border:1px solid #d7e4dc;">${definicao}</td></tr>`).join('')}</tbody></table></section>`;
+}
+
 // Função para construir o HTML temporário e acionar a impressão em PDF
 function baixarApostila(idModulo) {
     const dados = apostilasData[idModulo];
@@ -2136,7 +2187,17 @@ function baixarApostila(idModulo) {
     container.style.padding = '30px';
     container.style.fontFamily = 'Arial, sans-serif';
     container.style.color = '#333';
-    container.style.lineHeight = '1.6';
+    container.style.lineHeight = '1.65';
+    container.style.maxWidth = '780px';
+    container.style.margin = '0 auto';
+    const estilosPdf = `<style>
+      .pdf-section { margin: 24px 0; page-break-inside: avoid; }
+      .pdf-section h2, .pdf-sintese h2 { color: #1b5b43; font-size: 17px; margin: 0 0 10px; border-bottom: 1px solid #d5e6da; padding-bottom: 6px; }
+      .pdf-section h3 { color: #286b50; font-size: 13px; margin: 16px 0 6px; }
+      .pdf-section p, .pdf-sintese p { margin: 7px 0; text-align: justify; }
+      .pdf-section li { margin: 6px 0; padding-left: 3px; }
+      .pdf-sintese { margin-top: 24px; padding: 16px; background: #edf6ef; border-left: 4px solid #2d8b62; border-radius: 6px; page-break-inside: avoid; }
+    </style>`;
 
     let questoesHTML = '';
     dados.questoes.forEach(q => {
@@ -2151,14 +2212,38 @@ function baixarApostila(idModulo) {
     });
 
     container.innerHTML = `
+    ${estilosPdf}
     <h1 style="text-align: center; color: #1a5276; border-bottom: 2px solid #1a5276; padding-bottom: 10px;">${dados.titulo}</h1>
     
-    <div style="margin-top: 20px;">
+    <div style="text-align:center;color:#61736a;font-size:10pt;margin:8px 0 22px;">BioTech University · Material de apoio didático</div>
+    <section class="pdf-section">
+      <h2>Conteúdo teórico</h2>
       ${dados.teoria}
-    </div>
+    </section>
     
     <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ccc;">
     
+    ${(() => {
+        const c = complementosApostila[idModulo];
+        if (!c) return '';
+        return `
+          <section class="pdf-section">
+            <h2>Objetivos de aprendizagem</h2>
+            <ul>${c.objetivos.map(item => `<li>${item}</li>`).join('')}</ul>
+          </section>
+          <section class="pdf-section">
+            <h2>${c.aplicacaoTitulo}</h2>
+            <p>${c.aplicacao}</p>
+            <h3>Estudo de caso</h3>
+            <p>${c.caso}</p>
+          </section>
+          ${montarSecaoLista('Atividade orientada', c.atividade)}
+          ${montarGlossario(c.glossario)}
+          <section class="pdf-sintese"><h2>Síntese do conteúdo</h2><p>${c.sintese}</p></section>`;
+    })()}
+
+    <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ccc;">
+
     <h2 style="color: #1a5276;">Exercícios de Fixação</h2>
     ${questoesHTML}
     
@@ -2169,10 +2254,11 @@ function baixarApostila(idModulo) {
   `;
 
     const config = {
-        margin: 10,
-        filename: `${idModulo}-apostila.pdf`,
+        margin: [14, 13, 16, 13],
+        filename: `${idModulo}-apostila-completa.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
     };
 
@@ -2555,15 +2641,23 @@ function atualizarBotaoConcluirAula() {
         : `<i class="fas fa-clipboard-check"></i> ${concluidos}/4 questionários concluídos nesta aula. Complete os quatro para liberar a próxima aula.`;
 }
 
+function moduloDaApostilaLiberado(modulo) {
+    modulo = Number(modulo);
+    if (!modulos[modulo]) return false;
+    if (modulo === 1) return true;
+    const anterior = modulos[modulo - 1];
+    if (!anterior || !anterior.aulas || !anterior.aulas.length) return false;
+    return anterior.aulas.every((_, indice) => aulaEstaConcluida(modulo - 1, indice));
+}
 function aulaLiberada(modulo, indice) {
     modulo = Number(modulo);
     indice = Number(indice);
     if (!modulos[modulo] || indice < 0 || indice >= modulos[modulo].aulas.length) return false;
-    if (indice === 0) {
-        if (modulo === 1) return true;
-        const anterior = modulos[modulo - 1];
-        return !!anterior && anterior.aulas.every((_, i) => aulaEstaConcluida(modulo - 1, i));
-    }
+    // O primeiro módulo começa liberado. Os seguintes só abrem quando todas
+    // as aulas do módulo anterior estiverem concluídas; dentro do módulo,
+    // as aulas seguem a liberação sequencial original.
+    if (!moduloDaApostilaLiberado(modulo)) return false;
+    if (indice === 0) return true;
     return aulaEstaConcluida(modulo, indice - 1);
 }
 function atualizarEstadoAulas() {
@@ -2574,13 +2668,18 @@ function atualizarEstadoAulas() {
         card.title = liberada ? 'Abrir aula' : 'Conclua os quatro questionários da aula anterior';
     });
     document.querySelectorAll('.option[data-modulo]').forEach(option => {
-        const liberado = aulaLiberada(option.dataset.modulo, 0);
+        const liberado = moduloDaApostilaLiberado(option.dataset.modulo);
         option.classList.toggle('modulo-bloqueado', !liberado);
         option.setAttribute('aria-disabled', String(!liberado));
+        option.disabled = !liberado;
     });
 }
 function avisarAulaBloqueada() {
     alert('Conclua os quatro questionários da aula anterior para liberar esta aula.');
+}
+function avisarModuloApostilaBloqueado(modulo) {
+    const anterior = Number(modulo) - 1;
+    alert(`Conclua todas as aulas do Módulo ${anterior} para desbloquear o Módulo ${modulo}.`);
 }
 
 function marcarAulasConcluidasNaEsteira() {

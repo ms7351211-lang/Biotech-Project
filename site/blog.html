@@ -9,19 +9,19 @@
 <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/>
 <link href="css/blog.css" rel="stylesheet"/>
 <link href="css/blog-learning.css?v=20261112-2" rel="stylesheet"/>
-<link href="css/theme.css" rel="stylesheet"/>
+<link href="css/theme.css?v=20261201-buttonfix" rel="stylesheet"/>
 <script src="js/auth-guard.js" type="text/biotech"></script>
 <link href="chatbot.css?v=20261124-3" rel="stylesheet"/>
 <link href="css/unificado-responsivo.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
 <link href="css/tipografia-padronizada.css" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script src="js/app-bootstrap.js?v=20261124-account1" type="module"></script><link href="css/cloud-status-fix.css?v=20261112-2" rel="stylesheet"/><link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/><link href="css/blog-arquivo.css?v=20261112-1" rel="stylesheet"/><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-dark3"/>
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script src="js/app-bootstrap.js?v=20261130-v12" type="module"></script><link href="css/cloud-status-fix.css?v=20261112-2" rel="stylesheet"/><link href="css/header-aluno-unificado.css?v=20261130-v17" rel="stylesheet"/><link href="css/blog-arquivo.css?v=20261202-publisher-modal2" rel="stylesheet"/><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-dark3"/>
 </head>
 <body class="page-blog">
 <!-- NAVBAR -->
 <nav id="navbar">
 <a class="nav-logo" href="sobre.html">
-<div class="nav-logo-icon"></div>
+<div class="nav-logo-icon">🌿</div>
 <div class="nav-logo-text">BioTech <span>University</span></div>
 </a>
 <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button"><span></span><span></span><span></span></button><ul class="nav-links" id="menu-principal">
@@ -50,6 +50,10 @@
 <span class="user-card-value" id="userCardCourse">Biotecnologia</span>
 </div>
 <div class="user-card-row">
+<span class="user-card-label">Sala</span>
+<span class="user-card-value" id="userCardRoom">Sem sala vinculada</span>
+</div>
+<div class="user-card-row">
 <span class="user-card-label">ID Estudante</span>
 <span class="user-card-value" id="userCardId">—</span>
 </div>
@@ -69,77 +73,17 @@
 <div class="hero">
 <div class="hero-inner">
 <div class="hero-text">
-<div class="hero-eyebrow">Blog Educativo</div>
+<div class="hero-eyebrow"><i class="ti ti-flask"></i> Blog Educativo</div>
 <h1>Explore pesquisas, descobertas e conteúdos do universo da Biotecnologia.</h1>
-<div id="teacherBlogQuickBar" style="display:none;margin-top:18px;gap:10px;flex-wrap:wrap;align-items:center;">
-  <button type="button" id="heroNewArticleBtn" class="btn-new-article-hero">Criar novo artigo / aviso</button>
-  <a href="professor.html" class="btn-manage-rooms-hero">Gerenciar Salas</a>
 </div>
 </div>
 </div>
-</div>
-<section class="blog-archive" id="blog-arquivo"><div class="blog-archive-heading"><span class="blog-learning-kicker">MURAL POR SALAS &amp; COMUNICADOS</span><h2>Avisos das salas, professores e grêmio</h2><p>Filtre por sala de aula, categoria ou prioridade. Apenas professores, alunos autorizados e representantes do Grêmio podem publicar novos comunicados.</p></div>
-
-<div class="blog-publisher-box" id="blogPublisherBox" style="display:none;">
-  <div class="publisher-header">
-    <div>
-      <span class="publisher-badge" id="publisherRoleBadge">Autorizado</span>
-      <h3>Criar novo artigo ou comunicado</h3>
-    </div>
-    <button type="button" class="publisher-toggle-btn" id="togglePublisherBtn">Novo artigo / aviso</button>
+<section class="blog-archive" id="blog-arquivo"><div class="blog-archive-heading"><span class="blog-learning-kicker"><i class="ti ti-archive"></i> ACERVO DO BLOG ORIGINAL</span><h2>Avisos, eventos e materiais do arquivo</h2><p>Conteúdos recuperados da versão anterior do Blog. As datas e os prazos são históricos e não representam comunicados atuais. Os lembretes e marcações servem para organizar esta lista no navegador.</p></div><div class="teacher-room-filter" id="teacherRoomFilter" style="display:none;">
+  <span class="teacher-room-filter-label">Salas:</span>
+  <div class="teacher-room-filter-pills" id="teacherRoomFilterPills">
+    <button type="button" class="room-filter-pill active" data-room="todas">Todas as salas</button>
   </div>
-  <form id="blogPostForm" class="publisher-form" style="display:none;">
-    <div class="publisher-grid">
-      <div>
-        <label for="postTitle">Título do comunicado</label>
-        <input type="text" id="postTitle" maxlength="180" placeholder="Ex.: Entrega do relatório de Genética" required>
-      </div>
-      <div>
-        <label for="postRoom">Sala de destino</label>
-        <select id="postRoom">
-          <option value="geral">Todas as salas (Geral)</option>
-          <option value="sala-1">Sala 1 — Biotecnologia A</option>
-          <option value="sala-2">Sala 2 — Biotecnologia B</option>
-          <option value="sala-3">Sala 3 — Pesquisa &amp; Lab</option>
-        </select>
-      </div>
-      <div>
-        <label for="postPriority">Prioridade (cor do card)</label>
-        <select id="postPriority">
-          <option value="urgente">Urgente (Alta prioridade)</option>
-          <option value="alta">Importante (Média-alta)</option>
-          <option value="normal" selected>Informativo / Estudo</option>
-          <option value="evento">Evento / Grêmio</option>
-        </select>
-      </div>
-      <div>
-        <label for="postCategory">Categoria</label>
-        <select id="postCategory">
-          <option value="urgente">Urgente</option>
-          <option value="info">Estudo</option>
-          <option value="evento">Eventos</option>
-          <option value="lab">Laboratório</option>
-        </select>
-      </div>
-    </div>
-    <label for="postBody">Mensagem</label>
-    <textarea id="postBody" rows="3" maxlength="5000" placeholder="Escreva os detalhes do aviso, prazos ou instruções para a turma..." required></textarea>
-    <div class="publisher-actions">
-      <span id="publisherAuthorInfo" class="publisher-author-info"></span>
-      <button type="submit" class="btn-publish-post">Publicar no Blog</button>
-    </div>
-  </form>
 </div>
-
-<div class="room-filter-bar" id="roomFilterBar">
-  <span class="room-filter-label">Sala:</span>
-  <button type="button" class="room-pill active" data-room="todas">Todas as salas</button>
-  <button type="button" class="room-pill" data-room="geral">Geral</button>
-  <button type="button" class="room-pill" data-room="sala-1">Sala 1</button>
-  <button type="button" class="room-pill" data-room="sala-2">Sala 2</button>
-  <button type="button" class="room-pill" data-room="sala-3">Sala 3</button>
-</div>
-
 <div class="tabs" id="tabsBar">
 <button class="tab active" data-cat="todos">Todos</button>
 <button class="tab" data-cat="urgente">Urgente</button>
@@ -148,23 +92,39 @@
 <button class="tab" data-cat="lab">Laboratório</button>
 <button class="tab" data-cat="lembrete">Com lembrete</button>
 <button class="tab" data-cat="nao-vistos">Não vistos</button>
+<button class="tab" data-cat="faq"><i class="ti ti-help-circle"></i> Dúvidas</button>
 <div class="nav-right">
 <div class="search-wrap">
+<i class="ti ti-search"></i>
 <input id="searchInput" placeholder="Buscar avisos..." type="text"/>
 </div>
 <button aria-label="Notificações" class="notif-btn" id="notifBtn">
+<i class="ti ti-bell"></i>
 <span class="notif-dot" id="notifDot"></span>
 </button>
 </div>
 </div><div class="layout">
 <div>
 <div class="toast green" id="toast">
+<i class="ti ti-check"></i>
 <span id="toastMsg"></span>
 </div>
-<div class="section-label">Avisos do acervo</div>
+<div class="section-label" id="blogContentLabel">Avisos do acervo</div>
 <div id="noticeList"></div>
+<section id="faqSection" class="faq-section" style="display:none;">
+  <div class="faq-intro"><h3>Dúvidas entre alunos</h3><p>Envie uma pergunta sobre as aulas ou conteúdos. Professores podem responder e as respostas ficam disponíveis para todos.</p></div>
+  <form id="faqQuestionForm" class="faq-question-form"><label for="faqQuestionTitle">Sua dúvida</label><input id="faqQuestionTitle" maxlength="160" placeholder="Escreva sua pergunta" required><label for="faqQuestionBody">Detalhes (opcional)</label><textarea id="faqQuestionBody" rows="3" maxlength="3000" placeholder="Contextualize sua dúvida..."></textarea><button type="submit" class="faq-submit"><i class="ti ti-send"></i> Enviar dúvida</button></form>
+  <div id="faqList" class="faq-list"></div>
+</section>
 </div>
 <aside class="sidebar">
+<div class="sidebar-card teacher-sidebar-publisher" id="blogPublisherBox" style="display:none;">
+  <div class="sidebar-pub-head">
+    <button type="button" class="btn-sidebar-post-toggle" id="togglePublisherBtn">
+      <i class="ti ti-plus"></i> Postar comunicado
+    </button>
+  </div>
+</div>
 <div class="stats-grid">
 <div class="stat-box"><div class="stat-n" id="sTotal">4</div><div class="stat-l">Avisos ativos</div></div>
 <div class="stat-box"><div class="stat-n" id="sUrg">1</div><div class="stat-l">Urgentes</div></div>
@@ -185,11 +145,43 @@
 <div class="sb-item"><div class="sb-dot"></div><div class="sb-text">Gestão de tempo para vestibulandos<span>201 visualizações</span></div></div>
 </div>
 </aside>
-</div></section><footer class="site-footer">
+</div>
+<div class="publisher-modal-backdrop" id="publisherModal" aria-hidden="true">
+  <section class="publisher-modal-card" role="dialog" aria-modal="true" aria-labelledby="publisherModalTitle">
+    <header class="publisher-modal-header">
+      <div>
+        <span class="publisher-modal-kicker"><i class="ti ti-speakerphone"></i> ÁREA DO PROFESSOR</span>
+        <h2 id="publisherModalTitle">Novo comunicado</h2>
+        <p>Preencha as informações para compartilhar o aviso com os alunos.</p>
+      </div>
+      <button type="button" class="publisher-modal-close" id="closePublisherModal" aria-label="Fechar formulário"><i class="ti ti-x"></i></button>
+    </header>
+    <form id="blogPostForm" class="sidebar-publisher-form publisher-modal-form" style="display:none;">
+      <label for="postTitle">Título do comunicado</label>
+      <input type="text" id="postTitle" maxlength="180" placeholder="Ex.: Entrega do relatório de Genética" required>
+      <label for="postRoom">Sala de destino</label>
+      <select id="postRoom">
+        <option value="geral">Todas as salas (Geral)</option>
+      </select>
+      <label for="postCategory">Importância / Categoria</label>
+      <select id="postCategory">
+        <option value="urgente">Urgente (Vermelho)</option>
+        <option value="info" selected>Estudo (Verde)</option>
+        <option value="evento">Eventos (Azul)</option>
+        <option value="lab">Laboratório (Roxo)</option>
+      </select>
+      <label for="postBody">Mensagem</label>
+      <textarea id="postBody" rows="5" maxlength="5000" placeholder="Escreva os detalhes do comunicado..." required></textarea>
+      <span id="publisherAuthorInfo" class="publisher-author-info"></span>
+      <button type="submit" class="btn-publish-post"><i class="ti ti-send"></i> Publicar comunicado</button>
+    </form>
+  </section>
+</div>
+</section><footer class="site-footer">
 <div class="footer-inner">
 <div class="footer-brand">
 <div class="footer-logo">
-<div class="footer-logo-icon"></div>
+<div class="footer-logo-icon"><i class="ti ti-leaf"></i></div>
 <span class="footer-logo-text">BioTech <span>University</span></span>
 </div>
 <p class="footer-tagline">Biotecnologia com propósito. Desenvolvendo soluções biológicas que regeneram o planeta e transformam a agricultura.</p>
@@ -217,9 +209,9 @@
 </div>
 <div class="footer-bottom">
 <span>© 2026 BioTech University. Todos os direitos reservados.</span>
-<span>Feito com no Brasil</span>
+<span>Feito com <i class="ti ti-leaf"></i> no Brasil</span>
 </div>
-</footer><script src="js/blog-arquivo.js?v=20261112-1" type="text/biotech"></script>
+</footer><script src="js/blog-arquivo.js?v=20261130-v16" type="text/biotech"></script>
 <script src="chatbot.js?v=20261124-3" type="text/biotech"></script>
 <script src="https://vlibras.gov.br/app/vlibras-plugin.js" type="text/biotech"></script>
 <script src="sobre.js" type="text/biotech"></script>

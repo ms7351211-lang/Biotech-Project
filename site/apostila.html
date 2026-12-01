@@ -8,7 +8,7 @@
 <title>Apostila - BioTech Solutions</title>
 <link href="css/apostila.css" rel="stylesheet"/>
 <link href="css/progresso-modulos.css" rel="stylesheet"/>
-<link href="css/theme.css" rel="stylesheet"/>
+<link href="css/theme.css?v=20261201-buttonfix" rel="stylesheet"/>
 <link href="chatbot.css?v=20261124-3" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -17,13 +17,13 @@
 <script type="text/biotech" src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <link href="css/unificado-responsivo.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
 <link href="css/tipografia-padronizada.css" rel="stylesheet"/>
-<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script type="module" src="js/app-bootstrap.js?v=20261124-account1"></script><link rel="stylesheet" href="css/cloud-status-fix.css?v=20261112-2"><link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-2"/>
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script type="module" src="js/app-bootstrap.js?v=20261130-v12"></script><link rel="stylesheet" href="css/cloud-status-fix.css?v=20261112-2"><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-2"/>
+<link rel="stylesheet" href="css/header-aluno-unificado.css?v=20261130-v17"/>
 </head>
 <body class="page-apostila">
 <!-- HEADER / NAVBAR -->
 <nav id="navbar">
 <a class="nav-logo" href="sobre.html">
-<div class="nav-logo-icon"></div>
 <div class="nav-logo-text">BioTech <span>University</span></div>
 </a>
 <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button"><span></span><span></span><span></span></button><ul class="nav-links" id="menu-principal">
@@ -31,6 +31,7 @@
 <li><a class="active" href="apostila.html">Apostila</a></li>
 <li><a href="blog.html">Blog</a></li>
 <li><a href="dimensao.html">Dimensão 360</a></li>
+<li class="mobile-settings-entry"><a href="configuracoes.html">Configurações da conta</a></li>
 
 </ul>
 <!-- PERFIL DO USUÁRIO -->
@@ -50,6 +51,10 @@
 <div class="user-card-row">
 <span class="user-card-label">Curso</span>
 <span class="user-card-value" id="userCardCourse">Biotecnologia</span>
+</div>
+<div class="user-card-row">
+<span class="user-card-label">Sala</span>
+<span class="user-card-value" id="userCardRoom">Sem sala vinculada</span>
 </div>
 <div class="user-card-row">
 <span class="user-card-label">ID Estudante</span>
@@ -86,56 +91,28 @@
 <!-- ===== SEÇÃO AULAS ===== -->
 <section class="aulas-section">
 <h2 class="aulas-titulo">Aulas</h2>
-<!-- FILTRO DE MÓDULOS -->
-<div class="modulo-select-area">
-<span class="assunto-label">Assunto</span>
-<span class="separador">•</span>
-<div class="custom-select" id="customSelect">
-<button class="select-button" id="selectButton">
-<span id="moduloSelecionado">
-                    Módulo 1 — Fundamentos Científicos e Acadêmicos
-                </span>
-</button>
-<!-- LISTA DE MÓDULOS -->
-<div class="select-options" id="selectOptions">
-<button class="option active" data-modulo="1">
-        Módulo 1 — Fundamentos Científicos e Acadêmicos
+<!-- SELETOR DE MÓDULOS -->
+<div class="modulo-select-area filtro-modulos-area">
+  <span class="assunto-label">Selecionar módulo</span>
+  <div class="custom-select" id="customSelect">
+    <button class="select-button" id="selectButton" type="button" aria-expanded="false" aria-controls="selectOptions">
+      <span id="moduloSelecionado">Módulo 1</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
     </button>
-<button class="option" data-modulo="2">
-        Módulo 2 — Biologia e Saúde Humana
-    </button>
-<button class="option" data-modulo="3">
-        Módulo 3 — Química e Biomoléculas
-    </button>
-<button class="option" data-modulo="4">
-        Módulo 4 — Biologia Celular e Genética
-    </button>
-<button class="option" data-modulo="5">
-        Módulo 5 — Microbiologia e Processos Biológicos
-    </button>
-<button class="option" data-modulo="6">
-        Módulo 6 — Tecnologia Laboratorial e Métodos
-    </button>
-<button class="option" data-modulo="7">
-        Módulo 7 — Biotecnologia Molecular
-    </button>
-<button class="option" data-modulo="8">
-        Módulo 8 — Bioinformática
-    </button>
-<button class="option" data-modulo="9">
-        Módulo 9 — Biotecnologia Industrial e Inovação
-    </button>
-<button class="option" data-modulo="10">
-        Módulo 10 — Biotecnologia Vegetal e Ambiental
-    </button>
-<button class="option" data-modulo="11">
-        Módulo 11 — Biotecnologia Aplicada
-    </button>
-<button class="option" data-modulo="12">
-        Módulo 12 — Inovação e Mercado
-    </button>
-</div>
-</div>
+    <div class="select-options filtro-modulos" id="selectOptions" role="group" aria-label="Selecionar módulo da apostila">
+      <button class="option active" type="button" data-modulo="1">Módulo 1</button>
+      <button class="option" type="button" data-modulo="2">Módulo 2</button>
+      <button class="option" type="button" data-modulo="3">Módulo 3</button>
+      <button class="option" type="button" data-modulo="4">Módulo 4</button>
+      <button class="option" type="button" data-modulo="5">Módulo 5</button>
+      <button class="option" type="button" data-modulo="6">Módulo 6</button>
+      <button class="option" type="button" data-modulo="7">Módulo 7</button>
+      <button class="option" type="button" data-modulo="8">Módulo 8</button>
+      <button class="option" type="button" data-modulo="9">Módulo 9</button>
+      <button class="option" type="button" data-modulo="10">Módulo 10</button>
+      <button class="option" type="button" data-modulo="11">Módulo 11</button>
+      <button class="option" type="button" data-modulo="12">Módulo 12</button>
+    </div>
+  </div>
 </div>
 <!-- ESTEIRA DE AULAS -->
 <div class="aulas-track-wrapper">
@@ -168,11 +145,8 @@
 <span class="video-modulo-tag" id="videoPlayerDuration" style="opacity:0.85;">Duração: 25 min</span>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;">
-<a class="btn-download" id="btnPdfComplementar" href="pdfs/dna-rna-transcricao.pdf" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
-Baixar Material PDF
-</a>
-<button class="btn-download" type="button" onclick="baixarApostila('raciocinio-cientifico')" style="opacity:0.9;">
-Apostila Resumida
+<button class="btn-download" type="button" onclick="baixarApostila('raciocinio-cientifico')" style="opacity:0.95;">
+Baixar Apostila Completa
 </button>
 </div>
 <p class="dimensao-status" id="dimensaoStatus"></p>
@@ -186,7 +160,7 @@ Apostila Resumida
 <h2>Artigos &amp; Textos</h2>
 <a class="article-card" href="crispr.html">
 <div class="article-icon">
-<img alt="CRISPR" src="img/crispr.jpg"/>
+<img alt="CRISPR" src="img/crispr.jpg"/ loading="lazy" decoding="async">
 </div>
 <div class="article-text">
 <h3>CRISPR: A Tesoura Genética</h3>
@@ -197,7 +171,7 @@ Apostila Resumida
 </a>
 <a class="article-card" href="biotecnologia-vegetal.html">
 <div class="article-icon">
-<img alt="Biotecnologia Vegetal" src="img/biotecnologia-vegetal.jpg"/>
+<img alt="Biotecnologia Vegetal" src="img/biotecnologia-vegetal.jpg"/ loading="lazy" decoding="async">
 </div>
 <div class="article-text">
 <h3>Biotecnologia Vegetal</h3>
@@ -208,7 +182,7 @@ Apostila Resumida
 </a>
 <a class="article-card" href="bioinformatica.html">
 <div class="article-icon">
-<img alt="Bioinformática" src="img/bioinformatica.jpg"/>
+<img alt="Bioinformática" src="img/bioinformatica.jpg"/ loading="lazy" decoding="async">
 </div>
 <div class="article-text">
 <h3>Bioinformática</h3>
@@ -219,7 +193,7 @@ Apostila Resumida
 </a>
 <a class="article-card" href="etica-biotecnologia.html">
 <div class="article-icon">
-<img alt="Ética" src="img/etica-biotecnologia.jpg"/>
+<img alt="Ética" src="img/etica-biotecnologia.jpg"/ loading="lazy" decoding="async">
 </div>
 <div class="article-text">
 <h3>Ética em Biotecnologia</h3>
@@ -295,34 +269,10 @@ Apostila Resumida
 <section class="certificado-section">
 <div class="certificado-card">
 <div class="certificado-icon">
+<i class="fas fa-award"></i>
 </div>
 <div class="certificado-info">
 <h3>Certificado de Conclusão</h3>
-<!-- ===== DASHBOARD DE DESEMPENHO ===== -->
-<section class="study-dashboard-section" id="studyDashboardSection" style="margin: 2.5rem 0; padding: 1.75rem; border-radius: 18px; background: rgba(112, 174, 132, 0.08); border: 1px solid rgba(112, 174, 132, 0.28);">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:1.25rem;">
-    <div>
-      <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#70ae84;">Analytics Acadêmico</span>
-      <h2 style="margin:4px 0 0;font-size:1.45rem;">Dashboard de Progresso nos Estudos</h2>
-    </div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <div style="padding:10px 16px;border-radius:12px;background:rgba(0,0,0,0.18);min-width:120px;">
-        <small style="display:block;font-size:11px;opacity:.75;">Módulos Concluídos</small>
-        <strong id="dashModulosConcluidos" style="font-size:1.25rem;color:#70ae84;">0 / 4</strong>
-      </div>
-      <div style="padding:10px 16px;border-radius:12px;background:rgba(0,0,0,0.18);min-width:120px;">
-        <small style="display:block;font-size:11px;opacity:.75;">Média Questionários</small>
-        <strong id="dashMediaGeral" style="font-size:1.25rem;color:#70ae84;">0%</strong>
-      </div>
-      <div style="padding:10px 16px;border-radius:12px;background:rgba(0,0,0,0.18);min-width:120px;">
-        <small style="display:block;font-size:11px;opacity:.75;">Aulas Estudadas</small>
-        <strong id="dashAulasTotal" style="font-size:1.25rem;color:#70ae84;">0</strong>
-      </div>
-    </div>
-  </div>
-  <div id="studyChartBars" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;"></div>
-</section>
-<!-- ===== FIM DASHBOARD ===== -->
 <p>Complete todos os questionários para liberar seu certificado oficial da BioTech Solutions.</p>
 <div class="certificado-progresso">
 <span class="cert-label">Progresso geral:</span>
@@ -334,7 +284,8 @@ Apostila Resumida
 </div>
 <div class="certificado-acao">
 <button class="btn-emitir-cert" id="btnEmitirCert" onclick="emitirCertificado()">
-Emitir Certificado
+<i class="fas fa-certificate"></i>
+                            Emitir Certificado
                         </button>
 </div>
 </div>
@@ -344,6 +295,7 @@ Emitir Certificado
 <div class="cert-modal-overlay" id="certModalOverlay" onclick="fecharCertificado(event)">
 <div class="cert-modal" id="certModal">
 <button class="cert-modal-close" onclick="fecharCertificado(null, true)">
+<i class="fas fa-times"></i>
 </button>
 <div class="cert-documento" id="certDocumento">
 <!-- Cabeçalho -->
@@ -371,6 +323,7 @@ Emitir Certificado
 <small>BioTech Solutions</small>
 </div>
 <div class="cert-data-box">
+<i class="fas fa-calendar-check"></i>
 <p id="certData">14 de junho de 2025</p>
 <small>Data de emissão</small>
 </div>
@@ -381,15 +334,16 @@ Emitir Certificado
 </div>
 </div>
 <div class="cert-codigo">
-Código de autenticidade: <span id="certCodigo">BT-2025-000000</span>
+<i class="fas fa-shield-alt"></i>
+                            Código de autenticidade: <span id="certCodigo">BT-2025-000000</span>
 </div>
 </div>
 <div class="cert-modal-acoes">
 <button class="btn-baixar-cert" onclick="baixarCertificado()">
-Baixar PDF
+<i class="fas fa-download"></i> Baixar PDF
                         </button>
 <button class="btn-compartilhar-cert" onclick="compartilharCertificado()">
-Compartilhar
+<i class="fas fa-share-alt"></i> Compartilhar
                         </button>
 </div>
 </div>
@@ -402,7 +356,7 @@ Compartilhar
 <div class="footer-inner">
 <div class="footer-brand">
 <div class="footer-logo">
-<div class="footer-logo-icon"></div>
+<div class="footer-logo-icon"><i class="ti ti-leaf"></i></div>
 <span class="footer-logo-text">BioTech <span>University</span></span>
 </div>
 <p class="footer-tagline">Biotecnologia com propósito. Desenvolvendo soluções biológicas que regeneram o planeta e transformam a agricultura.</p>
@@ -430,7 +384,7 @@ Compartilhar
 </div>
 <div class="footer-bottom">
 <span>© 2026 BioTech University. Todos os direitos reservados.</span>
-<span>Feito com no Brasil</span>
+<span>Feito com <i class="ti ti-leaf"></i> no Brasil</span>
 </div>
 </footer><script type="text/biotech" src="js/aulas-progresso.js"></script>
 <script type="text/biotech" src="js/apostila.js"></script>

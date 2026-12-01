@@ -9,20 +9,19 @@
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/>
-  <link href="css/theme.css" rel="stylesheet"/>
+  <link href="css/theme.css?v=20261201-buttonfix" rel="stylesheet"/>
   <link href="css/unificado-responsivo.css" rel="stylesheet"/>
-  <link href="css/header-aluno-unificado.css?v=20261112-3" rel="stylesheet"/>
   <link href="css/mobile-fix.css?v=20261124-compact3" rel="stylesheet"/>
-  <link href="css/professor.css?v=20261129-v6" rel="stylesheet"/>
+  <link href="css/professor.css?v=20261130-v12" rel="stylesheet"/>
   <style>.auth-loading body{visibility:hidden}</style>
   <script>document.documentElement.classList.add('auth-loading')</script>
-  <script type="module" src="js/app-bootstrap.js?v=20261129-v6"></script>
+  <script type="module" src="js/app-bootstrap.js?v=20261130-v12"></script>
+<link rel="stylesheet" href="css/header-aluno-unificado.css?v=20261130-v17"/>
 </head>
 <body class="page-professor">
 
 <nav id="navbar">
   <a class="nav-logo" href="professor.html">
-    <div class="nav-logo-icon"></div>
     <div class="nav-logo-text">BioTech <span>University</span></div>
   </a>
   <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" type="button">
@@ -124,7 +123,7 @@
   </section>
 </main>
 
-<script type="biotech">
+<script type="text/biotech">
 (async () => {
   const DB = window.BioDB, p = window.BioProfile;
   if (!DB || p?.role !== 'teacher') return;
@@ -221,9 +220,7 @@
   el('alunosFilterInput')?.addEventListener('input', renderList);
 
   students = await DB.listStudents();
-  classes = typeof DB.ensureInitialTeacherRooms === 'function'
-    ? await DB.ensureInitialTeacherRooms(p.uid, students)
-    : await DB.listClasses(p.uid);
+  classes = await DB.listClasses(p.uid);
   classes.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
   selectedId = classes[0]?.id || null;
 
@@ -250,5 +247,40 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<div class="footer-logo">
+<div class="footer-logo-icon"><i class="ti ti-leaf"></i></div>
+<span class="footer-logo-text">BioTech <span>University</span></span>
+</div>
+<p class="footer-tagline">Biotecnologia com propósito. Desenvolvendo soluções biológicas que regeneram o planeta e transformam a agricultura.</p>
+</div>
+<div class="footer-col">
+<h5>Navegação</h5>
+<a href="sobre.html">Sobre</a>
+<a href="apostila.html">Apostila</a>
+<a href="blog.html">Blog</a>
+<a href="contato.html">Contato</a>
+</div>
+<div class="footer-col">
+<h5>Soluções</h5>
+<a href="#">Bioinsumos</a>
+<a href="#">Biopesticidas</a>
+<a href="#">Restauração</a>
+<a href="#">Pesquisa &amp; Dev</a>
+</div>
+<div class="footer-col">
+<h5>Contato</h5>
+<a href="tel:1198826-8746">1198826-8746</a>
+<span>Diadema, SP — Brasil</span>
+<a href="#" rel="noopener" target="_blank">Instagram</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 BioTech University. Todos os direitos reservados.</span>
+<span>Feito com <i class="ti ti-leaf"></i> no Brasil</span>
+</div>
+</footer>
 </body>
 </html>

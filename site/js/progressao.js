@@ -71,6 +71,24 @@ function getProgressoModulos() {
     } catch (e) {
         console.warn('Não foi possível migrar progresso anterior:', e);
     }
+    // Na apostila, o progresso exibido é sempre o da aula selecionada.
+    // O histórico de outras aulas continua salvo, mas não contamina esta tela.
+    if (window.location.pathname.toLowerCase().endsWith('/apostila.html') ||
+        window.location.pathname.toLowerCase().endsWith('apostila.html')) {
+        try {
+            const contexto = JSON.parse(localStorage.getItem('biotech_aula_ativa') || '{"modulo":1,"indice":0}');
+            const porAula = JSON.parse(localStorage.getItem('biotech_questionarios_por_aula_v1') || '{}');
+            const resultados = porAula[`${Number(contexto?.modulo || 1)}:${Number(contexto?.indice || 0)}`] || {};
+            const isolado = {};
+            BIOTECH_MODULOS_ORDEM.forEach(id => {
+                if (Object.prototype.hasOwnProperty.call(resultados, id)) {
+                    const percentual = Math.max(0, Math.min(100, Number(resultados[id]) || 0));
+                    isolado[id] = { percentual, concluido: true, data: null };
+                }
+            });
+            return isolado;
+        } catch (_) { return {}; }
+    }
     return dados;
 }
 
@@ -336,48 +354,4 @@ function atualizarBarraCertificado() {
             ? 'Emitir certificado'
             : 'Conclua todos os módulos para emitir o certificado';
     }
-}
-// Renderiza gráfico visual de desempenho por módulo na Apostila
-function renderizarDashboardEstudos() {
-  const container = document.getElementById('studyChartBars');
-  if (!container) return;
-  const modulos = [
-    { id: 1, nome: 'Módulo 1 · Fundamentos' },
-    { id: 2, nome: 'Módulo 2 · Genética & CRISPR' },
-    { id: 3, nome: 'Módulo 3 · Bioinformática' },
-    { id: 4, nome: 'Módulo 4 · Bioprocessos & Ética' }
-  ];
-  const prog = typeof getProgressoModulos === 'function' ? getProgressoModulos() : {};
-  let concluidos = 0;
-  let soma = 0;
-  container.innerHTML = modulos.map(m => {
-    const pct = Math.min(100, Math.max(0, Number(prog[m.id]?.percentual || 0)));
-    if (pct >= 70) concluidos++;
-    soma += pct;
-    return `<div style="padding:12px 14px;border-radius:12px;background:rgba(0,0,0,0.14);border:1px solid rgba(112,174,132,0.2);">
-      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:8px;">
-        <span>${m.nome}</span>
-        <span style="color:#70ae84;">${pct}%</span>
-      </div>
-      <div style="height:10px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;">
-        <div style="height:100%;width:${pct}%;border-radius:999px;background:linear-gradient(90deg,#2e7d52,#70ae84);transition:width .6s ease;"></div>
-      </div>
-    </div>`;
-  }).join('');
-
-  const elMod = document.getElementById('dashModulosConcluidos');
-  const elMed = document.getElementById('dashMediaGeral');
-  const elAul = document.getElementById('dashAulasTotal');
-  if (elMod) elMod.textContent = `${concluidos} / ${modulos.length}`;
-  if (elMed) elMed.textContent = `${Math.round(soma / modulos.length)}%`;
-  try {
-    const aulas = JSON.parse(localStorage.getItem('biotech_aulas_concluidas') || '{}');
-    const totalFeitas = Object.values(aulas).reduce((acc, v) => acc + (Array.isArray(v?.feitas) ? v.feitas.length : 0), 0);
-    if (elAul) elAul.textContent = String(totalFeitas);
-  } catch {}
-}
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', renderizarDashboardEstudos);
-} else {
-  renderizarDashboardEstudos();
 }

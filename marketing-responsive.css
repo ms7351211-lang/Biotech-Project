@@ -115,3 +115,42 @@ html[data-theme="dark"] body .hero .hero-note strong {
 html[data-theme="dark"] body .hero .hero-note span {
   color: #d5e8d7;
 }
+
+/* Correção global dos controles da página inicial nos dois temas. */
+html[data-theme="dark"] body :is(.header-cta, .small-btn, .submit-btn, .nav-mobile-cta) {
+  background: #2f8058;
+  color: #f7fff8;
+  border: 1px solid #55a879;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .16);
+}
+html[data-theme="dark"] body :is(.header-cta, .small-btn, .submit-btn, .nav-mobile-cta):hover {
+  background: #3b9969;
+  color: #fff;
+  border-color: #83c99d;
+}
+html[data-theme="dark"] body .small-btn.pale {
+  background: #c6f26b;
+  color: #173b27;
+  border-color: #c6f26b;
+}
+html[data-theme="dark"] body .small-btn.pale:hover {
+  background: #daf99a;
+  color: #102e1d;
+}
+html[data-theme="dark"] body .offer-tag {
+  background: #c6f26b;
+  color: #173b27;
+  border: 1px solid #d8fa91;
+}
+html[data-theme="dark"] body .marketing-theme-toggle {
+  background: #193727;
+  color: #eaffec;
+  border-color: #477257;
+}
+html[data-theme="dark"] body .marketing-theme-toggle:hover {
+  background: #284d37;
+}
+html[data-theme="dark"] body .menu-btn {
+  background: transparent;
+  color: #e8f7eb;
+}

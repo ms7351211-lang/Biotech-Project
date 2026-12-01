@@ -3,6 +3,9 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,reauthenticateWithCredential,EmailAuthProvider,verifyBeforeUpdateEmail,updatePassword} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp,getDocs,collection,query,where,addDoc,updateDoc,deleteDoc,orderBy} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 let auth, db;
+// Sala de apresentação: crie no Firestore um documento classes/apresentacao-biotech
+// com enrollmentOpen: true para matricular automaticamente alunos novos e existentes sem sala.
+const DEMO_ROOM_ID='apresentacao-biotech';
 export const keys=['biotech_aulas_concluidas','biotech_questionarios_por_aula_v1','biotech_progresso_modulos_v1','biotech_progresso_questionarios','biotech_aula_ativa'];
 export function init(){
   if(firebaseConfig.projectId==='PREENCHER')throw Error('Configure o Firebase em site/js/firebase-config.js.');
@@ -55,7 +58,30 @@ export async function profile(user){
     catch(err){console.warn('[BioTech] Sincronização do e-mail pendente:',err);}
   }
   if(data.role!=='student')throw Error('Perfil não autorizado para acesso de aluno.');
-  return {...fallback,...data,uid:user.uid,email:user.email,role:'student'};
+  // Para a apresentação, vincula automaticamente aluno sem sala à sala de entrada
+  // configurada no Firestore. Só matricula se a sala estiver com enrollmentOpen=true.
+  if(!data.classId){
+    try{
+      const demoRoomRef=doc(db,'classes',DEMO_ROOM_ID);
+      const demoRoomSnap=await getDoc(demoRoomRef);
+      if(demoRoomSnap.exists() && demoRoomSnap.data()?.enrollmentOpen===true){
+        await updateDoc(ref,{classId:DEMO_ROOM_ID});
+        data={...data,classId:DEMO_ROOM_ID};
+      }
+    }catch(err){
+      console.warn('[BioTech] Matrícula automática não concluída:',err);
+    }
+  }
+  let className='';
+  if(data.classId){
+    try{
+      const classSnap=await getDoc(doc(db,'classes',data.classId));
+      if(classSnap.exists() && classSnap.data()?.name){
+        className=classSnap.data().name;
+      }
+    }catch(err){console.warn('[BioTech] Nome da sala indisponível:',err);}
+  }
+  return {...fallback,...data,className,uid:user.uid,email:user.email,role:'student'};
 }
 export function signedUser(){return auth?.currentUser||null;}
 export async function changeName(newName){
@@ -98,38 +124,6 @@ export async function listClasses(uid){
 export async function listStudents(){
   const snap=await getDocs(collection(db,'users'));
   return snap.docs.filter(d=>d.data()?.role==='student').map(d=>({uid:d.id,...d.data()}));
-}
-export async function createClass(teacherId,name){
-  const label=name.trim();if(!label||label.length>80)throw Error('Use um nome de sala entre 1 e 80 caracteres.');
-  const ref=await addDoc(collection(db,'classes'),{name:label,teacherId,createdAt:serverTimestamp()});
-  return ref.id;
-}
-
-export async function ensureInitialTeacherRooms(teacherId, studentsList=[]){
-  const existing=await listClasses(teacherId);
-  if(existing.length>=2)return existing;
-  const presetNames=['Sala 1 — Biotecnologia A','Sala 2 — Biotecnologia B'];
-  const created=[];
-  for(const n of presetNames){
-    if(!existing.some(c=>c.name.toLowerCase()===n.toLowerCase())){
-      try{
-        const id=await createClass(teacherId,n);
-        created.push({id,name:n,teacherId});
-      }catch(e){console.warn('[BioTech] Não foi possível criar sala inicial:',n,e);}
-    }
-  }
-  const allRooms=[...existing,...created];
-  const sala1=allRooms.find(c=>c.name.includes('Sala 1'))||allRooms[0];
-  if(sala1 && Array.isArray(studentsList) && studentsList.length>0){
-    const unassigned=studentsList.filter(s=>!s.classId);
-    for(const st of unassigned.slice(0,2)){
-      try{
-        await assignStudent(st.uid,sala1.id);
-        st.classId=sala1.id;
-      }catch(e){console.warn('[BioTech] Vinculação inicial pendente para:',st.uid,e);}
-    }
-  }
-  return await listClasses(teacherId);
 }
 export async function assignStudent(studentUid,classId){
   const ref=doc(db,'users',studentUid);
@@ -187,7 +181,7 @@ export async function listBlogPosts(){
 }
 export async function createBlogPost(post){
   const user=signedUser();if(!user)throw Error('Faça login para publicar.');
-  await addDoc(collection(db,'blogPosts'),{
+  const ref=await addDoc(collection(db,'blogPosts'),{
     title:String(post.title||'').trim(),
     body:String(post.body||'').trim(),
     category:post.category||'info',
@@ -200,6 +194,7 @@ export async function createBlogPost(post){
     place:String(post.place||'Portal BioTech').trim(),
     createdAt:serverTimestamp()
   });
+  return ref.id;
 }
 export async function deleteBlogPost(postId){
   await deleteDoc(doc(db,'blogPosts',postId));
@@ -207,4 +202,24 @@ export async function deleteBlogPost(postId){
 export async function setStudentBlogPermission(studentUid,blogRole){
   // blogRole: '' | 'student_authorized' | 'gremio'
   await updateDoc(doc(db,'users',studentUid),{blogRole:blogRole||''});
+}
+
+
+// FAQ do Blog: dúvidas dos alunos com respostas docentes
+export async function listBlogQuestions(){
+  const snap=await getDocs(query(collection(db,'blogQuestions'),orderBy('createdAt','desc')));
+  return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+export async function createBlogQuestion(question){
+  const user=signedUser();if(!user)throw Error('Faça login para enviar uma dúvida.');
+  const ref=await addDoc(collection(db,'blogQuestions'),{
+    title:String(question.title||'').trim(),body:String(question.body||'').trim(),
+    authorName:user.displayName||'Aluno',authorUid:user.uid,
+    createdAt:serverTimestamp(),answer:'',answerBy:'',answeredAt:null
+  });
+  return ref.id;
+}
+export async function answerBlogQuestion(questionId,answer,teacherName){
+  const user=signedUser();if(!user)throw Error('Faça login para responder.');
+  await updateDoc(doc(db,'blogQuestions',questionId),{answer:String(answer||'').trim(),answerBy:teacherName||user.displayName||'Professor(a)',answeredAt:serverTimestamp(),answerUid:user.uid});
 }

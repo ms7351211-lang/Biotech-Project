@@ -524,6 +524,10 @@ class Scene3D {
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
+    // Mantém os modelos inteiros visíveis em telas estreitas e aproveita melhor telas largas.
+    const aspect = w / h;
+    const fit = aspect < 1 ? Math.min(1.55, 1 / Math.max(.62, aspect)) : 1;
+    this.camera.position.z = this.defaultDist * fit;
     this.camera.updateProjectionMatrix();
   }
   frame(t) {
