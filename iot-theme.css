@@ -1,0 +1,28 @@
+/* Página IoT: paleta azul, mantendo os componentes e o layout da home. */
+.iot-page { --forest:#123d72; --forest-2:#1b5794; --moss:#2878bb; --leaf:#9ce4ff; --mist:#eaf4fc; --mist-2:#d9eafb; --paper:#f8fbff; --ink:#12283c; --ink-soft:#4a6379; --line:#d2e2f1; }
+.iot-page .brand-text small { color:#3186c6; }
+.iot-page .nav-iot { background:var(--mist); color:var(--forest); font-weight:700; }
+.iot-page .btn-first-access { background:#9ce4ff; border-color:#9ce4ff; color:#123d72; }
+.iot-page .hero::after { background:linear-gradient(90deg,rgba(9,38,77,.96),rgba(12,60,112,.86) 38%,rgba(15,84,145,.35) 72%,rgba(10,70,125,.12)),linear-gradient(0deg,rgba(9,38,77,.5),transparent 35%); }
+.iot-page .hero .eyebrow { color:#e4f4ff; }
+.iot-page .hero .btn-first-access { background:#9ce4ff; color:#123d72; }
+.iot-page .hero .btn-outline { border-color:#bfe8ff; color:#fff; }
+.iot-page .hero .hero-note { background:#d8efff; color:#123d72; }
+.iot-page .icon { color:#2878bb; }
+.iot-page .offer-tag { background:#dcefff; color:#174f84; }
+.iot-page .small-btn, .iot-page .submit-btn, .iot-page .header-cta { background:#1b5794; }
+.iot-page :is(a,button):focus-visible { outline-color:#2788ca; }
+html[data-theme="dark"] .iot-page, html[data-theme="dark"] body.iot-page { --paper:#071624; --mist:#102b43; --mist-2:#183a58; --ink:#eaf5ff; --ink-soft:#c0d8ec; --line:#2b4c68; --forest:#a6d8ff; --forest-2:#82c4f5; --moss:#76b8ed; color:var(--ink); background:#071624; }
+html[data-theme="dark"] .iot-page .header { background:rgba(7,22,36,.94); }
+html[data-theme="dark"] .iot-page .nav a { color:#cde8ff; }
+html[data-theme="dark"] .iot-page .nav a:hover { background:#1b4262; color:#fff; }
+html[data-theme="dark"] .iot-page .nav-iot { background:#173c5b; color:#d8efff; }
+html[data-theme="dark"] .iot-page :is(.course-card,.offer-card,.testimonial,.lead-form) { background:#102a40; border-color:#2a4d6a; color:#eaf5ff; }
+html[data-theme="dark"] .iot-page :is(.course-card h3,.offer-card h3,.card h3,.section h2,.offers h2,.campus h2,.contact h2) { color:#eff8ff; }
+html[data-theme="dark"] .iot-page :is(.course-card p,.offer-card p,.campus-copy>p,.contact-copy>p,.offers-sub) { color:#c0d8ec; }
+html[data-theme="dark"] .iot-page .offer-tag { background:#1b4262; color:#d5efff; }
+html[data-theme="dark"] .iot-page .hero .btn-first-access { background:#9ce4ff; color:#123d72; }
+.iot-contact { display:flex; flex-direction:column; gap:12px; }
+.iot-contact h3 { margin:0; }
+.iot-contact p { margin:0; }
+.iot-contact .submit-btn { display:inline-block; text-align:center; }
