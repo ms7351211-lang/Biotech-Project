@@ -500,18 +500,40 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
     const form = document.getElementById('blogPostForm');
     const badge = document.getElementById('publisherRoleBadge');
     const info = document.getElementById('publisherAuthorInfo');
+    const modal = document.getElementById('publisherModal');
+    const closeModalBtn = document.getElementById('closePublisherModal');
 
     if (box) box.style.display = 'block';
     if (badge) badge.textContent = ROLE_LABELS[authorRole] || 'Autorizado';
     if (info) info.textContent = `Publicando como ${profile.name} (${ROLE_LABELS[authorRole]})`;
 
-    toggleBtn?.addEventListener('click', () => {
-      if (!form) return;
-      const open = form.style.display === 'block';
-      form.style.display = open ? 'none' : 'flex';
-      toggleBtn.innerHTML = open
-        ? '<i class="ti ti-plus"></i> Postar comunicado'
-        : '<i class="ti ti-x"></i> Fechar formulário';
+    const openPublisherModal = () => {
+      if (!form || !modal) return;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      form.style.display = 'flex';
+      document.body.classList.add('publisher-modal-open');
+      window.setTimeout(() => document.getElementById('postTitle')?.focus(), 80);
+    };
+    const closePublisherModal = () => {
+      if (!form || !modal) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      form.style.display = 'none';
+      document.body.classList.remove('publisher-modal-open');
+      if (toggleBtn) {
+        toggleBtn.innerHTML = '<i class="ti ti-plus"></i> Postar comunicado';
+        toggleBtn.focus();
+      }
+    };
+
+    toggleBtn?.addEventListener('click', openPublisherModal);
+    closeModalBtn?.addEventListener('click', closePublisherModal);
+    modal?.addEventListener('click', (event) => {
+      if (event.target === modal) closePublisherModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal?.classList.contains('is-open')) closePublisherModal();
     });
 
     form?.addEventListener('submit', async (e) => {
@@ -550,8 +572,7 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
           isRemote: true
         });
         form.reset();
-        form.style.display = 'none';
-        if (toggleBtn) toggleBtn.innerHTML = '<i class="ti ti-plus"></i> Postar comunicado';
+        closePublisherModal();
         renderNotices();
         showToast('Comunicado publicado com sucesso!', 'green');
       } catch (err) {

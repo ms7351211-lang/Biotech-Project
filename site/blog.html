@@ -15,7 +15,7 @@
 <link href="css/unificado-responsivo.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
 <link href="css/tipografia-padronizada.css" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script src="js/app-bootstrap.js?v=20261130-v12" type="module"></script><link href="css/cloud-status-fix.css?v=20261112-2" rel="stylesheet"/><link href="css/header-aluno-unificado.css?v=20261130-v17" rel="stylesheet"/><link href="css/blog-arquivo.css?v=20261202-publisher-panel1" rel="stylesheet"/><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-dark3"/>
+<style>.auth-loading body{visibility:hidden}</style><script>document.documentElement.classList.add("auth-loading")</script><script src="js/app-bootstrap.js?v=20261130-v12" type="module"></script><link href="css/cloud-status-fix.css?v=20261112-2" rel="stylesheet"/><link href="css/header-aluno-unificado.css?v=20261130-v17" rel="stylesheet"/><link href="css/blog-arquivo.css?v=20261202-publisher-modal2" rel="stylesheet"/><link rel="stylesheet" href="css/mobile-fix.css?v=20261124-dark3"/>
 </head>
 <body class="page-blog">
 <!-- NAVBAR -->
@@ -124,25 +124,6 @@
       <i class="ti ti-plus"></i> Postar comunicado
     </button>
   </div>
-  <form id="blogPostForm" class="sidebar-publisher-form" style="display:none;">
-    <label for="postTitle">Título do comunicado</label>
-    <input type="text" id="postTitle" maxlength="180" placeholder="Ex.: Entrega do relatório de Genética" required>
-    <label for="postRoom">Sala de destino</label>
-    <select id="postRoom">
-      <option value="geral">Todas as salas (Geral)</option>
-    </select>
-    <label for="postCategory">Importância / Categoria</label>
-    <select id="postCategory">
-      <option value="urgente">Urgente (Vermelho)</option>
-      <option value="info" selected>Estudo (Verde)</option>
-      <option value="evento">Eventos (Azul)</option>
-      <option value="lab">Laboratório (Roxo)</option>
-    </select>
-    <label for="postBody">Mensagem</label>
-    <textarea id="postBody" rows="4" maxlength="5000" placeholder="Escreva os detalhes do comunicado..." required></textarea>
-    <span id="publisherAuthorInfo" class="publisher-author-info"></span>
-    <button type="submit" class="btn-publish-post"><i class="ti ti-send"></i> Publicar comunicado</button>
-  </form>
 </div>
 <div class="stats-grid">
 <div class="stat-box"><div class="stat-n" id="sTotal">4</div><div class="stat-l">Avisos ativos</div></div>
@@ -164,7 +145,39 @@
 <div class="sb-item"><div class="sb-dot"></div><div class="sb-text">Gestão de tempo para vestibulandos<span>201 visualizações</span></div></div>
 </div>
 </aside>
-</div></section><footer class="site-footer">
+</div>
+<div class="publisher-modal-backdrop" id="publisherModal" aria-hidden="true">
+  <section class="publisher-modal-card" role="dialog" aria-modal="true" aria-labelledby="publisherModalTitle">
+    <header class="publisher-modal-header">
+      <div>
+        <span class="publisher-modal-kicker"><i class="ti ti-speakerphone"></i> ÁREA DO PROFESSOR</span>
+        <h2 id="publisherModalTitle">Novo comunicado</h2>
+        <p>Preencha as informações para compartilhar o aviso com os alunos.</p>
+      </div>
+      <button type="button" class="publisher-modal-close" id="closePublisherModal" aria-label="Fechar formulário"><i class="ti ti-x"></i></button>
+    </header>
+    <form id="blogPostForm" class="sidebar-publisher-form publisher-modal-form" style="display:none;">
+      <label for="postTitle">Título do comunicado</label>
+      <input type="text" id="postTitle" maxlength="180" placeholder="Ex.: Entrega do relatório de Genética" required>
+      <label for="postRoom">Sala de destino</label>
+      <select id="postRoom">
+        <option value="geral">Todas as salas (Geral)</option>
+      </select>
+      <label for="postCategory">Importância / Categoria</label>
+      <select id="postCategory">
+        <option value="urgente">Urgente (Vermelho)</option>
+        <option value="info" selected>Estudo (Verde)</option>
+        <option value="evento">Eventos (Azul)</option>
+        <option value="lab">Laboratório (Roxo)</option>
+      </select>
+      <label for="postBody">Mensagem</label>
+      <textarea id="postBody" rows="5" maxlength="5000" placeholder="Escreva os detalhes do comunicado..." required></textarea>
+      <span id="publisherAuthorInfo" class="publisher-author-info"></span>
+      <button type="submit" class="btn-publish-post"><i class="ti ti-send"></i> Publicar comunicado</button>
+    </form>
+  </section>
+</div>
+</section><footer class="site-footer">
 <div class="footer-inner">
 <div class="footer-brand">
 <div class="footer-logo">
