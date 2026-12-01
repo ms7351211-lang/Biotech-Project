@@ -402,3 +402,22 @@ textarea { height: 96px; resize: vertical; }
   color: #ffffff !important;
   border: 1px solid rgba(154, 206, 156, 0.35) !important;
 }
+
+/* Banner de parceria IoT na página de divulgação */
+.iot-partnership { position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr); gap:28px; align-items:center; margin:0 auto 64px; max-width:1180px; padding:clamp(28px,5vw,54px); border-radius:28px; background:linear-gradient(125deg,#102e52,#15588c 58%,#1683ae); color:#f3faff; box-shadow:0 20px 55px rgba(16,64,108,.22); }
+.iot-partnership-copy { position:relative; z-index:1; }
+.iot-partnership-eyebrow { display:inline-flex; padding:7px 12px; border-radius:999px; border:1px solid rgba(210,239,255,.38); background:rgba(220,245,255,.1); color:#c9f1ff; font-size:.82rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.iot-partnership h2 { color:#fff; font-size:clamp(1.65rem,3vw,2.45rem); line-height:1.15; margin:16px 0 12px; max-width:18ch; }
+.iot-partnership p { color:#d9edff; margin:0 0 24px; max-width:58ch; }
+.iot-partnership-cta { display:inline-flex; align-items:center; gap:12px; padding:12px 18px; border-radius:999px; background:#b8edff; color:#103b61; font-weight:800; text-decoration:none; transition:transform .18s ease,background .18s ease; }
+.iot-partnership-cta:hover { background:#e0f8ff; transform:translateY(-2px); }
+.iot-partnership-art { min-height:230px; position:relative; display:grid; place-items:center; }
+.iot-orbit { position:absolute; width:210px; height:210px; border:1px solid rgba(197,239,255,.38); border-radius:50%; transform:rotate(-28deg) scaleY(.68); }
+.orbit-two { width:155px; height:155px; transform:rotate(35deg) scaleY(.75); border-color:rgba(197,239,255,.24); }
+.iot-node { position:absolute; display:grid; place-items:center; width:56px; height:56px; border-radius:18px; background:rgba(190,237,255,.16); border:1px solid rgba(212,245,255,.5); color:#e7f9ff; font-weight:900; backdrop-filter:blur(4px); box-shadow:0 8px 24px rgba(2,22,48,.15); }
+.node-one { font-size:1.1rem; width:72px; height:72px; border-radius:22px; background:#b8edff; color:#103b61; }
+.node-two { top:16%; left:22%; font-size:1.15rem; }
+.node-three { right:12%; bottom:15%; font-size:1.8rem; }
+.node-four { left:14%; bottom:16%; font-size:1.4rem; }
+@media(max-width:760px) { .iot-partnership { grid-template-columns:1fr; margin:0 16px 48px; gap:10px; } .iot-partnership-art { min-height:175px; } .iot-orbit { width:165px; height:165px; } .orbit-two { width:122px; height:122px; } }
+html[data-theme="dark"] .iot-partnership { box-shadow:0 18px 50px rgba(0,0,0,.25); }
