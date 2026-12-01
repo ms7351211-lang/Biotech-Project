@@ -1821,9 +1821,9 @@ body.page-apostila .aula-card-dinamica.bloqueada::after {
 /* Módulos da apostila em pílulas, com o mesmo padrão visual dos filtros do Blog. */
 body.page-apostila .filtro-modulos-area { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:12px 0 18px; }
 body.page-apostila .filtro-modulos-area .custom-select { flex:1 1 100%; min-width:0; }
-body.page-apostila .filtro-modulos-area .select-button { display:none; }
+body.page-apostila .filtro-modulos-area .select-button { display:flex; width:100%; justify-content:space-between; align-items:center; border:1px solid #d8dfda; border-radius:12px; padding:12px 15px; background:#fff; }
 body.page-apostila .filtro-modulos-area .select-options {
-  display:flex; position:static; flex-direction:row; flex-wrap:wrap; gap:8px;
+  display:none; position:static; flex-direction:row; flex-wrap:wrap; gap:8px;
   width:auto; max-width:100%; max-height:none; overflow:visible;
   padding:0; background:transparent; border:0; border-radius:0; box-shadow:none;
 }
@@ -1839,3 +1839,7 @@ body.page-apostila .filtro-modulos-area .option.modulo-bloqueado { opacity:.55; 
   body.page-apostila .filtro-modulos-area { align-items:flex-start; }
   body.page-apostila .filtro-modulos-area .option { padding:8px 12px; font-size:12px; }
 }
+
+/* Seletor de módulos em acordeão, com opções sequenciais bloqueadas. */
+body.page-apostila .filtro-modulos-area .custom-select.open .select-options { display:flex; }
+body.page-apostila .filtro-modulos-area .option.modulo-bloqueado, body.page-apostila .filtro-modulos-area .option:disabled { opacity:.48; cursor:not-allowed; filter:grayscale(.25); }

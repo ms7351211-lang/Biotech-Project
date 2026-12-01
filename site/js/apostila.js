@@ -1819,9 +1819,9 @@ document.querySelectorAll(".option").forEach(function (option) {
 
     option.addEventListener("click", function () {
 
-        const numeroModulo = this.dataset.modulo;
-        if (typeof aulaLiberada === 'function' && !aulaLiberada(numeroModulo, 0)) {
-            avisarAulaBloqueada(); return;
+        const numeroModulo = Number(this.dataset.modulo);
+        if (!moduloDaApostilaLiberado(numeroModulo)) {
+            avisarModuloApostilaBloqueado(numeroModulo); return;
         }
 
         // Atualiza texto
@@ -2641,12 +2641,22 @@ function atualizarBotaoConcluirAula() {
         : `<i class="fas fa-clipboard-check"></i> ${concluidos}/4 questionários concluídos nesta aula. Complete os quatro para liberar a próxima aula.`;
 }
 
+function moduloDaApostilaLiberado(modulo) {
+    modulo = Number(modulo);
+    if (!modulos[modulo]) return false;
+    if (modulo === 1) return true;
+    const anterior = modulos[modulo - 1];
+    if (!anterior || !anterior.aulas || !anterior.aulas.length) return false;
+    return anterior.aulas.every((_, indice) => aulaEstaConcluida(modulo - 1, indice));
+}
 function aulaLiberada(modulo, indice) {
     modulo = Number(modulo);
     indice = Number(indice);
     if (!modulos[modulo] || indice < 0 || indice >= modulos[modulo].aulas.length) return false;
-    // Cada sala tem sua própria sequência: a primeira aula fica disponível,
-    // e as seguintes são liberadas após a conclusão da aula imediatamente anterior.
+    // O primeiro módulo começa liberado. Os seguintes só abrem quando todas
+    // as aulas do módulo anterior estiverem concluídas; dentro do módulo,
+    // as aulas seguem a liberação sequencial original.
+    if (!moduloDaApostilaLiberado(modulo)) return false;
     if (indice === 0) return true;
     return aulaEstaConcluida(modulo, indice - 1);
 }
@@ -2658,13 +2668,18 @@ function atualizarEstadoAulas() {
         card.title = liberada ? 'Abrir aula' : 'Conclua os quatro questionários da aula anterior';
     });
     document.querySelectorAll('.option[data-modulo]').forEach(option => {
-        const liberado = aulaLiberada(option.dataset.modulo, 0);
+        const liberado = moduloDaApostilaLiberado(option.dataset.modulo);
         option.classList.toggle('modulo-bloqueado', !liberado);
         option.setAttribute('aria-disabled', String(!liberado));
+        option.disabled = !liberado;
     });
 }
 function avisarAulaBloqueada() {
     alert('Conclua os quatro questionários da aula anterior para liberar esta aula.');
+}
+function avisarModuloApostilaBloqueado(modulo) {
+    const anterior = Number(modulo) - 1;
+    alert(`Conclua todas as aulas do Módulo ${anterior} para desbloquear o Módulo ${modulo}.`);
 }
 
 function marcarAulasConcluidasNaEsteira() {
