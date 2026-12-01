@@ -187,25 +187,6 @@ html[data-theme="dark"] .iot-page :is(a, button):focus-visible {
 }
 .iot-page .nav-biotech-link:hover { background: rgba(156, 228, 255, .28) !important; }
 .iot-page .hero .coda-actions { display:flex; flex-wrap:wrap; gap:12px; }
-.iot-page .hero .btn-biotech-partner {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: fit-content;
-  margin-top: 2px;
-  padding: 14px 25px;
-  color: #07365c !important;
-  background: #ffffff !important;
-  border: 2px solid #9ce4ff !important;
-  border-radius: 999px;
-  box-shadow: 0 10px 28px rgba(2, 24, 45, .24), 0 0 0 4px rgba(156, 228, 255, .13);
-  font-weight: 850;
-}
-.iot-page .hero .btn-biotech-partner:hover {
-  background: #dff5ff !important;
-  transform: translateY(-2px);
-}
 .iot-page .header-cta { white-space: nowrap; }
 .iot-page .nav-mobile-cta {
   background: #2191d0 !important;
@@ -214,13 +195,7 @@ html[data-theme="dark"] .iot-page :is(a, button):focus-visible {
 }
 @media (max-width: 720px) {
   .iot-page .hero .coda-actions { flex-direction: column; }
-  .iot-page .hero .btn-biotech-partner { width: 100%; }
   .iot-page .hero .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .iot-page .header .nav { background: #082b4b; }
   .iot-page .header .nav a { color: #e6f5ff !important; }
-}
-html[data-theme="dark"] .iot-page .hero .btn-biotech-partner {
-  background: #e8f7ff !important;
-  color: #07365c !important;
-  border-color: #9ce4ff !important;
 }
