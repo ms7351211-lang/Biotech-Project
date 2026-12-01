@@ -48,6 +48,15 @@ service cloud.firestore {
           || (!('firstLoginAt' in resource.data)
               && request.resource.data.firstLoginAt == request.time)
         );
+      // Matrícula automática em sala de apresentação: o aluno só pode se vincular
+      // uma única vez a uma sala que esteja explicitamente aberta para matrícula.
+      allow update: if student() && request.auth.uid == uid
+        && resource.data.role == 'student'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['classId'])
+        && (!('classId' in resource.data) || resource.data.classId == '')
+        && request.resource.data.classId is string
+        && exists(/databases/$(database)/documents/classes/$(request.resource.data.classId))
+        && get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.enrollmentOpen == true;
       // Professor responsável pode matricular alunos existentes em sua sala,
       // mas não editar nome/email/role nem transferir turma de outro docente.
       allow update: if teacher()

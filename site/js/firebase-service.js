@@ -3,6 +3,9 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,reauthenticateWithCredential,EmailAuthProvider,verifyBeforeUpdateEmail,updatePassword} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp,getDocs,collection,query,where,addDoc,updateDoc,deleteDoc,orderBy} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 let auth, db;
+// Sala de apresentação: crie no Firestore um documento classes/apresentacao-biotech
+// com enrollmentOpen: true para matricular automaticamente alunos novos e existentes sem sala.
+const DEMO_ROOM_ID='apresentacao-biotech';
 export const keys=['biotech_aulas_concluidas','biotech_questionarios_por_aula_v1','biotech_progresso_modulos_v1','biotech_progresso_questionarios','biotech_aula_ativa'];
 export function init(){
   if(firebaseConfig.projectId==='PREENCHER')throw Error('Configure o Firebase em site/js/firebase-config.js.');
@@ -55,6 +58,20 @@ export async function profile(user){
     catch(err){console.warn('[BioTech] Sincronização do e-mail pendente:',err);}
   }
   if(data.role!=='student')throw Error('Perfil não autorizado para acesso de aluno.');
+  // Para a apresentação, vincula automaticamente aluno sem sala à sala de entrada
+  // configurada no Firestore. Só matricula se a sala estiver com enrollmentOpen=true.
+  if(!data.classId){
+    try{
+      const demoRoomRef=doc(db,'classes',DEMO_ROOM_ID);
+      const demoRoomSnap=await getDoc(demoRoomRef);
+      if(demoRoomSnap.exists() && demoRoomSnap.data()?.enrollmentOpen===true){
+        await updateDoc(ref,{classId:DEMO_ROOM_ID});
+        data={...data,classId:DEMO_ROOM_ID};
+      }
+    }catch(err){
+      console.warn('[BioTech] Matrícula automática não concluída:',err);
+    }
+  }
   let className='';
   if(data.classId){
     try{
