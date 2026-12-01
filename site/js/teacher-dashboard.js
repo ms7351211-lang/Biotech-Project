@@ -149,13 +149,21 @@
   }
   const rosterToggle=el('rosterToggle');
   const roster=el('roster');
-  rosterToggle?.addEventListener('click',()=>{
+  const toggleRoster=()=>{
+    if(!rosterToggle||!roster)return;
     const expanded=rosterToggle.getAttribute('aria-expanded')==='true';
-    rosterToggle.setAttribute('aria-expanded',String(!expanded));
-    roster.hidden=expanded;
-    el('rosterToggleLabel').textContent=expanded?'Expandir lista':'Recolher lista';
+    const nextExpanded=!expanded;
+    rosterToggle.setAttribute('aria-expanded',String(nextExpanded));
+    rosterToggle.setAttribute('aria-label',nextExpanded?'Recolher lista de alunos':'Expandir lista de alunos');
+    roster.hidden=!nextExpanded;
+    const label=el('rosterToggleLabel');
+    if(label)label.textContent=nextExpanded?'Ocultar alunos':'Ver alunos';
     const icon=rosterToggle.querySelector('i');
-    if(icon)icon.className=expanded?'ti ti-chevron-down':'ti ti-chevron-up';
+    if(icon)icon.className=nextExpanded?'ti ti-chevron-up':'ti ti-chevron-down';
+  };
+  rosterToggle?.addEventListener('click',toggleRoster);
+  rosterToggle?.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRoster();}
   });
   el('studentSearch').oninput=renderStudents;
   try{await refresh();}catch(e){message('Não foi possível carregar as turmas. Confirme as regras e o acesso docente no Firestore: '+e.message,true);}

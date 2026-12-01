@@ -12,7 +12,7 @@
   <link href="css/theme.css?v=20261130-darkpolish" rel="stylesheet"/>
   <link href="css/unificado-responsivo.css" rel="stylesheet"/>
   <link href="css/mobile-fix.css?v=20261124-compact3" rel="stylesheet"/>
-  <link href="css/professor.css?v=20261202-buttons1" rel="stylesheet"/>
+  <link href="css/professor.css?v=20261202-roster-accordion2" rel="stylesheet"/>
   <style>.auth-loading body{visibility:hidden}</style>
   <script>document.documentElement.classList.add('auth-loading')</script>
   <script type="module" src="js/app-bootstrap.js?v=20261201-bulk-enroll"></script>
@@ -124,15 +124,16 @@
 
     <section class="panel">
       <div class="panel-title roster-panel-title">
-        <div>
-          <h2 id="classTitle">Selecione uma sala</h2>
-          <p id="classDescription">Progresso individual dos alunos cadastrados nesta sala.</p>
+        <div class="roster-heading-toggle" id="rosterToggle" role="button" tabindex="0"
+             aria-controls="roster" aria-expanded="false" aria-label="Expandir lista de alunos">
+          <div class="roster-heading-copy">
+            <h2 id="classTitle">Selecione uma sala</h2>
+            <p id="classDescription">Progresso individual dos alunos cadastrados nesta sala.</p>
+          </div>
+          <span class="roster-heading-action"><span id="rosterToggleLabel">Ver alunos</span><i class="ti ti-chevron-down" aria-hidden="true"></i></span>
         </div>
-        <button type="button" class="roster-toggle" id="rosterToggle" aria-controls="roster" aria-expanded="true">
-          <span id="rosterToggleLabel">Recolher lista</span><i class="ti ti-chevron-up" aria-hidden="true"></i>
-        </button>
       </div>
-      <div id="roster" class="roster"></div>
+      <div id="roster" class="roster" hidden></div>
     </section>
   </div>
 
@@ -155,7 +156,7 @@
   <div id="feedback" role="status" aria-live="polite"></div>
 </main>
 
-<script type="text/biotech" src="js/teacher-dashboard.js?v=20261202-room-title1"></script>
+<script type="text/biotech" src="js/teacher-dashboard.js?v=20261202-roster-accordion2"></script>
 <script defer src="js/menu-responsivo.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
