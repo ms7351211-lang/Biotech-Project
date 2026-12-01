@@ -220,9 +220,7 @@
   el('alunosFilterInput')?.addEventListener('input', renderList);
 
   students = await DB.listStudents();
-  classes = typeof DB.ensureInitialTeacherRooms === 'function'
-    ? await DB.ensureInitialTeacherRooms(p.uid)
-    : await DB.listClasses(p.uid);
+  classes = await DB.listClasses(p.uid);
   classes.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
   selectedId = classes[0]?.id || null;
 

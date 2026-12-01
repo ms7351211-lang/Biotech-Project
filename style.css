@@ -412,3 +412,16 @@ textarea { height: 96px; resize: vertical; }
   font-weight: 700;
 }
 .header .nav a.nav-iot:hover { background: rgba(38, 153, 219, .34); color: #fff !important; }
+/* CTA IoT beside "Ver cursos" in the homepage hero */
+.btn-iot-hero {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid rgba(118,202,244,.55);
+  background:rgba(23,115,174,.22);
+  color:#d8f1ff;
+  border-radius:999px;
+  padding:12px 22px;
+  font-weight:700;
+  text-decoration:none;
+  transition:background .2s, border-color .2s, transform .2s;
+}
+.btn-iot-hero:hover { background:rgba(31,143,207,.38); border-color:#a5e2ff; transform:translateY(-1px); }

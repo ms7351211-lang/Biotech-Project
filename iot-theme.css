@@ -26,3 +26,18 @@ html[data-theme="dark"] .iot-page .hero .btn-first-access { background:#9ce4ff; 
 .iot-contact h3 { margin:0; }
 .iot-contact p { margin:0; }
 .iot-contact .submit-btn { display:inline-block; text-align:center; }
+
+/* IoT identity: no hero photo; blue header across the entire page. */
+.iot-page .hero-bg { display:none !important; }
+.iot-page .hero { background:linear-gradient(135deg,#0b2e55 0%,#124f86 55%,#167eb9 100%) !important; }
+.iot-page .hero::after { background:linear-gradient(135deg,rgba(5,28,55,.15),rgba(7,51,94,.2)) !important; }
+.iot-page .header { background:rgba(8,43,79,.96) !important; border-bottom:1px solid rgba(135,203,244,.25) !important; }
+.iot-page .brand, .iot-page .brand-text strong { color:#f3faff !important; }
+.iot-page .brand-text small { color:#9ce4ff !important; }
+.iot-page .nav a { color:#d9efff !important; }
+.iot-page .nav a:hover { background:rgba(115,195,244,.18) !important; color:#fff !important; }
+.iot-page .header-cta { background:#2191d0 !important; color:#fff !important; border:1px solid rgba(156,228,255,.45) !important; }
+.iot-page .menu-btn { color:#d9efff !important; }
+.iot-page .btn-iot-hero { background:#d6efff; border:1px solid #d6efff; color:#104775; }
+.iot-page .btn-iot-hero:hover { background:#b9e4ff; }
+html[data-theme="dark"] .iot-page .header { background:rgba(7,22,36,.97) !important; }

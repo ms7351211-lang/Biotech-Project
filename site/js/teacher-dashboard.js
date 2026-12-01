@@ -44,7 +44,7 @@
           <span>${esc(c.name)}</span>
           <span class="pill-count">${count}</span>
         </button>`;
-      }).join(''):'<span style="font-size:13px;opacity:.75;">Crie uma sala abaixo para alternar entre turmas.</span>';
+      }).join(''):'<span style="font-size:13px;opacity:.75;">Cadastre as salas no Firestore para que apareçam aqui.</span>';
       pills.querySelectorAll('[data-switch-room]').forEach(b=>b.onclick=()=>selectClass(b.dataset.switchRoom));
     }
   }
@@ -106,37 +106,13 @@
       btn.disabled=true;try{await DB.assignStudent(btn.dataset.uid,state.selected);message('Aluno vinculado à sala com sucesso.');await refresh();}catch(e){message('Não foi possível matricular: '+e.message,true);btn.disabled=false;}
     });
   }
-  async function refresh(seedRooms=false){
+  async function refresh(){
     state.students=await DB.listStudents();
-    state.classes=seedRooms && typeof DB.ensureInitialTeacherRooms==='function'
-      ? await DB.ensureInitialTeacherRooms(p.uid)
-      : await DB.listClasses(p.uid);
+    state.classes=await DB.listClasses(p.uid);
     state.classes.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
     if(!state.classes.some(c=>c.id===state.selected))state.selected=state.classes[0]?.id||null;
     await loadProgress();renderClasses();selectClass(state.selected);
   }
   el('studentSearch').oninput=renderStudents;
-  el('newClassForm').onsubmit=async e=>{
-    e.preventDefault();
-    const btn=e.currentTarget.querySelector('button');
-    const name=el('className').value;
-    btn.disabled=true;
-    btn.textContent='Criando…';
-    message('');
-    try{
-      const createdId=await DB.createClass(p.uid,name);
-      el('className').value='';
-      await refresh(false);
-      state.selected=createdId;
-      selectClass(createdId);
-      message('Sala criada e confirmada no Firestore.');
-    }catch(err){
-      console.error('[BioTech] Erro ao criar sala:',err);
-      message(err.message||'Falha ao criar sala. Veja o console para detalhes.',true);
-    }finally{
-      btn.disabled=false;
-      btn.textContent='Criar';
-    }
-  };
-  try{await refresh(true);}catch(e){message('Não foi possível carregar as turmas. Confirme as regras e o acesso docente no Firestore: '+e.message,true);}
+  try{await refresh();}catch(e){message('Não foi possível carregar as turmas. Confirme as regras e o acesso docente no Firestore: '+e.message,true);}
 })();
