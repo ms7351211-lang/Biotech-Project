@@ -87,6 +87,26 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/users/$(request.auth.uid))
           && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('blogRole','') in ['student_authorized','gremio']);
     }
+
+    match /blogQuestions/{questionId} {
+      allow get, list: if signedIn();
+      allow create: if student()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.body is string
+        && request.resource.data.body.size() <= 3000
+        && request.resource.data.answer == '';
+      allow update: if teacher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer','answerBy','answeredAt','answerUid'])
+        && request.resource.data.answer is string
+        && request.resource.data.answer.size() >= 2
+        && request.resource.data.answer.size() <= 3000
+        && request.resource.data.answerUid == request.auth.uid;
+      allow delete: if teacher();
+    }
+
     match /blogPosts/{postId} {
       allow get, list: if signedIn();
       allow create: if canPublishBlog()

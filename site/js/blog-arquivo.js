@@ -361,16 +361,61 @@ function showToast(msg, type) {
   t._timer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
+function updateBlogTabContent() {
+  const faqMode = activeFilter === 'faq';
+  const faqSection = document.getElementById('faqSection');
+  const noticeList = document.getElementById('noticeList');
+  const contentLabel = document.getElementById('blogContentLabel');
+  if (faqSection) faqSection.style.display = faqMode ? 'grid' : 'none';
+  if (noticeList) noticeList.style.display = faqMode ? 'none' : '';
+  if (contentLabel) contentLabel.textContent = faqMode ? 'Perguntas e respostas' : 'Avisos do acervo';
+  const searchWrap = document.querySelector('.search-wrap');
+  if (searchWrap) searchWrap.style.display = faqMode ? 'none' : '';
+}
+
 document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', function () {
     document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
     this.classList.add('active');
     activeFilter = this.dataset.cat;
-    renderNotices();
+    updateBlogTabContent();
+    if (activeFilter === 'faq') renderFaqQuestions();
+    else renderNotices();
   });
 });
 
-document.getElementById('searchInput')?.addEventListener('input', renderNotices);
+let faqQuestionsCache = [];
+function renderFaqQuestions() {
+  const wrap = document.getElementById('faqList');
+  if (!wrap) return;
+  const profile = window.BioProfile;
+  const isTeacher = profile?.role === 'teacher';
+  const questionForm = document.getElementById('faqQuestionForm');
+  if (questionForm) questionForm.style.display = isTeacher ? 'none' : 'grid';
+  const searchTerm = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+  const filtered = faqQuestionsCache.filter(q => !searchTerm || `${q.title||''} ${q.body||''} ${q.answer||''}`.toLowerCase().includes(searchTerm));
+  if (!filtered.length) { wrap.innerHTML = '<div class="empty-state">Nenhuma dúvida enviada ainda.</div>'; return; }
+  wrap.innerHTML = filtered.map(q => `<article class="faq-item"><h4>${escHtml(q.title||'Dúvida')}</h4><div class="faq-question-meta">Pergunta de ${escHtml(q.authorName||'Aluno')}</div><p>${escHtml(q.body||'')}</p>${q.answer ? `<div class="faq-answer"><div class="faq-answer-label">Resposta de ${escHtml(q.answerBy||'Professor(a)')}</div><p>${escHtml(q.answer)}</p></div>` : `<div class="faq-answer"><div class="faq-answer-label">Ainda sem resposta</div>${isTeacher ? `<form class="faq-answer-form" data-question="${escHtml(q.id)}"><textarea maxlength="3000" rows="3" placeholder="Digite a resposta do professor" required></textarea><button type="submit">Responder</button></form>` : '<p>Um professor poderá responder em breve.</p>'}</div>`}</article>`).join('');
+  wrap.querySelectorAll('.faq-answer-form').forEach(form => form.addEventListener('submit', async e => {
+    e.preventDefault(); const id=form.dataset.question; const value=form.querySelector('textarea').value.trim(); if(!value)return;
+    const btn=form.querySelector('button'); btn.disabled=true;
+    try { await window.BioDB.answerBlogQuestion(id,value,profile?.name); await loadFaqQuestions(); showToast('Resposta publicada.','green'); }
+    catch(err){ showToast('Não foi possível responder: '+err.message,'amber'); btn.disabled=false; }
+  }));
+}
+async function loadFaqQuestions() {
+  try { faqQuestionsCache = await window.BioDB.listBlogQuestions(); renderFaqQuestions(); }
+  catch(err) { const wrap=document.getElementById('faqList'); if(wrap)wrap.innerHTML='<div class="empty-state">Não foi possível carregar as dúvidas. Verifique sua conexão.</div>'; }
+}
+document.getElementById('faqQuestionForm')?.addEventListener('submit', async e => {
+  e.preventDefault(); const title=document.getElementById('faqQuestionTitle').value.trim(); const body=document.getElementById('faqQuestionBody').value.trim(); if(!title)return;
+  const form=e.currentTarget; const btn=form.querySelector('button'); btn.disabled=true;
+  try { await window.BioDB.createBlogQuestion({title,body}); form.reset(); await loadFaqQuestions(); showToast('Dúvida enviada aos professores!','green'); }
+  catch(err){ showToast('Não foi possível enviar: '+err.message,'amber'); }
+  finally{ btn.disabled=false; }
+});
+
+document.getElementById('searchInput')?.addEventListener('input', () => activeFilter === 'faq' ? renderFaqQuestions() : renderNotices());
 
 document.getElementById('notifBtn')?.addEventListener('click', function () {
   const dot = document.getElementById('notifDot');
@@ -381,7 +426,7 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
 (async function initBlogSyncAndPermissions() {
   const profile = window.BioProfile;
   const DB = window.BioDB;
-  if (!profile) { renderNotices(); return; }
+  if (!profile) { renderNotices(); if (window.BioDB?.listBlogQuestions) loadFaqQuestions(); return; }
 
   const isTeacher = profile.role === 'teacher';
   const canWrite = isTeacher || profile.blogRole === 'student_authorized' || profile.blogRole === 'gremio';
@@ -518,4 +563,5 @@ document.getElementById('notifBtn')?.addEventListener('click', function () {
   }
 
   renderNotices();
+  if (DB?.listBlogQuestions) loadFaqQuestions();
 })();

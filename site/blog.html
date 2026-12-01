@@ -79,7 +79,7 @@
 </div>
 </div>
 <section class="blog-archive" id="blog-arquivo"><div class="blog-archive-heading"><span class="blog-learning-kicker"><i class="ti ti-archive"></i> ACERVO DO BLOG ORIGINAL</span><h2>Avisos, eventos e materiais do arquivo</h2><p>Conteúdos recuperados da versão anterior do Blog. As datas e os prazos são históricos e não representam comunicados atuais. Os lembretes e marcações servem para organizar esta lista no navegador.</p></div><div class="teacher-room-filter" id="teacherRoomFilter" style="display:none;">
-  <span class="teacher-room-filter-label"><i class="ti ti-door"></i> Filtrar por sala:</span>
+  <span class="teacher-room-filter-label">Salas:</span>
   <div class="teacher-room-filter-pills" id="teacherRoomFilterPills">
     <button type="button" class="room-filter-pill active" data-room="todas">Todas as salas</button>
   </div>
@@ -92,6 +92,7 @@
 <button class="tab" data-cat="lab">Laboratório</button>
 <button class="tab" data-cat="lembrete">Com lembrete</button>
 <button class="tab" data-cat="nao-vistos">Não vistos</button>
+<button class="tab" data-cat="faq"><i class="ti ti-help-circle"></i> Dúvidas</button>
 <div class="nav-right">
 <div class="search-wrap">
 <i class="ti ti-search"></i>
@@ -108,8 +109,13 @@
 <i class="ti ti-check"></i>
 <span id="toastMsg"></span>
 </div>
-<div class="section-label">Avisos do acervo</div>
+<div class="section-label" id="blogContentLabel">Avisos do acervo</div>
 <div id="noticeList"></div>
+<section id="faqSection" class="faq-section" style="display:none;">
+  <div class="faq-intro"><h3>Dúvidas entre alunos</h3><p>Envie uma pergunta sobre as aulas ou conteúdos. Professores podem responder e as respostas ficam disponíveis para todos.</p></div>
+  <form id="faqQuestionForm" class="faq-question-form"><label for="faqQuestionTitle">Sua dúvida</label><input id="faqQuestionTitle" maxlength="160" placeholder="Escreva sua pergunta" required><label for="faqQuestionBody">Detalhes (opcional)</label><textarea id="faqQuestionBody" rows="3" maxlength="3000" placeholder="Contextualize sua dúvida..."></textarea><button type="submit" class="faq-submit"><i class="ti ti-send"></i> Enviar dúvida</button></form>
+  <div id="faqList" class="faq-list"></div>
+</section>
 </div>
 <aside class="sidebar">
 <div class="sidebar-card teacher-sidebar-publisher" id="blogPublisherBox" style="display:none;">

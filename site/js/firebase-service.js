@@ -209,3 +209,22 @@ export async function setStudentBlogPermission(studentUid,blogRole){
   await updateDoc(doc(db,'users',studentUid),{blogRole:blogRole||''});
 }
 
+
+// FAQ do Blog: dúvidas dos alunos com respostas docentes
+export async function listBlogQuestions(){
+  const snap=await getDocs(query(collection(db,'blogQuestions'),orderBy('createdAt','desc')));
+  return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+export async function createBlogQuestion(question){
+  const user=signedUser();if(!user)throw Error('Faça login para enviar uma dúvida.');
+  const ref=await addDoc(collection(db,'blogQuestions'),{
+    title:String(question.title||'').trim(),body:String(question.body||'').trim(),
+    authorName:user.displayName||'Aluno',authorUid:user.uid,
+    createdAt:serverTimestamp(),answer:'',answerBy:'',answeredAt:null
+  });
+  return ref.id;
+}
+export async function answerBlogQuestion(questionId,answer,teacherName){
+  const user=signedUser();if(!user)throw Error('Faça login para responder.');
+  await updateDoc(doc(db,'blogQuestions',questionId),{answer:String(answer||'').trim(),answerBy:teacherName||user.displayName||'Professor(a)',answeredAt:serverTimestamp(),answerUid:user.uid});
+}
