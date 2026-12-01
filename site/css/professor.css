@@ -181,6 +181,16 @@ html[data-theme="dark"] .metrics span{background:#183d2a;color:#9ee3af}
 .all-students{margin-top:20px}
 .all-students label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
 .students-list{max-height:380px;overflow:auto;margin-top:12px}
+
+.bulk-enroll-controls{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.bulk-enroll-controls button{padding:10px 14px;border-radius:11px;border:1px solid #247a4b;background:#247a4b;color:#fff;font-weight:700;cursor:pointer}
+.bulk-enroll-controls button.bulk-secondary{background:transparent;color:#247a4b}
+.bulk-enroll-controls button:disabled{opacity:.45;cursor:not-allowed}
+html[data-theme="dark"] .bulk-enroll-controls button.bulk-secondary{color:#a7e4b6;border-color:#4d9164}
+.student-import-check{display:flex!important;align-items:center;gap:9px;margin:0!important;font-size:13px!important;font-weight:500!important}
+.student-import-check input{flex:0 0 auto!important;width:17px;height:17px;accent-color:#247a4b}
+.student-import-check input:disabled{opacity:.4}
+
 .empty{
   padding:24px;text-align:center;border-radius:14px;
   border:1px dashed rgba(112,174,132,0.45);opacity:.8;font-size:13.5px;

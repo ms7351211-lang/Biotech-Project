@@ -15,7 +15,7 @@
   <link href="css/professor.css?v=20261130-v12" rel="stylesheet"/>
   <style>.auth-loading body{visibility:hidden}</style>
   <script>document.documentElement.classList.add('auth-loading')</script>
-  <script type="module" src="js/app-bootstrap.js?v=20261201-roomfix"></script>
+  <script type="module" src="js/app-bootstrap.js?v=20261201-bulk-enroll"></script>
 <link rel="stylesheet" href="css/header-aluno-unificado.css?v=20261130-v17"/>
 </head>
 <body class="page-professor">
@@ -140,6 +140,10 @@
         <p>Vincule contas já existentes no banco de dados à sala selecionada no momento.</p>
       </div>
     </div>
+    <div class="bulk-enroll-controls">
+      <button type="button" id="selectUnassignedStudents" class="bulk-secondary">Selecionar todos sem sala</button>
+      <button type="button" id="bulkEnrollStudents" disabled>Matricular selecionados <span id="bulkEnrollCount">(0)</span></button>
+    </div>
     <label for="studentSearch">Buscar aluno pelo nome ou e-mail</label>
     <input id="studentSearch" placeholder="Buscar aluno cadastrado…" autocomplete="off">
     <div id="studentsList" class="students-list"></div>
@@ -148,7 +152,7 @@
   <div id="feedback" role="status" aria-live="polite"></div>
 </main>
 
-<script type="biotech" src="js/teacher-dashboard.js?v=20261201-roomfix"></script>
+<script type="biotech" src="js/teacher-dashboard.js?v=20261201-bulk-enroll"></script>
 <script defer src="js/menu-responsivo.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
