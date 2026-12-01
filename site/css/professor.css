@@ -355,3 +355,30 @@ html[data-theme="dark"] body.page-professor .all-students .bulk-enroll-controls 
     width: 100%;
   }
 }
+
+
+/* Lista de alunos recolhível e cabeçalho mais organizado */
+body.page-professor .roster-panel-title{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+body.page-professor .roster-panel-title>div{min-width:0;flex:1}
+body.page-professor .roster-toggle{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:38px;padding:8px 13px;border:1px solid #c5dfcc;border-radius:999px;
+  background:#f3faf5;color:#236b43;font:700 12px 'DM Sans',sans-serif;cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+body.page-professor .roster-toggle:hover{background:#e5f4e9;border-color:#8fbea0;transform:translateY(-1px)}
+body.page-professor .roster-toggle i{font-size:16px}
+body.page-professor #roster[hidden]{display:none!important}
+html[data-theme="dark"] body.page-professor .roster-toggle{background:#143323;color:#b9e8c5;border-color:#355f43}
+html[data-theme="dark"] body.page-professor .roster-toggle:hover{background:#1a422c}
+body.page-professor .columns{align-items:start;gap:18px}
+body.page-professor .panel{padding:22px}
+body.page-professor .panel-title{padding-bottom:13px;border-bottom:1px solid rgba(112,174,132,.2)}
+body.page-professor .student-row{padding:16px 2px}
+@media(max-width:600px){
+  body.page-professor .roster-panel-title{align-items:flex-start;flex-direction:column}
+  body.page-professor .roster-toggle{align-self:flex-start}
+  body.page-professor .panel{padding:17px}
+}

@@ -123,11 +123,14 @@
     </section>
 
     <section class="panel">
-      <div class="panel-title">
+      <div class="panel-title roster-panel-title">
         <div>
           <h2 id="classTitle">Selecione uma sala</h2>
           <p id="classDescription">Progresso individual dos alunos cadastrados nesta sala.</p>
         </div>
+        <button type="button" class="roster-toggle" id="rosterToggle" aria-controls="roster" aria-expanded="true">
+          <span id="rosterToggleLabel">Recolher lista</span><i class="ti ti-chevron-up" aria-hidden="true"></i>
+        </button>
       </div>
       <div id="roster" class="roster"></div>
     </section>

@@ -147,6 +147,16 @@
     if(!state.classes.some(c=>c.id===state.selected))state.selected=state.classes[0]?.id||null;
     await loadProgress();renderClasses();selectClass(state.selected);
   }
+  const rosterToggle=el('rosterToggle');
+  const roster=el('roster');
+  rosterToggle?.addEventListener('click',()=>{
+    const expanded=rosterToggle.getAttribute('aria-expanded')==='true';
+    rosterToggle.setAttribute('aria-expanded',String(!expanded));
+    roster.hidden=expanded;
+    el('rosterToggleLabel').textContent=expanded?'Expandir lista':'Recolher lista';
+    const icon=rosterToggle.querySelector('i');
+    if(icon)icon.className=expanded?'ti ti-chevron-down':'ti ti-chevron-up';
+  });
   el('studentSearch').oninput=renderStudents;
   try{await refresh();}catch(e){message('Não foi possível carregar as turmas. Confirme as regras e o acesso docente no Firestore: '+e.message,true);}
 })();
